@@ -28,7 +28,7 @@ export default defineNuxtConfig({
   },
   css: ["./app/assets/css/main.css"],
   icon: {
-    mode: "css",
+    mode: "svg",
     cssLayer: "base",
   },
 });
