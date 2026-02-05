@@ -27,4 +27,8 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
   css: ["./app/assets/css/main.css"],
+  icon: {
+    mode: "css",
+    cssLayer: "base",
+  },
 });
