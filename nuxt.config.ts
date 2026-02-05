@@ -1,3 +1,5 @@
+/* eslint-disable no-relative-import-paths/no-relative-import-paths */
+
 import "./app/lib/env/client-env";
 import "./app/lib/env/server-env";
 

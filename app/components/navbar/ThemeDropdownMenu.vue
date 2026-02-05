@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ICONS } from "~/constants/icons";
+import { ICONS } from "@/constants/icons";
 
 const colorMode = useColorMode();
 </script>

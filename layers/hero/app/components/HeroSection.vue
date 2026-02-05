@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ICONS } from "~/constants/icons";
+import { ICONS } from "@/constants/icons";
 </script>
 
 <template>
