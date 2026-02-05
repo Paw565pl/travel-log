@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     "@nuxt/fonts",
     "@nuxt/hints",
     "@nuxt/image",
+    "@nuxt/a11y",
     "shadcn-nuxt",
     "@nuxtjs/color-mode",
   ],
