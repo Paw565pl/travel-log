@@ -1,3 +1,6 @@
+import "./app/lib/env/client-env";
+import "./app/lib/env/server-env";
+
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
