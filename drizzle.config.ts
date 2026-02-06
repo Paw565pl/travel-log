@@ -5,7 +5,7 @@ import { serverEnv } from "./app/lib/env/server-env";
 
 export default defineConfig({
   out: "./app/lib/migrations",
-  schema: "./app/lib/db/schemas/index.ts",
+  schema: "./layers/**/app/lib/db/schema/index.ts",
   dialect: "postgresql",
   dbCredentials: {
     url: serverEnv.DATABASE_URL,

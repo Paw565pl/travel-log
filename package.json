@@ -26,6 +26,7 @@
     "@tailwindcss/vite": "^4.1.18",
     "@vueuse/core": "^14.2.0",
     "@vueuse/nuxt": "14.2.0",
+    "better-auth": "^1.4.18",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^1.0.0-beta.14-a36c63d",
@@ -39,7 +40,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.88",
+    "@iconify-json/lucide": "^1.2.89",
     "@nuxtjs/color-mode": "^4.0.0",
     "drizzle-kit": "^1.0.0-beta.14-a36c63d",
     "eslint": "^9.0.0",
