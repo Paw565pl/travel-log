@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-import { ICONS } from "@/constants/icons";
+import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
+
+const { data: session } = await authClient.useSession(useFetch);
 </script>
 
 <template>
@@ -12,7 +14,10 @@ import { ICONS } from "@/constants/icons";
         photos, and notes to create a digital journal of your journeys.
       </p>
 
-      <UiButton>Sign In <Icon :name="ICONS.signIn" /></UiButton>
+      <SignInButton v-if="!session" />
+      <NuxtLink v-else to="/dashboard" class="text-primary-foreground">
+        <UiButton> Go to dashboard </UiButton>
+      </NuxtLink>
     </div>
   </section>
 </template>
