@@ -1,7 +1,5 @@
 <script lang="ts" setup>
-import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
-
-const { data: session } = await authClient.useSession(useFetch);
+const { data: session } = await useSsrSession();
 </script>
 
 <template>

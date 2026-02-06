@@ -1,7 +1,5 @@
 <script lang="ts" setup>
-import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
-
-const { data: session } = await authClient.useSession(useFetch);
+const { data: session } = await useSsrSession();
 </script>
 
 <template>
@@ -16,7 +14,7 @@ const { data: session } = await authClient.useSession(useFetch);
 
       <SignInButton v-if="!session" />
       <NuxtLink v-else to="/dashboard" class="text-primary-foreground">
-        <UiButton> Go to dashboard </UiButton>
+        <UiButton>Go to dashboard</UiButton>
       </NuxtLink>
     </div>
   </section>
