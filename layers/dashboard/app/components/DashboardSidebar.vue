@@ -1,0 +1,84 @@
+<script setup lang="ts">
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarSeparator,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
+import { ICONS } from "@/constants/icons";
+import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
+
+const { path } = useRoute();
+
+const signOut = async () =>
+  await authClient.signOut({
+    fetchOptions: {
+      onSuccess: async () => {
+        await navigateTo("/");
+      },
+    },
+  });
+
+const items = [
+  {
+    title: "Locations",
+    url: "/dashboard",
+    iconName: ICONS.locations,
+  },
+  {
+    title: "Add Location",
+    url: "/dashboard/add",
+    iconName: ICONS.addLocation,
+  },
+] as const;
+</script>
+
+<template>
+  <Sidebar collapsible="icon" class="sticky top-0 h-[min(100%,100vh)]">
+    <SidebarHeader class="hidden py-4 md:block">
+      <SidebarMenuButton as-child tooltip="Expand sidebar" class="w-8">
+        <SidebarTrigger />
+      </SidebarMenuButton>
+    </SidebarHeader>
+
+    <SidebarContent class="py-6 md:py-0">
+      <SidebarGroup>
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem v-for="item in items" :key="item.title">
+              <SidebarMenuButton as-child :is-active="path === item.url" :tooltip="item.title">
+                <a :href="item.url">
+                  <Icon :name="item.iconName" />
+                  <span>{{ item.title }}</span>
+                </a>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+
+      <div class="block px-2 md:hidden">
+        <SidebarSeparator class="mx-0" />
+      </div>
+
+      <SidebarGroup class="flex md:hidden">
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Sign out" @click="signOut">
+                <Icon :name="ICONS.signOut" />
+                <span>Sign Out</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+    </SidebarContent>
+  </Sidebar>
+</template>

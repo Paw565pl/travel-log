@@ -1,0 +1,27 @@
+<script lang="ts" setup>
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SIDEBAR_COOKIE_NAME } from "~/components/ui/sidebar/utils";
+
+const sidebarDefaultOpenValue = useCookie(SIDEBAR_COOKIE_NAME);
+const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toString() === "true");
+</script>
+
+<template>
+  <div class="flex min-h-screen flex-col">
+    <SidebarProvider :default-open="isSidebarDefaultOpen" class="flex-col">
+      <Navbar>
+        <template #mobile-sidebar-trigger>
+          <SidebarTrigger class="md:hidden" />
+        </template>
+      </Navbar>
+
+      <div class="flex flex-1">
+        <DashboardSidebar />
+
+        <main class="container mx-auto flex flex-1 flex-col p-2">
+          <slot />
+        </main>
+      </div>
+    </SidebarProvider>
+  </div>
+</template>
