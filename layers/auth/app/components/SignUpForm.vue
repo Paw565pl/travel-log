@@ -5,9 +5,7 @@ const name = ref("");
 const email = ref("");
 const password = ref("");
 
-const handleSubmit = async (e: SubmitEvent) => {
-  e.preventDefault();
-
+const handleSubmit = async () =>
   await authClient.signUp.email({
     name: name.value,
     email: email.value,
@@ -18,11 +16,10 @@ const handleSubmit = async (e: SubmitEvent) => {
       },
     },
   });
-};
 </script>
 
 <template>
-  <form class="space-y-4" @submit="handleSubmit">
+  <form class="space-y-4" @submit.prevent="handleSubmit">
     <div class="flex flex-col">
       <label for="name">Name</label>
       <input id="name" v-model="name" type="text" name="name" class="border-2 border-accent" >

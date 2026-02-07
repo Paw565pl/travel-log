@@ -4,9 +4,7 @@ import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 const email = ref("");
 const password = ref("");
 
-const handleSubmit = async (e: SubmitEvent) => {
-  e.preventDefault();
-
+const handleSubmit = async () =>
   await authClient.signIn.email({
     email: email.value,
     password: password.value,
@@ -16,11 +14,10 @@ const handleSubmit = async (e: SubmitEvent) => {
       },
     },
   });
-};
 </script>
 
 <template>
-  <form class="space-y-4" @submit="handleSubmit">
+  <form class="space-y-4" @submit.prevent="handleSubmit">
     <div class="flex flex-col">
       <label for="email">Email</label>
       <input id="email" v-model="email" type="email" name="email" class="border-2 border-accent" >
@@ -41,6 +38,7 @@ const handleSubmit = async (e: SubmitEvent) => {
   </form>
 
   <p class="text-center text-sm">
-    Don't have an account? <NuxtLink to="/sign-up" class="hover:underline">Sign up</NuxtLink>
+    Don't have an account?
+    <NuxtLink to="/sign-up" class="hover:underline">Sign up</NuxtLink>
   </p>
 </template>
