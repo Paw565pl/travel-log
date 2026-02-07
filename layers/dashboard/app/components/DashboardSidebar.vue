@@ -14,8 +14,6 @@ import {
 import { ICONS } from "@/constants/icons";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 
-const { path } = useRoute();
-
 const signOut = async () =>
   await authClient.signOut({
     fetchOptions: {
@@ -52,11 +50,15 @@ const items = [
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem v-for="item in items" :key="item.title">
-              <SidebarMenuButton as-child :is-active="path === item.url" :tooltip="item.title">
-                <a :href="item.url">
+              <SidebarMenuButton
+                as-child
+                :is-active="$route.path === item.url"
+                :tooltip="item.title"
+              >
+                <NuxtLink :to="item.url">
                   <Icon :name="item.iconName" />
                   <span>{{ item.title }}</span>
-                </a>
+                </NuxtLink>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
