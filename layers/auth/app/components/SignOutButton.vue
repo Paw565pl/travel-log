@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 import { ICONS } from "@/constants/icons";
+import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 
 const signOut = async () =>
   await authClient.signOut({
@@ -13,5 +13,5 @@ const signOut = async () =>
 </script>
 
 <template>
-  <UiButton @click="signOut">Sign Out <Icon :name="ICONS.signOut" /></UiButton>
+  <UiButton variant="outline" @click="signOut">Sign Out <Icon :name="ICONS.signOut" /></UiButton>
 </template>
