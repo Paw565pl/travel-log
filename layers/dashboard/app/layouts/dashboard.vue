@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { SIDEBAR_COOKIE_NAME } from "~/components/ui/sidebar/utils";
+import { SIDEBAR_COOKIE_NAME } from "@/components/ui/sidebar/utils";
 
 const sidebarDefaultOpenValue = useCookie(SIDEBAR_COOKIE_NAME);
 const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toString() === "true");
