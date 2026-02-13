@@ -1,52 +1,196 @@
 <script lang="ts" setup>
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { useForm } from "@tanstack/vue-form";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
+import { signUpSchema } from "@@/layers/auth/app/schemas/sign-up-schema";
 
-const name = ref("");
-const email = ref("");
-const password = ref("");
+interface ZodIssue {
+  code: string;
+  message: string;
+  path: string[];
+  params?: {
+    details?: string;
+  };
+}
 
-const handleSubmit = async () =>
-  await authClient.signUp.email({
-    name: name.value,
-    email: email.value,
-    password: password.value,
-    fetchOptions: {
-      onSuccess: async () => {
-        await navigateTo("/dashboard");
+const form = useForm({
+  defaultValues: {
+    name: "",
+    email: "",
+    password: "",
+  },
+  validators: {
+    onSubmit: signUpSchema,
+    onChange: signUpSchema,
+  },
+  onSubmit: async ({ value: { name, email, password } }) => {
+    // TODO: add toasts
+    // TODO: handle if email or username is already taken
+
+    await authClient.signUp.email({
+      name,
+      email,
+      password,
+      fetchOptions: {
+        onSuccess: async () => {
+          await navigateTo("/dashboard");
+        },
       },
-    },
-  });
+    });
+  },
+});
 </script>
 
 <template>
-  <form class="space-y-4" @submit.prevent="handleSubmit">
-    <div class="flex flex-col">
-      <label for="name">Name</label>
-      <input id="name" v-model="name" type="text" name="name" class="border-2 border-accent" >
-    </div>
-
-    <div class="flex flex-col">
-      <label for="email">Email</label>
-      <input id="email" v-model="email" type="email" name="email" class="border-2 border-accent" >
-    </div>
-
-    <div class="flex flex-col">
-      <label for="password">Password</label>
-      <input
-        id="password"
-        v-model="password"
-        type="password"
-        name="password"
-        minlength="8"
-        class="border-2 border-accent"
-      >
-    </div>
-
-    <UiButton type="submit">Sign Up</UiButton>
-  </form>
-
-  <p class="text-center text-sm">
-    Already have an account?
-    <NuxtLink to="/sign-in" class="hover:underline">Sign In</NuxtLink>
-  </p>
+  <section class="px-2">
+    <Card class="mx-auto w-full sm:max-w-md">
+      <CardHeader>
+        <CardTitle>Sign Up</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form id="sign-up-form" @submit.prevent="form.handleSubmit">
+          <FieldGroup>
+            <form.Field name="name">
+              <template #default="{ field }">
+                <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
+                  <FieldLabel :for="field.name">Name</FieldLabel>
+                  <Input
+                    :id="field.name"
+                    :name="field.name"
+                    :model-value="field.state.value"
+                    :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
+                    autocomplete="off"
+                    placeholder="John Doe"
+                    @blur="field.handleBlur"
+                    @input="field.handleChange($event.target.value)"
+                  />
+                  <FieldDescription>Choose a unique username for your account.</FieldDescription>
+                  <FieldError
+                    v-if="field.state.meta.isTouched && !field.state.meta.isValid"
+                    :errors="field.state.meta.errors"
+                  />
+                </Field>
+              </template>
+            </form.Field>
+            <form.Field name="email">
+              <template #default="{ field }">
+                <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
+                  <FieldLabel :for="field.name">Email</FieldLabel>
+                  <Input
+                    :id="field.name"
+                    :name="field.name"
+                    :model-value="field.state.value"
+                    :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
+                    autocomplete="off"
+                    placeholder="john.doe@example.com"
+                    @blur="field.handleBlur"
+                    @input="field.handleChange($event.target.value)"
+                  />
+                  <FieldDescription>Use your email to sign in later.</FieldDescription>
+                  <FieldError
+                    v-if="field.state.meta.isTouched && !field.state.meta.isValid"
+                    :errors="field.state.meta.errors"
+                  />
+                </Field>
+              </template>
+            </form.Field>
+            <form.Field name="password">
+              <template #default="{ field }">
+                <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
+                  <FieldLabel :for="field.name">Password</FieldLabel>
+                  <Input
+                    :id="field.name"
+                    type="password"
+                    :name="field.name"
+                    :model-value="field.state.value"
+                    :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
+                    autocomplete="off"
+                    placeholder="********"
+                    @blur="field.handleBlur"
+                    @input="field.handleChange($event.target.value)"
+                  />
+                  <FieldDescription>
+                    <ul class="flex list-disc flex-col gap-1 pl-4 text-sm">
+                      <li
+                        :class="{
+                          'text-destructive':
+                            field.state.meta.isTouched &&
+                            !field.state.meta.isValid &&
+                            field.state.meta.errors.some(
+                              (e) =>
+                                (e as ZodIssue).code === 'too_small' ||
+                                (e as ZodIssue).code === 'too_long',
+                            ),
+                        }"
+                      >
+                        Must be between 8 and 128 characters.
+                      </li>
+                      <li
+                        :class="{
+                          'text-destructive':
+                            field.state.meta.isTouched &&
+                            !field.state.meta.isValid &&
+                            field.state.meta.errors.some(
+                              (e) => (e as ZodIssue).params?.details === 'lowercase_required',
+                            ),
+                        }"
+                      >
+                        Must contain at least one lowercase letter.
+                      </li>
+                      <li
+                        :class="{
+                          'text-destructive':
+                            field.state.meta.isTouched &&
+                            !field.state.meta.isValid &&
+                            field.state.meta.errors.some(
+                              (e) => (e as ZodIssue).params?.details === 'uppercase_required',
+                            ),
+                        }"
+                      >
+                        Must contain at least one uppercase letter.
+                      </li>
+                      <li
+                        :class="{
+                          'text-destructive':
+                            field.state.meta.isTouched &&
+                            !field.state.meta.isValid &&
+                            field.state.meta.errors.some(
+                              (e) => (e as ZodIssue).params?.details === 'digit_required',
+                            ),
+                        }"
+                      >
+                        Must contain at least one digit.
+                      </li>
+                      <li
+                        :class="{
+                          'text-destructive':
+                            field.state.meta.isTouched &&
+                            !field.state.meta.isValid &&
+                            field.state.meta.errors.some(
+                              (e) => (e as ZodIssue).params?.details === 'special_required',
+                            ),
+                        }"
+                      >
+                        Must contain at least one special character.
+                      </li>
+                    </ul>
+                  </FieldDescription>
+                </Field>
+              </template>
+            </form.Field>
+          </FieldGroup>
+        </form>
+      </CardContent>
+      <CardFooter class="flex-col gap-3">
+        <Button type="submit" form="sign-up-form">Sign Up</Button>
+        <p class="text-center text-sm text-muted-foreground">
+          <span> Already have an account? </span>
+          <NuxtLink to="/sign-in" class="hover:text-foreground hover:underline">Sign In</NuxtLink>
+        </p>
+      </CardFooter>
+    </Card>
+  </section>
 </template>
