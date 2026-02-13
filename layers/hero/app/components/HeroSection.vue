@@ -3,7 +3,7 @@ const { data: session } = await useSsrSession();
 </script>
 
 <template>
-  <section class="mt-6 flex min-h-96 w-full flex-col items-center justify-center bg-secondary">
+  <section class="flex min-h-96 w-full flex-col items-center justify-center bg-secondary">
     <div class="max-w-xl space-y-6 py-4 text-center">
       <h2 class="text-5xl font-bold">Travel Log</h2>
 
