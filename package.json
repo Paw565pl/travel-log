@@ -34,6 +34,7 @@
     "nuxt": "^4.3.1",
     "reka-ui": "^2.8.0",
     "shadcn-nuxt": "2.4.3",
+    "slug": "^11.0.1",
     "tailwind-merge": "^3.4.0",
     "tailwindcss": "^4.1.18",
     "vue": "^3.5.28",
@@ -44,6 +45,7 @@
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.90",
     "@nuxtjs/color-mode": "^4.0.0",
+    "@types/slug": "^5.0.9",
     "drizzle-kit": "^1.0.0-beta.15-859cf75",
     "eslint": "^9.0.0",
     "eslint-plugin-no-relative-import-paths": "^1.6.1",
