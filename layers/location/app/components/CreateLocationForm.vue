@@ -1,4 +1,14 @@
 <script lang="ts" setup>
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -23,20 +33,11 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
 } from "@/components/ui/number-field";
-import { locationSchema } from "@@/layers/dashboard/app/schemas/location-schema";
+import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
 import { useForm } from "@tanstack/vue-form";
 import type { RouteLocationNormalizedGeneric } from "vue-router";
+import { toast } from "vue-sonner";
 import type z from "zod";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 
 const defaultValues: z.infer<typeof locationSchema> = {
   name: "",
@@ -50,8 +51,18 @@ const form = useForm({
   validators: {
     onSubmit: locationSchema,
   },
-  onSubmit: ({ value: formData }) => {
-    console.log(formData);
+  onSubmit: async ({ value: formData }) => {
+    try {
+      const insertedLocation = await $fetch("/api/locations", {
+        method: "POST",
+        body: formData,
+      });
+      console.log(insertedLocation);
+
+      toast.success("Location added successfully!");
+    } catch {
+      toast.error("Something went wrong! Please try again later.");
+    }
   },
 });
 
