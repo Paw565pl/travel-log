@@ -21,12 +21,13 @@ const form = useForm({
     name: "",
     email: "",
     password: "",
+    confirmPassword: "",
   },
   validators: {
     onSubmit: signUpSchema,
     onChange: signUpSchema,
   },
-  onSubmit: async ({ value: { name, email, password } }) => {
+  onSubmit: async ({ value: { name, email, password, confirmPassword: _ } }) => {
     await authClient.signUp.email({
       name,
       email,
@@ -79,6 +80,7 @@ const form = useForm({
                 </Field>
               </template>
             </form.Field>
+
             <form.Field name="email">
               <template #default="{ field }">
                 <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
@@ -100,6 +102,7 @@ const form = useForm({
                 </Field>
               </template>
             </form.Field>
+
             <form.Field name="password">
               <template #default="{ field }">
                 <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
@@ -193,9 +196,34 @@ const form = useForm({
                 </Field>
               </template>
             </form.Field>
+
+            <form.Field name="confirmPassword">
+              <template #default="{ field }">
+                <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
+                  <FieldLabel :for="field.name">Confirm Password</FieldLabel>
+                  <Input
+                    :id="field.name"
+                    type="password"
+                    :name="field.name"
+                    :model-value="field.state.value"
+                    :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
+                    autocomplete="off"
+                    placeholder="********"
+                    @blur="field.handleBlur"
+                    @input="field.handleChange($event.target.value)"
+                  />
+                  <FieldDescription> Please confirm your password. </FieldDescription>
+                  <FieldError
+                    v-if="field.state.meta.isTouched && !field.state.meta.isValid"
+                    :errors="field.state.meta.errors"
+                  />
+                </Field>
+              </template>
+            </form.Field>
           </FieldGroup>
         </form>
       </CardContent>
+
       <CardFooter class="flex-col gap-3">
         <form.Subscribe>
           <template #default="{ isFormValid, isPristine, isSubmitting }">
