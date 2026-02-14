@@ -115,7 +115,7 @@ const form = useForm({
                     @blur="field.handleBlur"
                     @input="field.handleChange($event.target.value)"
                   />
-                  <FieldDescription>
+                  <FieldDescription as="div">
                     <ul class="flex list-disc flex-col gap-1 pl-4 text-sm">
                       <li
                         :class="{
@@ -197,7 +197,17 @@ const form = useForm({
         </form>
       </CardContent>
       <CardFooter class="flex-col gap-3">
-        <Button type="submit" form="sign-up-form">Sign Up</Button>
+        <form.Subscribe>
+          <template #default="{ isFormValid, isPristine, isSubmitting }">
+            <Button
+              type="submit"
+              form="sign-up-form"
+              :aria-disabled="!isFormValid || isPristine || isSubmitting"
+              >Sign Up</Button
+            >
+          </template>
+        </form.Subscribe>
+
         <p class="text-center text-sm text-muted-foreground">
           <span> Already have an account? </span>
           <NuxtLink to="/sign-in" class="hover:text-foreground hover:underline">Sign In</NuxtLink>

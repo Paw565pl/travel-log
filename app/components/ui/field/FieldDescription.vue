@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
 import { cn } from "@/utils/cn";
+import type { AsTag } from "reka-ui";
 
 const props = defineProps<{
+  as?: AsTag;
   class?: HTMLAttributes["class"];
 }>();
 </script>
 
 <template>
-  <p
+  <component
+    :is="props.as || 'p'"
     data-slot="field-description"
     :class="
       cn(
@@ -20,5 +23,5 @@ const props = defineProps<{
     "
   >
     <slot />
-  </p>
+  </component>
 </template>
