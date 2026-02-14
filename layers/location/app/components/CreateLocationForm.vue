@@ -79,7 +79,11 @@ const onConfirm = async () => await navigateTo(navigationTarget.value);
 onBeforeRouteLeave((to) => {
   if (navigationTarget.value === to) return true;
 
-  if (form.state.isDirty && !isDialogOpen.value) {
+  if (
+    form.state.isDirty &&
+    !(form.state.isSubmitting || form.state.isSubmitted) &&
+    !isDialogOpen.value
+  ) {
     isDialogOpen.value = true;
     navigationTarget.value = to;
 
