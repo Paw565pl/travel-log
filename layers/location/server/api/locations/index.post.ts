@@ -1,5 +1,6 @@
 import { auth } from "@@/layers/auth/app/lib/auth/auth-config";
 import { locations } from "@@/layers/location/app/lib/db/schema";
+import { locationsIndexes } from "@@/layers/location/app/lib/db/schema/locations";
 import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
 import type { SQL } from "bun";
 import type { DrizzleError } from "drizzle-orm";
@@ -38,11 +39,20 @@ export default defineEventHandler(async (event) => {
   } catch (e) {
     const postgresError = (e as DrizzleError).cause as SQL.PostgresError;
 
-    if (postgresError.errno === "23505" && postgresError.constraint === "locations_slug_key") {
-      return createError({
-        status: 409,
-        message: "Location with given name already exists.",
-      });
+    if (postgresError.errno === "23505") {
+      if (postgresError.constraint === locationsIndexes.uniqueSlug) {
+        return createError({
+          status: 409,
+          message: "Location with given name already exists.",
+        });
+      }
+
+      if (postgresError.constraint === locationsIndexes.uniqueNamePerUser) {
+        return createError({
+          status: 409,
+          message: "You have already added location with given name.",
+        });
+      }
     }
 
     return createError({

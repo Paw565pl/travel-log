@@ -66,7 +66,7 @@ const form = useForm({
     } catch (e) {
       const error = e as FetchError;
 
-      if (error.status === 409) toast.error("Location with given name already exists.");
+      if (error.status === 409) toast.error(error.data.message);
       else toast.error("Something went wrong! Please try again later.");
     }
   },
