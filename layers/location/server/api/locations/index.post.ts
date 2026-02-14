@@ -1,6 +1,8 @@
 import { auth } from "@@/layers/auth/app/lib/auth/auth-config";
 import { locations } from "@@/layers/location/app/lib/db/schema";
 import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
+import type { SQL } from "bun";
+import type { DrizzleError } from "drizzle-orm";
 import slug from "slug";
 
 import { db } from "@/lib/db";
@@ -20,16 +22,31 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const locationSlug = slug(result.data.name);
-  const insertedLocation = await db
-    .insert(locations)
-    .values({
-      ...result.data,
-      userId: session.user.id,
-      slug: locationSlug,
-    })
-    .returning();
+  try {
+    const locationSlug = slug(result.data.name);
+    const insertedLocation = await db
+      .insert(locations)
+      .values({
+        ...result.data,
+        userId: session.user.id,
+        slug: locationSlug,
+      })
+      .returning();
 
-  setResponseStatus(event, 201);
-  return insertedLocation;
+    setResponseStatus(event, 201);
+    return insertedLocation;
+  } catch (e) {
+    const postgresError = (e as DrizzleError).cause as SQL.PostgresError;
+
+    if (postgresError.errno === "23505" && postgresError.constraint === "locations_slug_key") {
+      return createError({
+        status: 409,
+        message: "Location with given name already exists.",
+      });
+    }
+
+    return createError({
+      status: 500,
+    });
+  }
 });

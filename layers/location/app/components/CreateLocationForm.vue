@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/number-field";
 import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
 import { useForm } from "@tanstack/vue-form";
+import type { FetchError } from "ofetch";
 import type { RouteLocationNormalizedGeneric } from "vue-router";
 import { toast } from "vue-sonner";
 import type z from "zod";
@@ -62,8 +63,11 @@ const form = useForm({
 
       toast.success("Location added successfully!");
       await navigateTo("/dashboard");
-    } catch {
-      toast.error("Something went wrong! Please try again later.");
+    } catch (e) {
+      const error = e as FetchError;
+
+      if (error.status === 409) toast.error("Location with given name already exists.");
+      else toast.error("Something went wrong! Please try again later.");
     }
   },
 });
