@@ -8,6 +8,7 @@ import { signInSchema } from "@@/layers/auth/app/schemas/sign-in-schema";
 import { useForm } from "@tanstack/vue-form";
 import { toast } from "vue-sonner";
 
+const { csrf } = useCsrf();
 const form = useForm({
   defaultValues: {
     email: "",
@@ -31,6 +32,9 @@ const form = useForm({
 
           if (errorCode === "INVALID_EMAIL_OR_PASSWORD") toast.error("Invalid email or password.");
           else toast.error("Something went wrong! Please try again later.");
+        },
+        headers: {
+          "csrf-token": csrf,
         },
       },
     });

@@ -22,6 +22,7 @@ import { useForm } from "@tanstack/vue-form";
 import type { RouteLocationNormalizedGeneric } from "vue-router";
 import { toast } from "vue-sonner";
 
+const { csrf } = useCsrf();
 const form = useForm({
   defaultValues: {
     name: "",
@@ -49,6 +50,9 @@ const form = useForm({
           if (errorCode === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL")
             toast.error("User with this email already exists. Please use another email.");
           else toast.error("Something went wrong! Please try again later.");
+        },
+        headers: {
+          "csrf-token": csrf,
         },
       },
     });

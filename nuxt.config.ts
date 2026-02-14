@@ -17,6 +17,7 @@ export default defineNuxtConfig({
     "@nuxt/a11y",
     "shadcn-nuxt",
     "@nuxtjs/color-mode",
+    "nuxt-csurf",
   ],
   eslint: {
     config: {

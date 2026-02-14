@@ -46,6 +46,7 @@ const defaultValues: z.infer<typeof locationSchema> = {
   long: 0,
 };
 
+const { $csrfFetch } = useNuxtApp();
 const form = useForm({
   defaultValues,
   validators: {
@@ -53,7 +54,7 @@ const form = useForm({
   },
   onSubmit: async ({ value: formData }) => {
     try {
-      const insertedLocation = await $fetch("/api/locations", {
+      const insertedLocation = await $csrfFetch("/api/locations", {
         method: "POST",
         body: formData,
       });
