@@ -25,7 +25,18 @@ import {
 } from "@/components/ui/number-field";
 import { locationSchema } from "@@/layers/dashboard/app/schemas/location-schema";
 import { useForm } from "@tanstack/vue-form";
+import type { RouteLocationNormalizedGeneric } from "vue-router";
 import type z from "zod";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const defaultValues: z.infer<typeof locationSchema> = {
   name: "",
@@ -43,9 +54,42 @@ const form = useForm({
     console.log(formData);
   },
 });
+
+const isDialogOpen = ref(false);
+const navigationTarget = ref<RouteLocationNormalizedGeneric | null>(null);
+
+const onCancel = () => {
+  isDialogOpen.value = false;
+  navigationTarget.value = null;
+};
+const onConfirm = async () => await navigateTo(navigationTarget.value);
+
+onBeforeRouteLeave((to) => {
+  if (navigationTarget.value === to) return true;
+
+  if (form.state.isDirty && !isDialogOpen.value) {
+    isDialogOpen.value = true;
+    navigationTarget.value = to;
+
+    return false;
+  }
+});
 </script>
 
 <template>
+  <AlertDialog :open="isDialogOpen">
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>Are you sure you want to leave?</AlertDialogTitle>
+        <AlertDialogDescription> All unsaved changes will be lost. </AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel @click="onCancel">Cancel</AlertDialogCancel>
+        <AlertDialogAction @click="onConfirm">Continue</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+
   <Card class="mx-auto w-full sm:max-w-md">
     <CardHeader>
       <CardTitle>Add Location</CardTitle>

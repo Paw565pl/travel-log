@@ -1,4 +1,14 @@
 <script lang="ts" setup>
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -9,6 +19,7 @@ import {
   type PasswordValidationIssue,
 } from "@@/layers/auth/app/schemas/sign-up-schema";
 import { useForm } from "@tanstack/vue-form";
+import type { RouteLocationNormalizedGeneric } from "vue-router";
 import { toast } from "vue-sonner";
 
 const form = useForm({
@@ -43,9 +54,42 @@ const form = useForm({
     });
   },
 });
+
+const isDialogOpen = ref(false);
+const navigationTarget = ref<RouteLocationNormalizedGeneric | null>(null);
+
+const onCancel = () => {
+  isDialogOpen.value = false;
+  navigationTarget.value = null;
+};
+const onConfirm = async () => await navigateTo(navigationTarget.value);
+
+onBeforeRouteLeave((to) => {
+  if (navigationTarget.value === to) return true;
+
+  if (form.state.isDirty && !isDialogOpen.value) {
+    isDialogOpen.value = true;
+    navigationTarget.value = to;
+
+    return false;
+  }
+});
 </script>
 
 <template>
+  <AlertDialog :open="isDialogOpen">
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>Are you sure you want to leave?</AlertDialogTitle>
+        <AlertDialogDescription> All unsaved changes will be lost. </AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel @click="onCancel">Cancel</AlertDialogCancel>
+        <AlertDialogAction @click="onConfirm">Continue</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+
   <section class="px-2">
     <Card class="mx-auto w-full sm:max-w-md">
       <CardHeader>
