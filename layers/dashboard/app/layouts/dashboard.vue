@@ -25,7 +25,7 @@ const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toStr
         </main>
       </div>
 
-      <Toaster :close-button="true" />
+      <Toaster />
     </SidebarProvider>
   </div>
 </template>

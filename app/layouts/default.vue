@@ -11,6 +11,6 @@ import { Toaster } from "@/components/ui/sonner";
       <slot />
     </main>
 
-    <Toaster :close-button="true" />
+    <Toaster />
   </div>
 </template>
