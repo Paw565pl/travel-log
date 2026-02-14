@@ -25,25 +25,22 @@ import {
 } from "@/components/ui/number-field";
 import { locationSchema } from "@@/layers/dashboard/app/schemas/location-schema";
 import { useForm } from "@tanstack/vue-form";
+import type z from "zod";
+
+const defaultValues: z.infer<typeof locationSchema> = {
+  name: "",
+  description: null,
+  lat: 0,
+  long: 0,
+};
 
 const form = useForm({
-  defaultValues: {
-    name: "",
-    description: "",
-    lat: "",
-    long: "",
-  },
+  defaultValues,
   validators: {
     onSubmit: locationSchema,
   },
-  onSubmit: ({ value: rawFormData }) => {
-    const parsedFormData = {
-      ...rawFormData,
-      lat: Number(rawFormData.lat),
-      long: Number(rawFormData.long),
-      description: rawFormData.description.length > 0 ? rawFormData.description : null,
-    };
-    console.log(parsedFormData);
+  onSubmit: ({ value: formData }) => {
+    console.log(formData);
   },
 });
 </script>
@@ -90,16 +87,18 @@ const form = useForm({
                     :id="field.name"
                     :name="field.name"
                     :model-value="field.state.value"
-                    :rows="6"
-                    class="max-h-96 min-h-32 resize-none"
                     :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
+                    :rows="6"
+                    :maxlength="locationSchema.shape.description.unwrap().maxLength"
+                    class="max-h-108 min-h-36 resize-none"
+                    autocomplete="off"
                     @blur="field.handleBlur"
                     @input="field.handleChange($event.target.value)"
                   />
                   <InputGroupAddon align="block-end" class="justify-end">
-                    <InputGroupText class="tabular-nums">
+                    <InputGroupText>
                       {{ field.state.value?.length || 0 }}/{{
-                        locationSchema.shape.description.maxLength
+                        locationSchema.shape.description.unwrap().maxLength
                       }}
                       characters
                     </InputGroupText>
@@ -120,17 +119,26 @@ const form = useForm({
               <template #default="{ field }">
                 <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
                   <FieldLabel :for="field.name">Latitude</FieldLabel>
-                  <NumberField>
+                  <NumberField
+                    :min="locationSchema.shape.lat.minValue ?? undefined"
+                    :max="locationSchema.shape.lat.maxValue ?? undefined"
+                    :model-value="field.state.value"
+                    :step="0.000001"
+                    :format-options="{
+                      useGrouping: false,
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 10,
+                    }"
+                    @update:model-value="(v) => field.handleChange(v)"
+                  >
                     <NumberFieldContent>
                       <NumberFieldDecrement />
                       <NumberFieldInput
                         :id="field.name"
                         :name="field.name"
-                        :model-value="field.state.value"
                         :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
                         autocomplete="off"
                         @blur="field.handleBlur"
-                        @input="field.handleChange($event.target.value)"
                       />
                       <NumberFieldIncrement />
                     </NumberFieldContent>
@@ -142,21 +150,31 @@ const form = useForm({
                 </Field>
               </template>
             </form.Field>
+
             <form.Field name="long">
               <template #default="{ field }">
                 <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
                   <FieldLabel :for="field.name">Longitude</FieldLabel>
-                  <NumberField>
+                  <NumberField
+                    :min="locationSchema.shape.long.minValue ?? undefined"
+                    :max="locationSchema.shape.long.maxValue ?? undefined"
+                    :model-value="field.state.value"
+                    :step="0.000001"
+                    :format-options="{
+                      useGrouping: false,
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 10,
+                    }"
+                    @update:model-value="(v) => field.handleChange(v)"
+                  >
                     <NumberFieldContent>
                       <NumberFieldDecrement />
                       <NumberFieldInput
                         :id="field.name"
                         :name="field.name"
-                        :model-value="field.state.value"
                         :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
                         autocomplete="off"
                         @blur="field.handleBlur"
-                        @input="field.handleChange($event.target.value)"
                       />
                       <NumberFieldIncrement />
                     </NumberFieldContent>
@@ -172,10 +190,18 @@ const form = useForm({
         </FieldGroup>
       </form>
     </CardContent>
+
     <CardFooter>
       <Field orientation="horizontal" class="flex justify-between">
         <Button type="button" variant="outline" @click="form.reset()"> Reset </Button>
-        <Button type="submit" form="create-location-form"> Submit </Button>
+
+        <form.Subscribe>
+          <template #default="{ isSubmitting }">
+            <Button type="submit" form="create-location-form" :aria-disabled="isSubmitting"
+              >Add</Button
+            >
+          </template>
+        </form.Subscribe>
       </Field>
     </CardFooter>
   </Card>
