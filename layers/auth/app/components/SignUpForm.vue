@@ -3,14 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { useForm } from "@tanstack/vue-form";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 import { signUpSchema } from "@@/layers/auth/app/schemas/sign-up-schema";
+import { useForm } from "@tanstack/vue-form";
+import { toast } from "vue-sonner";
 
-interface ZodIssue {
-  code: string;
+interface PasswordValidationIssue {
+  code: "too_small" | "too_long" | "custom";
   message: string;
-  path: string[];
   params?: {
     details?: string;
   };
@@ -27,9 +27,6 @@ const form = useForm({
     onChange: signUpSchema,
   },
   onSubmit: async ({ value: { name, email, password } }) => {
-    // TODO: add toasts
-    // TODO: handle if email or username is already taken
-
     await authClient.signUp.email({
       name,
       email,
@@ -37,6 +34,14 @@ const form = useForm({
       fetchOptions: {
         onSuccess: async () => {
           await navigateTo("/dashboard");
+          toast.success("You have successfully signed up!");
+        },
+        onError: ({ error }) => {
+          const errorCode: keyof typeof authClient.$ERROR_CODES = error.code;
+
+          if (errorCode === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL")
+            toast.error("User with this email already exists. Please use another email.");
+          else toast.error("Something went wrong! Please try again later.");
         },
       },
     });
@@ -62,7 +67,6 @@ const form = useForm({
                     :name="field.name"
                     :model-value="field.state.value"
                     :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
-                    autocomplete="off"
                     placeholder="John Doe"
                     @blur="field.handleBlur"
                     @input="field.handleChange($event.target.value)"
@@ -84,7 +88,6 @@ const form = useForm({
                     :name="field.name"
                     :model-value="field.state.value"
                     :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
-                    autocomplete="off"
                     placeholder="john.doe@example.com"
                     @blur="field.handleBlur"
                     @input="field.handleChange($event.target.value)"
@@ -119,11 +122,13 @@ const form = useForm({
                           'text-destructive':
                             field.state.meta.isTouched &&
                             !field.state.meta.isValid &&
-                            field.state.meta.errors.some(
-                              (e) =>
-                                (e as ZodIssue).code === 'too_small' ||
-                                (e as ZodIssue).code === 'too_long',
-                            ),
+                            field.state.meta.errors.some((e) => {
+                              const validationIssue = e as PasswordValidationIssue;
+                              return (
+                                validationIssue.code === 'too_small' ||
+                                validationIssue.code === 'too_long'
+                              );
+                            }),
                         }"
                       >
                         Must be between 8 and 128 characters.
@@ -134,7 +139,9 @@ const form = useForm({
                             field.state.meta.isTouched &&
                             !field.state.meta.isValid &&
                             field.state.meta.errors.some(
-                              (e) => (e as ZodIssue).params?.details === 'lowercase_required',
+                              (e) =>
+                                (e as PasswordValidationIssue).params?.details ===
+                                'lowercase_required',
                             ),
                         }"
                       >
@@ -146,7 +153,9 @@ const form = useForm({
                             field.state.meta.isTouched &&
                             !field.state.meta.isValid &&
                             field.state.meta.errors.some(
-                              (e) => (e as ZodIssue).params?.details === 'uppercase_required',
+                              (e) =>
+                                (e as PasswordValidationIssue).params?.details ===
+                                'uppercase_required',
                             ),
                         }"
                       >
@@ -158,7 +167,8 @@ const form = useForm({
                             field.state.meta.isTouched &&
                             !field.state.meta.isValid &&
                             field.state.meta.errors.some(
-                              (e) => (e as ZodIssue).params?.details === 'digit_required',
+                              (e) =>
+                                (e as PasswordValidationIssue).params?.details === 'digit_required',
                             ),
                         }"
                       >
@@ -170,7 +180,9 @@ const form = useForm({
                             field.state.meta.isTouched &&
                             !field.state.meta.isValid &&
                             field.state.meta.errors.some(
-                              (e) => (e as ZodIssue).params?.details === 'special_required',
+                              (e) =>
+                                (e as PasswordValidationIssue).params?.details ===
+                                'special_required',
                             ),
                         }"
                       >
