@@ -60,6 +60,7 @@ const form = useForm({
       console.log(insertedLocation);
 
       toast.success("Location added successfully!");
+      await navigateTo("/dashboard");
     } catch {
       toast.error("Something went wrong! Please try again later.");
     }
@@ -182,7 +183,7 @@ onBeforeRouteLeave((to) => {
                     :format-options="{
                       useGrouping: false,
                       minimumFractionDigits: 2,
-                      maximumFractionDigits: 10,
+                      maximumFractionDigits: 15,
                     }"
                     @update:model-value="(v) => field.handleChange(v)"
                   >
@@ -218,7 +219,7 @@ onBeforeRouteLeave((to) => {
                     :format-options="{
                       useGrouping: false,
                       minimumFractionDigits: 2,
-                      maximumFractionDigits: 10,
+                      maximumFractionDigits: 15,
                     }"
                     @update:model-value="(v) => field.handleChange(v)"
                   >
