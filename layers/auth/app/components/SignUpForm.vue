@@ -6,18 +6,10 @@ import { Input } from "@/components/ui/input";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 import {
   signUpSchema,
-  type PasswordValidationIssueDetails,
+  type PasswordValidationIssue,
 } from "@@/layers/auth/app/schemas/sign-up-schema";
 import { useForm } from "@tanstack/vue-form";
 import { toast } from "vue-sonner";
-
-interface PasswordValidationIssue {
-  code: "too_small" | "too_long" | "custom";
-  message: string;
-  params?: {
-    details?: PasswordValidationIssueDetails;
-  };
-}
 
 const form = useForm({
   defaultValues: {

@@ -7,7 +7,13 @@ const passwordValidationIssueDetails = {
   specialRequired: "specialRequired",
 } as const;
 
-export type PasswordValidationIssueDetails = keyof typeof passwordValidationIssueDetails;
+export interface PasswordValidationIssue {
+  code: "too_small" | "too_long" | "custom";
+  message: string;
+  params?: {
+    details?: keyof typeof passwordValidationIssueDetails;
+  };
+}
 
 export const signUpSchema = z
   .object({
