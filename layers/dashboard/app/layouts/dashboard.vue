@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { SIDEBAR_COOKIE_NAME } from "@/components/ui/sidebar/utils";
+import "vue-sonner/style.css";
+import { Toaster } from "@/components/ui/sonner";
 
 const sidebarDefaultOpenValue = useCookie(SIDEBAR_COOKIE_NAME);
 const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toString() === "true");
@@ -22,6 +24,8 @@ const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toStr
           <slot />
         </main>
       </div>
+
+      <Toaster :close-button="true" />
     </SidebarProvider>
   </div>
 </template>
