@@ -11,5 +11,18 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql
 
+  pgadmin4:
+    image: dpage/pgadmin4:9
+    restart: on-failure
+    ports:
+      - "7000:7000"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.dev
+      PGADMIN_DEFAULT_PASSWORD: password
+      PGADMIN_LISTEN_PORT: 7000
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+
 volumes:
   postgres-data:
+  pgadmin-data:
