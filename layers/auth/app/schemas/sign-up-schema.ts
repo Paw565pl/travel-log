@@ -1,5 +1,14 @@
 import * as z from "zod";
 
+const passwordValidationIssueDetails = {
+  lowercaseRequired: "lowercaseRequired",
+  uppercaseRequired: "uppercaseRequired",
+  digitRequired: "digitRequired",
+  specialRequired: "specialRequired",
+} as const;
+
+export type PasswordValidationIssueDetails = keyof typeof passwordValidationIssueDetails;
+
 export const signUpSchema = z
   .object({
     name: z
@@ -18,19 +27,19 @@ export const signUpSchema = z
       .max(128, "Password must be at most 128 characters.")
       .refine((value) => /[a-z]+/.test(value), {
         error: "Password must contain at least one lowercase letter.",
-        params: { details: "lowercase_required" },
+        params: { details: passwordValidationIssueDetails.lowercaseRequired },
       })
       .refine((value) => /[A-Z]+/.test(value), {
         error: "Password must contain at least one uppercase letter.",
-        params: { details: "uppercase_required" },
+        params: { details: passwordValidationIssueDetails.uppercaseRequired },
       })
       .refine((value) => /[0-9]+/.test(value), {
         error: "Password must contain at least one digit.",
-        params: { details: "digit_required" },
+        params: { details: passwordValidationIssueDetails.digitRequired },
       })
       .refine((value) => /[^a-zA-Z0-9\s]+/.test(value), {
         error: "Password must contain at least one special character.",
-        params: { details: "special_required" },
+        params: { details: passwordValidationIssueDetails.specialRequired },
       }),
     confirmPassword: z.string().trim(),
   })

@@ -4,7 +4,10 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
-import { signUpSchema } from "@@/layers/auth/app/schemas/sign-up-schema";
+import {
+  signUpSchema,
+  type PasswordValidationIssueDetails,
+} from "@@/layers/auth/app/schemas/sign-up-schema";
 import { useForm } from "@tanstack/vue-form";
 import { toast } from "vue-sonner";
 
@@ -12,7 +15,7 @@ interface PasswordValidationIssue {
   code: "too_small" | "too_long" | "custom";
   message: string;
   params?: {
-    details?: string;
+    details?: PasswordValidationIssueDetails;
   };
 }
 
@@ -144,7 +147,7 @@ const form = useForm({
                             field.state.meta.errors.some(
                               (e) =>
                                 (e as PasswordValidationIssue).params?.details ===
-                                'lowercase_required',
+                                'lowercaseRequired',
                             ),
                         }"
                       >
@@ -158,7 +161,7 @@ const form = useForm({
                             field.state.meta.errors.some(
                               (e) =>
                                 (e as PasswordValidationIssue).params?.details ===
-                                'uppercase_required',
+                                'uppercaseRequired',
                             ),
                         }"
                       >
@@ -171,7 +174,7 @@ const form = useForm({
                             !field.state.meta.isValid &&
                             field.state.meta.errors.some(
                               (e) =>
-                                (e as PasswordValidationIssue).params?.details === 'digit_required',
+                                (e as PasswordValidationIssue).params?.details === 'digitRequired',
                             ),
                         }"
                       >
@@ -185,7 +188,7 @@ const form = useForm({
                             field.state.meta.errors.some(
                               (e) =>
                                 (e as PasswordValidationIssue).params?.details ===
-                                'special_required',
+                                'specialRequired',
                             ),
                         }"
                       >
