@@ -29,3 +29,5 @@ export const locations = pgTable(
   },
   (t) => [unique(locationsIndexes.uniqueNamePerUser).on(t.name, t.userId)],
 );
+
+export type LocationEntity = typeof locations.$inferSelect;

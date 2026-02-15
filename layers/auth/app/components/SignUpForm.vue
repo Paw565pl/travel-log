@@ -62,11 +62,11 @@ const form = useForm({
 const isDialogOpen = ref(false);
 const navigationTarget = ref<RouteLocationNormalizedGeneric | null>(null);
 
-const onCancel = () => {
+const handleCancel = () => {
   isDialogOpen.value = false;
   navigationTarget.value = null;
 };
-const onConfirm = async () => await navigateTo(navigationTarget.value);
+const handleConfirm = async () => await navigateTo(navigationTarget.value);
 
 onBeforeRouteLeave((to) => {
   if (navigationTarget.value === to) return true;
@@ -92,8 +92,8 @@ onBeforeRouteLeave((to) => {
         <AlertDialogDescription> All unsaved changes will be lost. </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel @click="onCancel">Cancel</AlertDialogCancel>
-        <AlertDialogAction @click="onConfirm">Continue</AlertDialogAction>
+        <AlertDialogCancel @click="handleCancel">Cancel</AlertDialogCancel>
+        <AlertDialogAction @click="handleConfirm">Continue</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
