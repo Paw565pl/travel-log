@@ -11,4 +11,5 @@ export const db = drizzle({
   client,
   schema,
   relations: { ...relations.authRelations },
+  logger: serverEnv.NODE_ENV === "development",
 });
