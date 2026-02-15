@@ -1,5 +1,5 @@
 import { auth } from "@@/layers/auth/app/lib/auth/auth-config";
-import { locationRepository } from "@@/layers/location/app/repositories/location-repository";
+import { createLocationQuery } from "@@/layers/location/app/lib/db/queries/create-location-query";
 import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
 
 export default defineEventHandler(async (event) => {
@@ -17,7 +17,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const result = await locationRepository.create(session.user.id, validationResult.data);
+  const result = await createLocationQuery(session.user.id, validationResult.data);
 
   return result.match(
     (location) => {
