@@ -8,7 +8,7 @@ import type { SQL } from "bun";
 import type { DrizzleError } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
 import type { Result } from "neverthrow";
-import { errAsync, okAsync } from "neverthrow";
+import { err, ok } from "neverthrow";
 import slug from "slug";
 
 import { db } from "@/lib/db";
@@ -40,23 +40,24 @@ export const createLocationQuery = async (
           userId,
         })
         .returning();
+      if (!insertedLocation) return err({ code: "UNKNOWN_ERROR" });
 
-      return okAsync(insertedLocation!);
+      return ok(insertedLocation);
     } catch (e) {
       const postgresError = (e as DrizzleError).cause as SQL.PostgresError;
 
       if (postgresError.errno === "23505") {
         if (postgresError.constraint === locationsIndexes.uniqueSlug) {
           if (i < SLUG_RETRIES - 1) continue;
-          return errAsync({ code: "NAME_ALREADY_EXISTS" });
+          return err({ code: "NAME_ALREADY_EXISTS" });
         }
 
         if (postgresError.constraint === locationsIndexes.uniqueNamePerUser) {
-          return errAsync({ code: "NAME_ALREADY_EXISTS_FOR_USER" });
+          return err({ code: "NAME_ALREADY_EXISTS_FOR_USER" });
         }
       }
     }
   }
 
-  return errAsync({ code: "UNKNOWN_ERROR" });
+  return err({ code: "UNKNOWN_ERROR" });
 };
