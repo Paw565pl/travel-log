@@ -21,13 +21,13 @@ export default defineAuthenticatedEventHandler(async (event) => {
     (error) => {
       switch (error.code) {
         case "NAME_ALREADY_EXISTS":
-          return createError({
+          throw createError({
             status: 409,
             message: "Location with given name already exists.",
           });
 
         case "NAME_ALREADY_EXISTS_FOR_USER":
-          return createError({
+          throw createError({
             status: 409,
             message: "You have already added location with given name.",
           });
@@ -39,7 +39,7 @@ export default defineAuthenticatedEventHandler(async (event) => {
           error satisfies never;
       }
 
-      return createError({
+      throw createError({
         status: 500,
       });
     },
