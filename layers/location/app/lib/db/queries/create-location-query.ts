@@ -1,18 +1,30 @@
 import { locations } from "@@/layers/location/app/lib/db/schema";
-import { locationsIndexes } from "@@/layers/location/app/lib/db/schema/locations";
+import {
+  locationsIndexes,
+  type LocationEntity,
+} from "@@/layers/location/app/lib/db/schema/locations";
 import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
 import type { SQL } from "bun";
 import type { DrizzleError } from "drizzle-orm";
 import { customAlphabet } from "nanoid";
+import type { Result } from "neverthrow";
 import { errAsync, okAsync } from "neverthrow";
 import slug from "slug";
 
 import { db } from "@/lib/db";
 
+type CreateLocationQueryError =
+  | { code: "NAME_ALREADY_EXISTS" }
+  | { code: "NAME_ALREADY_EXISTS_FOR_USER" }
+  | { code: "UNKNOWN_ERROR" };
+
 const SLUG_RETRIES = 10;
 const nanoId = customAlphabet("1234567890abcdefghijklmnopqrstuvwxyz", 5);
 
-export const createLocationQuery = async (userId: string, locationFormData: LocationFormData) => {
+export const createLocationQuery = async (
+  userId: string,
+  locationFormData: LocationFormData,
+): Promise<Result<LocationEntity, CreateLocationQueryError>> => {
   const baseSlug = slug(locationFormData.name);
 
   for (let i = 0; i < SLUG_RETRIES; i++) {
@@ -36,15 +48,15 @@ export const createLocationQuery = async (userId: string, locationFormData: Loca
       if (postgresError.errno === "23505") {
         if (postgresError.constraint === locationsIndexes.uniqueSlug) {
           if (i < SLUG_RETRIES - 1) continue;
-          return errAsync({ code: "NAME_ALREADY_EXISTS" } as const);
+          return errAsync({ code: "NAME_ALREADY_EXISTS" });
         }
 
         if (postgresError.constraint === locationsIndexes.uniqueNamePerUser) {
-          return errAsync({ code: "NAME_ALREADY_EXISTS_FOR_USER" } as const);
+          return errAsync({ code: "NAME_ALREADY_EXISTS_FOR_USER" });
         }
       }
     }
   }
 
-  return errAsync({ code: "UNKNOWN_ERROR" } as const);
+  return errAsync({ code: "UNKNOWN_ERROR" });
 };
