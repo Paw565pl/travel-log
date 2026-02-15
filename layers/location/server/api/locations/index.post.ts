@@ -1,13 +1,7 @@
-import { auth } from "@@/layers/auth/app/lib/auth/auth-config";
 import { createLocationQuery } from "@@/layers/location/app/lib/db/queries/create-location-query";
 import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
 
-export default defineEventHandler(async (event) => {
-  const session = await auth.api.getSession({
-    headers: event.headers,
-  });
-  if (!session) return createError({ status: 401 });
-
+export default defineAuthenticatedEventHandler(async (event) => {
   const validationResult = await readValidatedBody(event, (body) => locationSchema.safeParse(body));
   if (!validationResult.success) {
     return createError({
@@ -17,7 +11,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const result = await createLocationQuery(session.user.id, validationResult.data);
+  const result = await createLocationQuery(event.context.session.user.id, validationResult.data);
 
   return result.match(
     (location) => {
