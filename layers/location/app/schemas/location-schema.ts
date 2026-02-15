@@ -20,3 +20,5 @@ export const locationSchema = z.object({
     .min(-180, "Longitude must be at least -180.")
     .max(180, "Longitude must be at most 180."),
 });
+
+export type LocationFormData = z.infer<typeof locationSchema>;

@@ -33,14 +33,16 @@ import {
   NumberFieldIncrement,
   NumberFieldInput,
 } from "@/components/ui/number-field";
-import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
+import {
+  locationSchema,
+  type LocationFormData,
+} from "@@/layers/location/app/schemas/location-schema";
 import { useForm } from "@tanstack/vue-form";
 import type { FetchError } from "ofetch";
 import type { RouteLocationNormalizedGeneric } from "vue-router";
 import { toast } from "vue-sonner";
-import type z from "zod";
 
-const defaultValues: z.infer<typeof locationSchema> = {
+const defaultValues: LocationFormData = {
   name: "",
   description: null,
   lat: 0,
