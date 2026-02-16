@@ -1,0 +1,20 @@
+import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
+import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
+import { useMutation } from "@tanstack/vue-query";
+import type { FetchError } from "ofetch";
+
+export const useCreateLocation = () => {
+  const { $csrfFetch } = useNuxtApp();
+
+  return useMutation<LocationEntity, FetchError, LocationFormData>({
+    mutationKey: ["locations", "create"],
+    mutationFn: (data) =>
+      $csrfFetch("/api/locations", {
+        method: "POST",
+        body: data,
+      }),
+    onSuccess: async (_, __, ___, { client }) => {
+      client.invalidateQueries({ queryKey: ["locations"] });
+    },
+  });
+};
