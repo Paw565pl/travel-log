@@ -16,6 +16,7 @@
     "db:migrate": "bunx --bun drizzle-kit migrate"
   },
   "dependencies": {
+    "@indoorequal/vue-maplibre-gl": "^8.4.2",
     "@nuxt/a11y": "1.0.0-alpha.1",
     "@nuxt/eslint": "1.15.1",
     "@nuxt/fonts": "0.14.0",
@@ -32,6 +33,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^1.0.0-beta.15-859cf75",
+    "maplibre-gl": "^5.18.0",
     "nanoid": "^5.1.6",
     "neverthrow": "^8.2.0",
     "nuxt": "^4.3.1",
