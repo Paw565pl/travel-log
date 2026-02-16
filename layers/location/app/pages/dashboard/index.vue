@@ -5,7 +5,5 @@ definePageMeta({
 </script>
 
 <template>
-  <section>
-    <h1>Welcome to dashboard!</h1>
-  </section>
+  <LocationsList />
 </template>
