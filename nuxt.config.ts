@@ -18,6 +18,7 @@ export default defineNuxtConfig({
     "shadcn-nuxt",
     "@nuxtjs/color-mode",
     "nuxt-csurf",
+    "nuxt-maplibre",
   ],
   eslint: {
     config: {
