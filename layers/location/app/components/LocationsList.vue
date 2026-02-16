@@ -14,7 +14,7 @@ if (error.value) throw error.value;
   <h2 class="mb-4 text-2xl">Your Locations</h2>
 
   <section v-if="isFetching || !locations" class="flex flex-wrap gap-3">
-    <UiSkeleton v-for="n in 6" :key="n" class="min-h-48 min-w-64" />
+    <UiSkeleton v-for="n in 4" :key="n" class="min-h-48 min-w-64" />
   </section>
 
   <section v-else-if="locations.length > 0" class="flex flex-wrap gap-3">
