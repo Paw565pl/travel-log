@@ -4,5 +4,6 @@ export const ICONS = {
   signIn: "lucide:log-in",
   signOut: "lucide:log-out",
   locations: "lucide:map",
+  location: "lucide:map-pin",
   addLocation: "lucide:circle-plus",
 } as const;
