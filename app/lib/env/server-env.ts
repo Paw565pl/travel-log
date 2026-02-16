@@ -3,7 +3,7 @@ import * as z from "zod";
 
 export const serverEnv = createEnv({
   server: {
-    NODE_ENV: z.enum(["development", "production", "test"]),
+    NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
     DATABASE_URL: z.url().trim().min(1),
     BETTER_AUTH_SECRET: z.string().trim().min(32),
     BETTER_AUTH_URL: z.url().trim().min(1),
