@@ -14,8 +14,13 @@ import {
 import { ICONS } from "@/constants/icons";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 
-const { path } = useRoute();
 const { csrf } = useCsrf();
+
+const { data: session } = await useSsrSession();
+const userId = computed(() => session.value?.user.id ?? "");
+
+const { data: locations, suspense } = useFetchUserLocations(userId);
+onServerPrefetch(async () => await suspense());
 
 const signOut = async () =>
   await authClient.signOut({
@@ -56,7 +61,11 @@ const items = [
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem v-for="item in items" :key="item.title">
-              <SidebarMenuButton as-child :is-active="path === item.url" :tooltip="item.title">
+              <SidebarMenuButton
+                as-child
+                :is-active="$route.path === item.url"
+                :tooltip="item.title"
+              >
                 <NuxtLink :to="item.url">
                   <Icon :name="item.iconName" />
                   <span>{{ item.title }}</span>
@@ -67,7 +76,26 @@ const items = [
         </SidebarGroupContent>
       </SidebarGroup>
 
-      <div class="block px-2 md:hidden">
+      <div v-if="locations && locations.length > 0" class="px-2">
+        <SidebarSeparator class="mx-0" />
+      </div>
+
+      <SidebarGroup v-if="locations && locations.length > 0">
+        <SidebarGroupContent>
+          <SidebarMenu>
+            <SidebarMenuItem v-for="location in locations" :key="location.id">
+              <SidebarMenuButton as-child :tooltip="location.name">
+                <NuxtLink to="#">
+                  <Icon :name="ICONS.location" />
+                  <span>{{ location.name }}</span>
+                </NuxtLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroupContent>
+      </SidebarGroup>
+
+      <div class="px-2 md:hidden">
         <SidebarSeparator class="mx-0" />
       </div>
 
