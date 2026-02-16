@@ -98,7 +98,7 @@ onBeforeRouteLeave((to) => {
     </AlertDialogContent>
   </AlertDialog>
 
-  <section class="px-2">
+  <section class="px-2 sm:px-4">
     <Card class="mx-auto w-full sm:max-w-md">
       <CardHeader>
         <CardTitle>Sign Up</CardTitle>
