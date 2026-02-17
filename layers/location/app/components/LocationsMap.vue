@@ -49,18 +49,7 @@ effect(() => {
       <UiSkeleton v-if="!mapInstance.isLoaded" class="absolute z-10 size-full" />
 
       <MglMap :map-style="style" :center="CENTER_LOCATION" :zoom="4">
-        <MglMarker
-          v-for="location in locations"
-          :key="location.id"
-          :coordinates="{
-            lat: location.lat,
-            lng: location.long,
-          }"
-        >
-          <template #marker>
-            <LocationMapMarker :tooltip-content="location.name" />
-          </template>
-        </MglMarker>
+        <LocationMapMarker v-for="location in locations" :key="location.id" :location="location" />
 
         <MglNavigationControl />
       </MglMap>
