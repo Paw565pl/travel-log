@@ -24,13 +24,6 @@ export default defineNuxtConfig({
     "nuxt-maplibre",
     "@pinia/nuxt",
   ],
-  eslint: {
-    config: {
-      typescript: {
-        strict: true,
-      },
-    },
-  },
   nitro: {
     preset: "bun",
   },
