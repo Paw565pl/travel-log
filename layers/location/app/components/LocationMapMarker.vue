@@ -44,8 +44,40 @@ const { location, ...mglMarkerProps } = defineProps<Props>();
     </template>
 
     <MglPopup>
-      <h3>{{ location.name }}</h3>
+      <h3 class="text-2xl">{{ location.name }}</h3>
       <p v-if="location.description">{{ location.description }}</p>
     </MglPopup>
   </MglMarker>
 </template>
+
+<style>
+@reference "@/assets/css/main.css";
+
+.maplibregl-popup-content {
+  @apply bg-card text-card-foreground;
+}
+
+.maplibregl-popup-close-button {
+  @apply px-2;
+}
+
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip {
+  @apply border-t-card;
+}
+
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip {
+  @apply border-b-card;
+}
+
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  @apply border-r-card;
+}
+
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  @apply border-l-card;
+}
+</style>

@@ -57,8 +57,10 @@ effect(() => {
   </ClientOnly>
 </template>
 
-<style lang="css">
+<style>
+@reference "@/assets/css/main.css";
+
 .maplibregl-map {
-  border-radius: var(--radius-md);
+  @apply rounded-md;
 }
 </style>
