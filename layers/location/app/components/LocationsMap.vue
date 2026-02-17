@@ -39,22 +39,36 @@ effect(() => {
 </script>
 
 <template>
-  <section class="flex-1">
-    <MglMap :map-style="style" :center="CENTER_LOCATION" :zoom="4">
-      <MglMarker
-        v-for="location in locations"
-        :key="location.id"
-        :coordinates="{
-          lat: location.lat,
-          lng: location.long,
-        }"
-      >
-        <template #marker>
-          <LocationMapMarker :tooltip-content="location.name" />
-        </template>
-      </MglMarker>
+  <ClientOnly>
+    <template #fallback>
+      <UiSkeleton class="flex-1" />
+    </template>
 
-      <MglNavigationControl />
-    </MglMap>
-  </section>
+    <section class="relative flex-1">
+      <UiSkeleton v-if="!mapInstance.isLoaded" class="absolute z-10 size-full" />
+
+      <MglMap :map-style="style" :center="CENTER_LOCATION" :zoom="4">
+        <MglMarker
+          v-for="location in locations"
+          :key="location.id"
+          :coordinates="{
+            lat: location.lat,
+            lng: location.long,
+          }"
+        >
+          <template #marker>
+            <LocationMapMarker :tooltip-content="location.name" />
+          </template>
+        </MglMarker>
+
+        <MglNavigationControl />
+      </MglMap>
+    </section>
+  </ClientOnly>
 </template>
+
+<style lang="css">
+.maplibregl-map {
+  border-radius: var(--radius-md);
+}
+</style>
