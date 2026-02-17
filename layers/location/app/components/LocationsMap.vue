@@ -16,10 +16,9 @@ const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
 
 const { data: locations } = useFetchUserLocations(userId);
-
-effect(() => {
+const locationsBounds = computed(() => {
   const firstLocation = locations.value?.at(0);
-  if (!locations.value || !firstLocation) return;
+  if (!locations.value || !firstLocation) return new LngLatBounds(CENTER_LOCATION);
 
   const startingBounds = new LngLatBounds({
     lat: firstLocation.lat,
@@ -34,22 +33,31 @@ effect(() => {
     startingBounds,
   );
 
-  mapInstance.map?.fitBounds(bounds, {
-    padding: 50,
-  });
+  return bounds;
 });
+effect(() =>
+  mapInstance.map?.fitBounds(locationsBounds.value, {
+    padding: 50,
+  }),
+);
 
 const activeLocationStore = useActiveLocationStore();
 effect(() => {
-  if (activeLocationStore.activeLocation) {
+  if (activeLocationStore.activeLocation && activeLocationStore.shouldFlyTo) {
     mapInstance.map?.flyTo({
       center: {
         lng: activeLocationStore.activeLocation.long,
         lat: activeLocationStore.activeLocation.lat,
       },
-      zoom: 6,
+      zoom: 2,
+      speed: 0.8,
     });
+    return;
   }
+
+  mapInstance.map?.fitBounds(locationsBounds.value, {
+    padding: 50,
+  });
 });
 </script>
 

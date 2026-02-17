@@ -90,8 +90,8 @@ const items = [
               <SidebarMenuButton as-child :tooltip="location.name">
                 <NuxtLink
                   to="#"
-                  @mouseenter="activeLocationStore.activeLocation = location"
-                  @mouseleave="activeLocationStore.activeLocation = null"
+                  @mouseenter="activeLocationStore.setActiveLocation(location)"
+                  @mouseleave="activeLocationStore.setActiveLocation(null)"
                 >
                   <Icon
                     :name="ICONS.location"

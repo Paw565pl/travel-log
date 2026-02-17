@@ -35,8 +35,8 @@ const activeLocationStore = useActiveLocationStore();
               :class="{
                 'text-accent-foreground': location === activeLocationStore.activeLocation,
               }"
-              @mouseenter="activeLocationStore.activeLocation = location"
-              @mouseleave="activeLocationStore.activeLocation = null"
+              @mouseenter="activeLocationStore.setActiveLocation(location, false)"
+              @mouseleave="activeLocationStore.setActiveLocation(null)"
             >
               <path
                 fill="currentColor"
