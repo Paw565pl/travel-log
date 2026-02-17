@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { ICONS } from "@/constants/icons";
+import { useActiveLocationStore } from "@@/layers/location/app/stores/active-location-store";
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
@@ -8,6 +9,8 @@ const { data: locations, isFetching, error, suspense } = useFetchUserLocations(u
 onServerPrefetch(async () => await suspense());
 
 if (error.value) throw error.value;
+
+const activeLocationStore = useActiveLocationStore();
 </script>
 
 <template>
@@ -36,7 +39,16 @@ if (error.value) throw error.value;
       scroll-snap-type: x mandatory;
     "
   >
-    <UiCard v-for="location in locations" :key="location.id" class="min-h-48 min-w-64">
+    <UiCard
+      v-for="location in locations"
+      :key="location.id"
+      class="min-h-48 min-w-64 cursor-pointer"
+      :class="{
+        'border-accent-foreground': location === activeLocationStore.activeLocation,
+      }"
+      @mouseenter="activeLocationStore.activeLocation = location"
+      @mouseleave="activeLocationStore.activeLocation = null"
+    >
       <UiCardHeader>
         <UiCardTitle>{{ location.name }}</UiCardTitle>
         <UiCardDescription as="div">

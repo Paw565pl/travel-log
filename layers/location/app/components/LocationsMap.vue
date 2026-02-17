@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
+import { useActiveLocationStore } from "@@/layers/location/app/stores/active-location-store";
 import { LngLatBounds } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -36,6 +37,19 @@ effect(() => {
   mapInstance.map?.fitBounds(bounds, {
     padding: 50,
   });
+});
+
+const activeLocationStore = useActiveLocationStore();
+effect(() => {
+  if (activeLocationStore.activeLocation) {
+    mapInstance.map?.flyTo({
+      center: {
+        lng: activeLocationStore.activeLocation.long,
+        lat: activeLocationStore.activeLocation.lat,
+      },
+      zoom: 6,
+    });
+  }
 });
 </script>
 

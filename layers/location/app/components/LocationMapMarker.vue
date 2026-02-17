@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
+import { useActiveLocationStore } from "@@/layers/location/app/stores/active-location-store";
 import type { MglMarker } from "@indoorequal/vue-maplibre-gl";
 
 type MglMarkerProps = Omit<InstanceType<typeof MglMarker>["$props"], "coordinates">;
@@ -9,6 +10,8 @@ interface Props extends /* @vue-ignore */ MglMarkerProps {
 }
 
 const { location, ...mglMarkerProps } = defineProps<Props>();
+
+const activeLocationStore = useActiveLocationStore();
 </script>
 
 <template>
@@ -29,6 +32,11 @@ const { location, ...mglMarkerProps } = defineProps<Props>();
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               class="size-6.5 text-primary/90"
+              :class="{
+                'text-accent-foreground': location === activeLocationStore.activeLocation,
+              }"
+              @mouseenter="activeLocationStore.activeLocation = location"
+              @mouseleave="activeLocationStore.activeLocation = null"
             >
               <path
                 fill="currentColor"
