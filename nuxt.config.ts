@@ -19,6 +19,7 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "nuxt-csurf",
     "nuxt-maplibre",
+    "@pinia/nuxt",
   ],
   eslint: {
     config: {
