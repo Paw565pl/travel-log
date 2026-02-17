@@ -24,7 +24,7 @@ const activeLocationStore = useActiveLocationStore();
   >
     <template #marker>
       <TooltipProvider>
-        <Tooltip>
+        <Tooltip :open="activeLocationStore.activeLocation === location">
           <TooltipTrigger as-child>
             <!-- neccessary to fix hydration error -->
             <!-- tabler:map-pin-filled -->
