@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
 import { LngLatBounds } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 
 const colorMode = useColorMode();
 
