@@ -20,7 +20,7 @@ const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toStr
       <div class="flex flex-1">
         <DashboardSidebar />
 
-        <main class="container mx-auto flex flex-1 flex-col gap-4 p-2 sm:px-4 sm:py-6">
+        <main class="flex flex-1 flex-col gap-4 overflow-hidden p-2 sm:px-4 sm:py-6">
           <slot />
           <LocationsMap />
         </main>

@@ -11,13 +11,13 @@ if (error.value) throw error.value;
 </script>
 
 <template>
-  <h2 class="mb-4 text-2xl">Your Locations</h2>
+  <h2 class="text-2xl">Your Locations</h2>
 
-  <section v-if="isFetching || !locations" class="flex flex-wrap gap-3">
+  <section v-if="isFetching || !locations" class="flex gap-3 overflow-auto pb-2">
     <UiSkeleton v-for="n in 4" :key="n" class="min-h-48 min-w-64" />
   </section>
 
-  <section v-else-if="locations.length > 0" class="flex flex-wrap gap-3">
+  <section v-else-if="locations.length > 0" class="flex shrink-0 gap-3 overflow-auto pb-2">
     <UiCard v-for="location in locations" :key="location.id" class="min-h-48 min-w-64">
       <UiCardHeader>
         <UiCardTitle>{{ location.name }}</UiCardTitle>

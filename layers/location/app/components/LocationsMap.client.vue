@@ -39,20 +39,22 @@ effect(() => {
 </script>
 
 <template>
-  <MglMap height="40rem" :map-style="style" :center="CENTER_LOCATION" :zoom="4">
-    <MglMarker
-      v-for="location in locations"
-      :key="location.id"
-      :coordinates="{
-        lat: location.lat,
-        lng: location.long,
-      }"
-    >
-      <template #marker>
-        <LocationMapMarker :tooltip-content="location.name" />
-      </template>
-    </MglMarker>
+  <section class="flex-1">
+    <MglMap :map-style="style" :center="CENTER_LOCATION" :zoom="4">
+      <MglMarker
+        v-for="location in locations"
+        :key="location.id"
+        :coordinates="{
+          lat: location.lat,
+          lng: location.long,
+        }"
+      >
+        <template #marker>
+          <LocationMapMarker :tooltip-content="location.name" />
+        </template>
+      </MglMarker>
 
-    <MglNavigationControl />
-  </MglMap>
+      <MglNavigationControl />
+    </MglMap>
+  </section>
 </template>
