@@ -48,10 +48,8 @@ effect(() => {
 watch(
   () => mapStore.selectLocationLngLat,
   (newValue, oldValue) => {
-    const zoom = oldValue ? undefined : 6;
-
     if (newValue) {
-      console.log("z", zoom);
+      const zoom = oldValue ? undefined : 6;
 
       mapInstance.map?.flyTo({
         center: {
@@ -64,36 +62,6 @@ watch(
     }
   },
 );
-
-effect(() => {
-  if (mapStore.shouldFlyTo) {
-    if (mapStore.activeLocation) {
-      mapInstance.map?.flyTo({
-        center: {
-          lng: mapStore.activeLocation.long,
-          lat: mapStore.activeLocation.lat,
-        },
-        zoom: 2,
-        speed: 0.8,
-      });
-    } else if (mapStore.selectLocationLngLat) {
-      mapInstance.map?.flyTo({
-        center: {
-          lng: mapStore.selectLocationLngLat.long,
-          lat: mapStore.selectLocationLngLat.lat,
-        },
-        zoom: 2,
-        speed: 0.8,
-      });
-    } else {
-      mapInstance.map?.fitBounds(locationsBounds.value, {
-        padding: 50,
-        zoom: 1,
-        speed: 1,
-      });
-    }
-  }
-});
 </script>
 
 <template>

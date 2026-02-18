@@ -46,8 +46,8 @@ const mapStore = useMapStore();
       :class="{
         'border-accent-foreground': location === mapStore.activeLocation,
       }"
-      @mouseenter="mapStore.setActiveLocation(location)"
-      @mouseleave="mapStore.setActiveLocation(null)"
+      @mouseenter="mapStore.activeLocation = location"
+      @mouseleave="mapStore.activeLocation = null"
     >
       <UiCardHeader>
         <UiCardTitle>{{ location.name }}</UiCardTitle>

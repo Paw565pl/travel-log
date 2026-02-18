@@ -35,8 +35,8 @@ const mapStore = useMapStore();
               :class="{
                 'text-accent-foreground': location === mapStore.activeLocation,
               }"
-              @mouseenter="mapStore.setActiveLocation(location, false)"
-              @mouseleave="mapStore.setActiveLocation(null, false)"
+              @mouseenter="mapStore.activeLocation = location"
+              @mouseleave="mapStore.activeLocation = null"
             >
               <path
                 fill="currentColor"
