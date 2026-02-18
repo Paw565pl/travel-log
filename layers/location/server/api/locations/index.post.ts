@@ -4,7 +4,7 @@ import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
 export default defineAuthenticatedEventHandler(async (event) => {
   const validationResult = await readValidatedBody(event, (body) => locationSchema.safeParse(body));
   if (!validationResult.success) {
-    return createError({
+    throw createError({
       status: 400,
       message: "Validation failed.",
       data: validationResult.error.issues,
