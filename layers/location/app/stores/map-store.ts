@@ -1,6 +1,6 @@
 import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
 
-export const useActiveLocationStore = defineStore("activeLocation", () => {
+export const useMapStore = defineStore("map", () => {
   const activeLocation = ref<LocationEntity | null>(null);
   const shouldFlyTo = ref(false);
 

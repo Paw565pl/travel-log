@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
-import { useActiveLocationStore } from "@@/layers/location/app/stores/active-location-store";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import type { MglMarker } from "@indoorequal/vue-maplibre-gl";
 
 type MglMarkerProps = Omit<InstanceType<typeof MglMarker>["$props"], "coordinates">;
@@ -11,7 +11,7 @@ interface Props extends /* @vue-ignore */ MglMarkerProps {
 
 const { location, ...mglMarkerProps } = defineProps<Props>();
 
-const activeLocationStore = useActiveLocationStore();
+const mapStore = useMapStore();
 </script>
 
 <template>
@@ -24,7 +24,7 @@ const activeLocationStore = useActiveLocationStore();
   >
     <template #marker>
       <TooltipProvider>
-        <Tooltip :open="activeLocationStore.activeLocation === location">
+        <Tooltip :open="mapStore.activeLocation === location">
           <TooltipTrigger as-child>
             <!-- neccessary to fix hydration error -->
             <!-- tabler:map-pin-filled -->
@@ -33,10 +33,10 @@ const activeLocationStore = useActiveLocationStore();
               viewBox="0 0 24 24"
               class="size-6.5 text-primary/90"
               :class="{
-                'text-accent-foreground': location === activeLocationStore.activeLocation,
+                'text-accent-foreground': location === mapStore.activeLocation,
               }"
-              @mouseenter="activeLocationStore.setActiveLocation(location, false)"
-              @mouseleave="activeLocationStore.setActiveLocation(null, false)"
+              @mouseenter="mapStore.setActiveLocation(location, false)"
+              @mouseleave="mapStore.setActiveLocation(null, false)"
             >
               <path
                 fill="currentColor"

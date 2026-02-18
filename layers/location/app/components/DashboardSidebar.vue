@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
-import { useActiveLocationStore } from "@@/layers/location/app/stores/active-location-store";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
 const { csrf } = useCsrf();
 
@@ -23,7 +23,7 @@ const userId = computed(() => session.value?.user.id ?? "");
 const { data: locations, suspense } = useFetchUserLocations(userId);
 onServerPrefetch(async () => await suspense());
 
-const activeLocationStore = useActiveLocationStore();
+const mapStore = useMapStore();
 
 const signOut = async () =>
   await authClient.signOut({
@@ -90,13 +90,13 @@ const items = [
               <SidebarMenuButton as-child :tooltip="location.name">
                 <NuxtLink
                   to="#"
-                  @mouseenter="activeLocationStore.setActiveLocation(location)"
-                  @mouseleave="activeLocationStore.setActiveLocation(null)"
+                  @mouseenter="mapStore.setActiveLocation(location)"
+                  @mouseleave="mapStore.setActiveLocation(null)"
                 >
                   <Icon
                     :name="ICONS.location"
                     :class="{
-                      'text-accent-foreground': location === activeLocationStore.activeLocation,
+                      'text-accent-foreground': location === mapStore.activeLocation,
                     }"
                   />
                   <span>{{ location.name }}</span>

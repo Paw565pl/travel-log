@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ICONS } from "@/constants/icons";
-import { useActiveLocationStore } from "@@/layers/location/app/stores/active-location-store";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
@@ -10,7 +10,7 @@ onServerPrefetch(async () => await suspense());
 
 if (error.value) throw error.value;
 
-const activeLocationStore = useActiveLocationStore();
+const mapStore = useMapStore();
 </script>
 
 <template>
@@ -44,10 +44,10 @@ const activeLocationStore = useActiveLocationStore();
       :key="location.id"
       class="min-h-48 min-w-64 cursor-pointer"
       :class="{
-        'border-accent-foreground': location === activeLocationStore.activeLocation,
+        'border-accent-foreground': location === mapStore.activeLocation,
       }"
-      @mouseenter="activeLocationStore.setActiveLocation(location)"
-      @mouseleave="activeLocationStore.setActiveLocation(null)"
+      @mouseenter="mapStore.setActiveLocation(location)"
+      @mouseleave="mapStore.setActiveLocation(null)"
     >
       <UiCardHeader>
         <UiCardTitle>{{ location.name }}</UiCardTitle>
