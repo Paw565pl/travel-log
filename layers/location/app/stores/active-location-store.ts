@@ -5,8 +5,8 @@ export const useActiveLocationStore = defineStore("activeLocation", () => {
   const shouldFlyTo = ref(false);
 
   const setActiveLocation = (location: LocationEntity | null, flyTo: boolean = true) => {
-    activeLocation.value = location;
     shouldFlyTo.value = flyTo;
+    activeLocation.value = location;
   };
 
   return { activeLocation, shouldFlyTo, setActiveLocation };

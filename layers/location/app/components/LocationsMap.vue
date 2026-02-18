@@ -43,21 +43,22 @@ effect(() =>
 
 const activeLocationStore = useActiveLocationStore();
 effect(() => {
-  if (activeLocationStore.activeLocation && activeLocationStore.shouldFlyTo) {
-    mapInstance.map?.flyTo({
-      center: {
-        lng: activeLocationStore.activeLocation.long,
-        lat: activeLocationStore.activeLocation.lat,
-      },
-      zoom: 2,
-      speed: 0.8,
-    });
-    return;
+  if (activeLocationStore.shouldFlyTo) {
+    if (activeLocationStore.activeLocation) {
+      mapInstance.map?.flyTo({
+        center: {
+          lng: activeLocationStore.activeLocation.long,
+          lat: activeLocationStore.activeLocation.lat,
+        },
+        zoom: 2,
+        speed: 0.8,
+      });
+    } else {
+      mapInstance.map?.fitBounds(locationsBounds.value, {
+        padding: 50,
+      });
+    }
   }
-
-  mapInstance.map?.fitBounds(locationsBounds.value, {
-    padding: 50,
-  });
 });
 </script>
 
