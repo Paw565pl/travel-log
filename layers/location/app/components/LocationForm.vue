@@ -18,7 +18,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldError, FieldGroup, FieldLabel, FieldSeparator } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldSeparator,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   InputGroup,
@@ -27,13 +34,16 @@ import {
   InputGroupTextarea,
 } from "@/components/ui/input-group";
 import { NumberField, NumberFieldContent, NumberFieldInput } from "@/components/ui/number-field";
+import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
+import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
 import {
   locationSchema,
   type LocationFormData,
 } from "@@/layers/location/app/schemas/location-schema";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import { useForm } from "@tanstack/vue-form";
 import type { RouteLocationNormalizedGeneric } from "vue-router";
-import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
+import { ICONS } from "~/constants/icons";
 
 const {
   cardTitle,
@@ -48,15 +58,46 @@ const {
 const formDefaultValues: LocationFormData = {
   name: defaultValues?.name ?? "",
   description: defaultValues?.description ?? null,
-  lat: defaultValues?.lat ?? 0,
-  long: defaultValues?.long ?? 0,
+  lat: defaultValues?.lat ?? CENTER_LOCATION.lat,
+  long: defaultValues?.long ?? CENTER_LOCATION.lng,
 };
 const form = useForm({
   defaultValues: formDefaultValues,
   validators: {
     onSubmit: locationSchema,
   },
-  onSubmit: async ({ value: formData }) => onSubmit(formData),
+  onSubmit: ({ value: formData }) => onSubmit(formData),
+});
+
+const mapStore = useMapStore();
+
+onMounted(() => {
+  mapStore.selectLocationLngLat = {
+    lat: formDefaultValues.lat,
+    long: formDefaultValues.long,
+  };
+});
+
+// select marker to input
+effect(() => {
+  const isSame =
+    mapStore.selectLocationLngLat?.lat === formDefaultValues.lat &&
+    mapStore.selectLocationLngLat?.long === formDefaultValues.long;
+
+  if (mapStore.selectLocationLngLat && !isSame) {
+    form.setFieldValue("lat", mapStore.selectLocationLngLat.lat);
+    form.setFieldValue("long", mapStore.selectLocationLngLat.long);
+  }
+});
+
+// input to select marker
+const currentLat = form.useStore((state) => state.values.lat);
+const currentLong = form.useStore((state) => state.values.long);
+watch([currentLat, currentLong], () => {
+  mapStore.selectLocationLngLat = {
+    lat: currentLat.value,
+    long: currentLong.value,
+  };
 });
 
 const isDialogOpen = ref(false);
@@ -69,7 +110,10 @@ const handleCancel = () => {
 const handleConfirm = async () => await navigateTo(navigationTarget.value);
 
 onBeforeRouteLeave((to) => {
-  if (navigationTarget.value === to) return true;
+  if (navigationTarget.value === to) {
+    mapStore.selectLocationLngLat = null;
+    return true;
+  }
 
   if (
     form.state.isDirty &&
@@ -81,6 +125,8 @@ onBeforeRouteLeave((to) => {
 
     return false;
   }
+
+  mapStore.selectLocationLngLat = null;
 });
 </script>
 
@@ -166,74 +212,78 @@ onBeforeRouteLeave((to) => {
 
           <FieldSeparator />
 
-          <div class="flex justify-between gap-3">
-            <form.Field name="lat">
-              <template #default="{ field }">
-                <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
-                  <FieldLabel :for="field.name">Latitude</FieldLabel>
-                  <NumberField
-                    :min="locationSchema.shape.lat.minValue ?? undefined"
-                    :max="locationSchema.shape.lat.maxValue ?? undefined"
-                    :model-value="field.state.value"
-                    :step="0.000001"
-                    :format-options="{
-                      useGrouping: false,
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 15,
-                    }"
-                    @update:model-value="(v) => field.handleChange(v)"
-                  >
-                    <NumberFieldContent>
-                      <NumberFieldInput
-                        :id="field.name"
-                        :name="field.name"
-                        :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
-                        autocomplete="off"
-                        @blur="field.handleBlur"
-                      />
-                    </NumberFieldContent>
-                  </NumberField>
-                  <FieldError
-                    v-if="field.state.meta.isTouched && !field.state.meta.isValid"
-                    :errors="field.state.meta.errors"
-                  />
-                </Field>
-              </template>
-            </form.Field>
-
-            <form.Field name="long">
-              <template #default="{ field }">
-                <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
-                  <FieldLabel :for="field.name">Longitude</FieldLabel>
-                  <NumberField
-                    :min="locationSchema.shape.long.minValue ?? undefined"
-                    :max="locationSchema.shape.long.maxValue ?? undefined"
-                    :model-value="field.state.value"
-                    :step="0.000001"
-                    :format-options="{
-                      useGrouping: false,
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 15,
-                    }"
-                    @update:model-value="(v) => field.handleChange(v)"
-                  >
-                    <NumberFieldContent>
-                      <NumberFieldInput
-                        :id="field.name"
-                        :name="field.name"
-                        :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
-                        autocomplete="off"
-                        @blur="field.handleBlur"
-                      />
-                    </NumberFieldContent>
-                  </NumberField>
-                  <FieldError
-                    v-if="field.state.meta.isTouched && !field.state.meta.isValid"
-                    :errors="field.state.meta.errors"
-                  />
-                </Field>
-              </template>
-            </form.Field>
+          <div class="space-y-1">
+            <div class="flex justify-between gap-3">
+              <form.Field name="lat">
+                <template #default="{ field }">
+                  <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
+                    <FieldLabel :for="field.name">Latitude</FieldLabel>
+                    <NumberField
+                      :min="locationSchema.shape.lat.minValue ?? undefined"
+                      :max="locationSchema.shape.lat.maxValue ?? undefined"
+                      :model-value="field.state.value"
+                      :format-options="{
+                        useGrouping: false,
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 15,
+                      }"
+                      @update:model-value="(v) => field.handleChange(v)"
+                    >
+                      <NumberFieldContent>
+                        <NumberFieldInput
+                          :id="field.name"
+                          :name="field.name"
+                          :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
+                          autocomplete="off"
+                          @blur="field.handleBlur"
+                        />
+                      </NumberFieldContent>
+                    </NumberField>
+                    <FieldError
+                      v-if="field.state.meta.isTouched && !field.state.meta.isValid"
+                      :errors="field.state.meta.errors"
+                    />
+                  </Field>
+                </template>
+              </form.Field>
+              <form.Field name="long">
+                <template #default="{ field }">
+                  <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
+                    <FieldLabel :for="field.name">Longitude</FieldLabel>
+                    <NumberField
+                      :min="locationSchema.shape.long.minValue ?? undefined"
+                      :max="locationSchema.shape.long.maxValue ?? undefined"
+                      :model-value="field.state.value"
+                      :format-options="{
+                        useGrouping: false,
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 15,
+                      }"
+                      @update:model-value="(v) => field.handleChange(v)"
+                    >
+                      <NumberFieldContent>
+                        <NumberFieldInput
+                          :id="field.name"
+                          :name="field.name"
+                          :aria-invalid="field.state.meta.isTouched && !field.state.meta.isValid"
+                          autocomplete="off"
+                          @blur="field.handleBlur"
+                        />
+                      </NumberFieldContent>
+                    </NumberField>
+                    <FieldError
+                      v-if="field.state.meta.isTouched && !field.state.meta.isValid"
+                      :errors="field.state.meta.errors"
+                    />
+                  </Field>
+                </template>
+              </form.Field>
+            </div>
+            <FieldDescription class="flex items-center justify-center gap-0.5"
+              >Drag the
+              <Icon :name="ICONS.mapLocation" class="inline size-5 text-muted-foreground" />
+              marker to your desired location.</FieldDescription
+            >
           </div>
         </FieldGroup>
       </form>

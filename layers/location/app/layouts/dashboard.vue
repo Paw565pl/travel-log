@@ -20,7 +20,10 @@ const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toStr
       <div class="flex flex-1">
         <DashboardSidebar />
 
-        <main class="flex flex-1 flex-col gap-2 overflow-hidden p-2 sm:px-4 sm:py-6">
+        <main
+          class="mx-auto flex flex-1 gap-2 overflow-hidden p-2 sm:px-4 sm:py-6"
+          :class="{ 'flex-col': $route.path !== '/dashboard/add' }"
+        >
           <slot />
           <LocationsMap />
         </main>

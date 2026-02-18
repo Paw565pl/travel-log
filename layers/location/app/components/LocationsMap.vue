@@ -11,6 +11,7 @@ const darkStyle = "/styles/map-dark.json";
 const style = computed(() => (colorMode.value === "dark" ? darkStyle : lightStyle));
 
 const mapInstance = useMglMap();
+const mapStore = useMapStore();
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
@@ -35,13 +36,35 @@ const locationsBounds = computed(() => {
 
   return bounds;
 });
-effect(() =>
-  mapInstance.map?.fitBounds(locationsBounds.value, {
-    padding: 50,
-  }),
+
+effect(() => {
+  if (!mapStore.selectLocationLngLat) {
+    mapInstance.map?.fitBounds(locationsBounds.value, {
+      padding: 50,
+    });
+  }
+});
+
+watch(
+  () => mapStore.selectLocationLngLat,
+  (newValue, oldValue) => {
+    const zoom = oldValue ? undefined : 6;
+
+    if (newValue) {
+      console.log("z", zoom);
+
+      mapInstance.map?.flyTo({
+        center: {
+          lng: newValue.long,
+          lat: newValue.lat,
+        },
+        speed: 0.8,
+        zoom,
+      });
+    }
+  },
 );
 
-const mapStore = useMapStore();
 effect(() => {
   if (mapStore.shouldFlyTo) {
     if (mapStore.activeLocation) {
@@ -53,9 +76,20 @@ effect(() => {
         zoom: 2,
         speed: 0.8,
       });
+    } else if (mapStore.selectLocationLngLat) {
+      mapInstance.map?.flyTo({
+        center: {
+          lng: mapStore.selectLocationLngLat.long,
+          lat: mapStore.selectLocationLngLat.lat,
+        },
+        zoom: 2,
+        speed: 0.8,
+      });
     } else {
       mapInstance.map?.fitBounds(locationsBounds.value, {
         padding: 50,
+        zoom: 1,
+        speed: 1,
       });
     }
   }
@@ -73,6 +107,7 @@ effect(() => {
 
       <MglMap :map-style="style" :center="CENTER_LOCATION" :zoom="4">
         <LocationMapMarker v-for="location in locations" :key="location.id" :location="location" />
+        <LocationSelectMapMarker v-if="mapStore.selectLocationLngLat" />
 
         <MglNavigationControl />
       </MglMap>
