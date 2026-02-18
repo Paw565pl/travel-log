@@ -34,7 +34,7 @@ const handleDragEnd = ({ target }: { target: Marker }) => {
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
-              class="size-7.5 text-muted-foreground"
+              class="z-10 size-7.5 text-muted-foreground"
             >
               <path
                 fill="currentColor"
