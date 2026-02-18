@@ -279,10 +279,10 @@ onBeforeRouteLeave((to) => {
                 </template>
               </form.Field>
             </div>
-            <FieldDescription class="flex items-center justify-center gap-0.5"
+            <FieldDescription
               >Drag the
               <Icon :name="ICONS.mapLocation" class="inline size-5 text-muted-foreground" />
-              marker to your desired location.</FieldDescription
+              marker to your desired location or double click on the map.</FieldDescription
             >
           </div>
         </FieldGroup>

@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
+import type { MglEvent } from "@indoorequal/vue-maplibre-gl";
 import { LngLatBounds } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 
@@ -56,12 +57,24 @@ watch(
           lng: newValue.long,
           lat: newValue.lat,
         },
-        speed: 0.8,
         zoom,
       });
     }
   },
 );
+
+const handleDoubleClick = ({
+  event: {
+    lngLat: { lat, lng },
+  },
+}: MglEvent<"dblclick">) => {
+  if (mapStore.selectLocationLngLat) {
+    mapStore.selectLocationLngLat = {
+      lat: lat,
+      long: lng,
+    };
+  }
+};
 </script>
 
 <template>
@@ -73,7 +86,12 @@ watch(
     <section class="relative flex-1">
       <UiSkeleton v-if="!mapInstance.isLoaded" class="absolute z-10 size-full" />
 
-      <MglMap :map-style="style" :center="CENTER_LOCATION" :zoom="4">
+      <MglMap
+        :map-style="style"
+        :center="CENTER_LOCATION"
+        :zoom="4"
+        @map:dblclick="handleDoubleClick"
+      >
         <LocationMapMarker v-for="location in locations" :key="location.id" :location="location" />
         <LocationSelectMapMarker v-if="mapStore.selectLocationLngLat" />
 
