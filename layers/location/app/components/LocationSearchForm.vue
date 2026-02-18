@@ -1,7 +1,22 @@
 <script lang="ts" setup>
 import { ICONS } from "@/constants/icons";
 import { searchLocationSchema } from "@@/layers/location/app/schemas/search-location-schema";
+import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
 import { useForm } from "@tanstack/vue-form";
+
+const { onSearchResultSelected } = defineProps<{
+  onSearchResultSelected: (searchResult: SearchLocationResult) => void;
+}>();
+
+const query = ref<string>("");
+const {
+  data: searchResults,
+  isFetching,
+  isError,
+  refetch,
+} = useFetchSearchLocations(query, {
+  enabled: false,
+});
 
 const form = useForm({
   defaultValues: {
@@ -11,9 +26,17 @@ const form = useForm({
     onSubmit: searchLocationSchema,
   },
   onSubmit: ({ value: formData }) => {
-    console.log(formData);
+    query.value = formData.query;
+    refetch();
   },
 });
+
+const handleSearchResultClick = (searchResult: SearchLocationResult) => {
+  form.reset();
+  query.value = "";
+
+  onSearchResultSelected(searchResult);
+};
 </script>
 
 <template>
@@ -40,9 +63,14 @@ const form = useForm({
 
             <form.Subscribe>
               <template #default="{ isSubmitting }">
-                <UiButton type="submit" variant="secondary" :aria-disabled="isSubmitting"
-                  >Search</UiButton
+                <UiButton
+                  type="submit"
+                  variant="secondary"
+                  :aria-disabled="isSubmitting || isFetching"
                 >
+                  <UiSpinner v-if="isSubmitting || isFetching" />
+                  Search
+                </UiButton>
               </template>
             </form.Subscribe>
           </div>
@@ -51,8 +79,26 @@ const form = useForm({
             v-if="field.state.meta.isTouched && !field.state.meta.isValid"
             :errors="field.state.meta.errors"
           />
+          <UiFieldError
+            v-else-if="isError"
+            :errors="['An unexpected error occurred while searching for locations.']"
+          />
         </UiField>
       </template>
     </form.Field>
   </form>
+
+  <ul v-if="searchResults && searchResults.length > 0" class="w-full space-y-1">
+    <li
+      v-for="searchResult in searchResults"
+      :key="searchResult.place_id"
+      class="flex cursor-pointer items-center gap-2 hover:underline"
+      @click="handleSearchResultClick(searchResult)"
+    >
+      <Icon :name="ICONS.searchLocationResult" />
+      {{ searchResult.display_name }}
+    </li>
+  </ul>
+
+  <p v-else-if="searchResults" class="text-sm text-muted-foreground">No results found.</p>
 </template>

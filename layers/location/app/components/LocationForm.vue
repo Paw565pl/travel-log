@@ -44,6 +44,7 @@ import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import { useForm } from "@tanstack/vue-form";
 import type { RouteLocationNormalizedGeneric } from "vue-router";
 import { ICONS } from "~/constants/icons";
+import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
 
 const {
   cardTitle,
@@ -99,6 +100,12 @@ watch([currentLat, currentLong], () => {
     long: currentLong.value,
   };
 });
+
+const handleSearchResultSelected = (searchResult: SearchLocationResult) => {
+  form.setFieldValue("name", searchResult.display_name);
+  form.setFieldValue("lat", Number(searchResult.lat));
+  form.setFieldValue("long", Number(searchResult.lon));
+};
 
 const isDialogOpen = ref(false);
 const navigationTarget = ref<RouteLocationNormalizedGeneric | null>(null);
@@ -280,7 +287,8 @@ onBeforeRouteLeave((to) => {
             <FieldDescription
               >Drag the
               <Icon :name="ICONS.mapLocation" class="inline size-5 text-muted-foreground" />
-              marker to your desired location or double click on the map.</FieldDescription
+              marker to your desired location, double click on the map or search for a location
+              below.</FieldDescription
             >
           </div>
         </FieldGroup>
@@ -300,7 +308,7 @@ onBeforeRouteLeave((to) => {
 
       <FieldSeparator class="w-full" />
 
-      <LocationSearchForm />
+      <LocationSearchForm @search-result-selected="handleSearchResultSelected" />
     </CardFooter>
   </Card>
 </template>
