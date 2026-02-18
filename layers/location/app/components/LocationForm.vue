@@ -210,8 +210,6 @@ onBeforeRouteLeave((to) => {
             </template>
           </form.Field>
 
-          <FieldSeparator />
-
           <div class="space-y-1">
             <div class="flex justify-between gap-3">
               <form.Field name="lat">
@@ -289,7 +287,7 @@ onBeforeRouteLeave((to) => {
       </form>
     </CardContent>
 
-    <CardFooter>
+    <CardFooter class="flex-col gap-4">
       <Field orientation="horizontal" class="flex justify-between">
         <Button type="button" variant="outline" @click="form.reset()"> Reset </Button>
 
@@ -299,6 +297,10 @@ onBeforeRouteLeave((to) => {
           </template>
         </form.Subscribe>
       </Field>
+
+      <FieldSeparator class="w-full" />
+
+      <LocationSearchForm />
     </CardFooter>
   </Card>
 </template>

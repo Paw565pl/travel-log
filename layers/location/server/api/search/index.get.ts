@@ -1,11 +1,7 @@
+import { searchLocationSchema } from "@@/layers/location/app/schemas/search-location-schema";
 import type { FetchError } from "ofetch";
-import * as z from "zod";
 
-const searchQuerySchema = z.object({
-  q: z.string().trim().min(1).max(250),
-});
-
-interface SearchResult {
+export interface SearchLocationResult {
   readonly place_id: number;
   readonly licence: string;
   readonly osm_type: string;
@@ -25,15 +21,15 @@ interface SearchResult {
 export default defineAuthenticatedEventHandler(
   defineCachedEventHandler(
     async (event) => {
-      const { q } = await getValidatedQuery(event, (body) => searchQuerySchema.parse(body));
+      const { query } = await getValidatedQuery(event, (body) => searchLocationSchema.parse(body));
 
       try {
-        const searchResults = await $fetch<SearchResult[]>(
+        const searchResults = await $fetch<SearchLocationResult[]>(
           "https://nominatim.openstreetmap.org/search",
           {
             query: {
               format: "jsonv2",
-              q: q,
+              q: query,
             },
             headers: {
               "User-Agent":
@@ -64,9 +60,11 @@ export default defineAuthenticatedEventHandler(
       maxAge: 60 * 60 * 24,
       name: "search-results",
       getKey: async (event) => {
-        const { q } = await getValidatedQuery(event, (body) => searchQuerySchema.parse(body));
+        const { query } = await getValidatedQuery(event, (body) =>
+          searchLocationSchema.parse(body),
+        );
 
-        return q;
+        return query;
       },
     },
   ),
