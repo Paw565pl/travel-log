@@ -78,7 +78,6 @@ effect(() => {
         <UiCardContent class="flex-1 break-all">
           {{ location.description ?? "No description" }}
         </UiCardContent>
-        <UiCardFooter>Footer</UiCardFooter>
       </UiCard>
     </NuxtLink>
   </section>
