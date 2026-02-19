@@ -4,7 +4,7 @@ import { ICONS } from "@/constants/icons";
 </script>
 
 <template>
-  <SidebarMenuItem>
+  <SidebarMenuItem v-if="$route.path.startsWith('/dashboard/location/')">
     <SidebarMenuButton
       as-child
       :is-active="$route.path === `/dashboard/location/${$route.params.slug}/add`"
@@ -17,7 +17,7 @@ import { ICONS } from "@/constants/icons";
     </SidebarMenuButton>
   </SidebarMenuItem>
 
-  <SidebarMenuItem>
+  <SidebarMenuItem v-if="$route.path.startsWith('/dashboard/location/')">
     <SidebarMenuButton
       as-child
       :is-active="$route.path === `/dashboard/location/${$route.params.slug}/edit`"

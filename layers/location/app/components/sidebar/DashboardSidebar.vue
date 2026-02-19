@@ -13,17 +13,10 @@ import {
 } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
-import { useMapStore } from "@@/layers/location/app/stores/map-store";
+import LocationDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationDetailsSidebarItems.vue";
+import LocationsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationsSidebarGroup.vue";
 
 const { csrf } = useCsrf();
-
-const { data: session } = await useSsrSession();
-const userId = computed(() => session.value?.user.id ?? "");
-
-const { data: locations, suspense } = useFetchUserLocations(userId);
-onServerPrefetch(async () => await suspense());
-
-const mapStore = useMapStore();
 
 const handleSignOut = async () =>
   await authClient.signOut({
@@ -49,8 +42,6 @@ const items = [
     iconName: ICONS.addLocation,
   },
 ] as const;
-
-const listLocationsPaths = new Set(["/dashboard", "/dashboard/add"]);
 </script>
 
 <template>
@@ -78,45 +69,12 @@ const listLocationsPaths = new Set(["/dashboard", "/dashboard/add"]);
               </SidebarMenuButton>
             </SidebarMenuItem>
 
-            <LocationDetailsSidebarItems v-if="$route.path.startsWith('/dashboard/location/')" />
+            <LocationDetailsSidebarItems />
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
 
-      <div
-        v-if="listLocationsPaths.has($route.path) && locations && locations.length > 0"
-        class="px-2"
-      >
-        <SidebarSeparator class="mx-0" />
-      </div>
-
-      <SidebarGroup v-if="listLocationsPaths.has($route.path) && locations && locations.length > 0">
-        <SidebarGroupContent>
-          <SidebarMenu>
-            <SidebarMenuItem v-for="location in locations" :key="location.id">
-              <SidebarMenuButton
-                as-child
-                :is-active="$route.path === `/dashboard/location/${location.slug}`"
-                :tooltip="location.name"
-              >
-                <NuxtLink
-                  :to="`/dashboard/location/${location.slug}`"
-                  @mouseenter="mapStore.activeLocation = location"
-                  @mouseleave="mapStore.activeLocation = null"
-                >
-                  <Icon
-                    :name="ICONS.location"
-                    :class="{
-                      'text-accent-foreground': location === mapStore.activeLocation,
-                    }"
-                  />
-                  <span>{{ location.name }}</span>
-                </NuxtLink>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroupContent>
-      </SidebarGroup>
+      <LocationsSidebarGroup />
 
       <div class="px-2 md:hidden">
         <SidebarSeparator class="mx-0" />
