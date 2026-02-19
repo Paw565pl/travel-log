@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
   <div class="flex min-h-screen flex-col">
     <Navbar />
 
-    <main class="container mx-auto flex flex-1 flex-col py-2 sm:py-6">
+    <main class="container mx-auto flex flex-1 flex-col py-2 sm:py-4">
       <slot />
     </main>
 
