@@ -89,7 +89,7 @@ const items = [
             <SidebarMenuItem v-for="location in locations" :key="location.id">
               <SidebarMenuButton as-child :tooltip="location.name">
                 <NuxtLink
-                  to="#"
+                  :to="`/dashboard/location/${location.slug}`"
                   @mouseenter="mapStore.activeLocation = location"
                   @mouseleave="mapStore.activeLocation = null"
                 >

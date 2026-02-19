@@ -39,37 +39,42 @@ const mapStore = useMapStore();
       scroll-snap-type: x mandatory;
     "
   >
-    <UiCard
+    <NuxtLink
       v-for="location in locations"
       :key="location.id"
+      :to="`/dashboard/location/${location.slug}`"
       class="min-h-48 min-w-64 cursor-pointer"
-      :class="{
-        'border-accent-foreground': location === mapStore.activeLocation,
-      }"
-      @mouseenter="mapStore.activeLocation = location"
-      @mouseleave="mapStore.activeLocation = null"
     >
-      <UiCardHeader>
-        <UiCardTitle>{{ location.name }}</UiCardTitle>
-        <UiCardDescription as="div">
-          <dl>
-            <div class="flex gap-1">
-              <dt>Latitude:</dt>
-              <dd>{{ location.lat }}</dd>
-            </div>
+      <UiCard
+        class="size-full"
+        :class="{
+          'border-accent-foreground': location === mapStore.activeLocation,
+        }"
+        @mouseenter="mapStore.activeLocation = location"
+        @mouseleave="mapStore.activeLocation = null"
+      >
+        <UiCardHeader>
+          <UiCardTitle>{{ location.name }}</UiCardTitle>
+          <UiCardDescription as="div">
+            <dl>
+              <div class="flex gap-1">
+                <dt>Latitude:</dt>
+                <dd>{{ location.lat }}</dd>
+              </div>
 
-            <div class="flex gap-1">
-              <dt>Longitude:</dt>
-              <dd>{{ location.long }}</dd>
-            </div>
-          </dl>
-        </UiCardDescription>
-      </UiCardHeader>
-      <UiCardContent class="flex-1 break-all">
-        {{ location.description ?? "No description" }}
-      </UiCardContent>
-      <UiCardFooter>Footer</UiCardFooter>
-    </UiCard>
+              <div class="flex gap-1">
+                <dt>Longitude:</dt>
+                <dd>{{ location.long }}</dd>
+              </div>
+            </dl>
+          </UiCardDescription>
+        </UiCardHeader>
+        <UiCardContent class="flex-1 break-all">
+          {{ location.description ?? "No description" }}
+        </UiCardContent>
+        <UiCardFooter>Footer</UiCardFooter>
+      </UiCard>
+    </NuxtLink>
   </section>
 
   <section v-else class="space-y-2">
