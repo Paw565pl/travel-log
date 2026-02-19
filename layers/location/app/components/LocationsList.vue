@@ -8,7 +8,9 @@ const userId = computed(() => session.value?.user.id ?? "");
 const { data: locations, isFetching, error, suspense } = useFetchUserLocations(userId);
 onServerPrefetch(async () => await suspense());
 
-if (error.value) throw error.value;
+effect(() => {
+  if (error.value) throw error.value;
+});
 
 const mapStore = useMapStore();
 </script>
