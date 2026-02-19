@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
+
 definePageMeta({
   layout: "dashboard",
 });
@@ -6,6 +8,7 @@ definePageMeta({
 const {
   params: { slug },
 } = useRoute();
+const mapStore = useMapStore();
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
@@ -23,6 +26,10 @@ effect(async () => {
     if (error.value.status === 404) await navigateTo("/dashboard", { replace: true });
     else throw error.value;
   }
+});
+
+effect(() => {
+  if (location.value) mapStore.locations = [location.value];
 });
 </script>
 

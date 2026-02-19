@@ -2,6 +2,8 @@
 import { ICONS } from "@/constants/icons";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
+const mapStore = useMapStore();
+
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
 
@@ -12,7 +14,9 @@ effect(() => {
   if (error.value) throw error.value;
 });
 
-const mapStore = useMapStore();
+effect(() => {
+  if (locations.value) mapStore.locations = locations.value;
+});
 </script>
 
 <template>

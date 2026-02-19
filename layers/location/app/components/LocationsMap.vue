@@ -14,15 +14,12 @@ const style = computed(() => (colorMode.value === "dark" ? darkStyle : lightStyl
 const mapInstance = useMglMap();
 const mapStore = useMapStore();
 
-const { data: session } = await useSsrSession();
-const userId = computed(() => session.value?.user.id ?? "");
-
-const { data: locations } = useFetchUserLocations(userId);
+const locations = computed(() => mapStore.locations);
 const locationsBounds = computed(() => {
   const firstLocation = locations.value?.at(0);
-  if (!locations.value || !firstLocation) return new LngLatBounds(CENTER_LOCATION);
+  if (!locations.value || !firstLocation) return new LngLatBounds().extend(CENTER_LOCATION);
 
-  const startingBounds = new LngLatBounds({
+  const startingBounds = new LngLatBounds().extend({
     lat: firstLocation.lat,
     lng: firstLocation.long,
   });
@@ -42,6 +39,7 @@ effect(() => {
   if (!mapStore.selectLocationLngLat) {
     mapInstance.map?.fitBounds(locationsBounds.value, {
       padding: 50,
+      maxZoom: 10,
     });
   }
 });
