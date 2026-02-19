@@ -9,4 +9,5 @@ export const ICONS = {
   mapLocation: "tabler:map-pin-filled",
   locationSearch: "lucide:search",
   searchLocationResult: "lucide:map-pinned",
+  addLocationLog: "lucide:map-pin-plus",
 } as const;

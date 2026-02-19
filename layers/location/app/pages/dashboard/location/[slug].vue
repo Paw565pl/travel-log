@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { ICONS } from "@/constants/icons";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
 definePageMeta({
@@ -52,5 +53,16 @@ effect(() => {
         <dd>{{ location.long }}</dd>
       </div>
     </dl>
+
+    <div v-if="location.logs.length === 0" class="mt-4 space-y-1">
+      <p class="text-sm italic">Add a location log to get started</p>
+
+      <NuxtLink to="#">
+        <UiButton>
+          Add Location Log
+          <Icon :name="ICONS.addLocationLog" />
+        </UiButton>
+      </NuxtLink>
+    </div>
   </section>
 </template>

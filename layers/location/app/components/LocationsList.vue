@@ -83,8 +83,8 @@ effect(() => {
     </NuxtLink>
   </section>
 
-  <section v-else class="space-y-2">
-    <p>Add a location to get started</p>
+  <section v-else class="space-y-1">
+    <p class="text-sm italic">Add a location to get started</p>
 
     <NuxtLink to="/dashboard/add">
       <UiButton>
