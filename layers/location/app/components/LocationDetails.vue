@@ -2,10 +2,6 @@
 import { ICONS } from "@/constants/icons";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
-definePageMeta({
-  layout: "dashboard",
-});
-
 const {
   params: { slug },
 } = useRoute();
