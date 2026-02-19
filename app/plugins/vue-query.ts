@@ -1,9 +1,9 @@
 import type { DehydratedState, VueQueryPluginOptions } from "@tanstack/vue-query";
 import { QueryClient, VueQueryPlugin, dehydrate, hydrate } from "@tanstack/vue-query";
-import { FetchError } from "ofetch";
+import type { FetchError } from "ofetch";
 
 const MAX_RETRY_COUNT = 3;
-const nonRetryableErrorCodes = new Set([400, 401, 403, 404, 429]);
+const nonRetryableErrorCodes = new Set([400, 401, 403, 404]);
 
 export default defineNuxtPlugin((nuxt) => {
   const vueQueryState = useState<DehydratedState | null>("vue-query");
@@ -13,9 +13,11 @@ export default defineNuxtPlugin((nuxt) => {
       queries: {
         staleTime: 60 * 1000, // 1 minute
         retry: (failureCount, error) => {
+          if (failureCount > MAX_RETRY_COUNT) return false;
+
           if (
-            (error instanceof FetchError && nonRetryableErrorCodes.has(error.status ?? 0)) ||
-            failureCount > MAX_RETRY_COUNT
+            error.name === "FetchError" &&
+            nonRetryableErrorCodes.has((error as FetchError).status ?? 0)
           ) {
             return false;
           }
