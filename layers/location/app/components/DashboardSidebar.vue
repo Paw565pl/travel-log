@@ -87,7 +87,11 @@ const items = [
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem v-for="location in locations" :key="location.id">
-              <SidebarMenuButton as-child :tooltip="location.name">
+              <SidebarMenuButton
+                as-child
+                :is-active="$route.path === `/dashboard/location/${location.slug}`"
+                :tooltip="location.name"
+              >
                 <NuxtLink
                   :to="`/dashboard/location/${location.slug}`"
                   @mouseenter="mapStore.activeLocation = location"
