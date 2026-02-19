@@ -52,8 +52,13 @@ const mapStore = useMapStore();
     </template>
 
     <MglPopup>
-      <h3 class="text-2xl">{{ location.name }}</h3>
-      <p v-if="location.description">{{ location.description }}</p>
+      <div class="flex flex-col">
+        <h3 class="text-xl">{{ location.name }}</h3>
+        <p v-if="location.description">{{ location.description }}</p>
+        <NuxtLink :to="`/dashboard/location/${location.slug}`" class="mt-2 self-end">
+          <UiButton variant="outline" size="sm">View Location</UiButton>
+        </NuxtLink>
+      </div>
     </MglPopup>
   </MglMarker>
 </template>
