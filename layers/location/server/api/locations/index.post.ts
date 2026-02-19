@@ -2,16 +2,8 @@ import { createLocationQuery } from "@@/layers/location/app/lib/db/queries/creat
 import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
 
 export default defineAuthenticatedEventHandler(async (event) => {
-  const validationResult = await readValidatedBody(event, (body) => locationSchema.safeParse(body));
-  if (!validationResult.success) {
-    throw createError({
-      status: 400,
-      message: "Validation failed.",
-      data: validationResult.error.issues,
-    });
-  }
-
-  const result = await createLocationQuery(event.context.session.user.id, validationResult.data);
+  const locationFormData = await readValidatedBody(event, locationSchema.parse);
+  const result = await createLocationQuery(event.context.session.user.id, locationFormData);
 
   return result.match(
     (location) => {

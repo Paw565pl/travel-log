@@ -5,7 +5,7 @@ import type { FetchError } from "ofetch";
 export default defineAuthenticatedEventHandler(
   defineCachedEventHandler(
     async (event) => {
-      const { query } = await getValidatedQuery(event, (body) => searchLocationSchema.parse(body));
+      const { query } = await getValidatedQuery(event, searchLocationSchema.parse);
 
       try {
         const searchResults = await $fetch<SearchLocationResult[]>(
@@ -17,7 +17,7 @@ export default defineAuthenticatedEventHandler(
             },
             headers: {
               "User-Agent":
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36",
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36",
             },
             timeout: 5000,
           },
