@@ -1,4 +1,5 @@
 import { users } from "@@/layers/auth/app/lib/db/schema";
+import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
 import { sql } from "drizzle-orm";
 import { pgTable, real, timestamp, unique, uuid, varchar } from "drizzle-orm/pg-core";
 
@@ -31,3 +32,7 @@ export const locations = pgTable(
 );
 
 export type LocationEntity = typeof locations.$inferSelect;
+
+export type LocationEntityWithLogs = LocationEntity & {
+  logs: LocationLogEntity[];
+};

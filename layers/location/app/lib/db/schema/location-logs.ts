@@ -25,3 +25,5 @@ export const locationLogs = pgTable("location_logs", {
     .defaultNow()
     .$onUpdate(() => new Date()),
 });
+
+export type LocationLogEntity = typeof locationLogs.$inferSelect;
