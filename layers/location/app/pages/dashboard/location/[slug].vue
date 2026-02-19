@@ -2,8 +2,48 @@
 definePageMeta({
   layout: "dashboard",
 });
+
+const {
+  params: { slug },
+} = useRoute();
+
+const { data: session } = await useSsrSession();
+const userId = computed(() => session.value?.user.id ?? "");
+
+const {
+  data: location,
+  isLoading,
+  error,
+  suspense,
+} = useFetchUserLocationDetails(slug as string, userId);
+onServerPrefetch(async () => await suspense());
+
+effect(async () => {
+  if (error.value) {
+    if (error.value.status === 404) await navigateTo("/dashboard", { replace: true });
+    else throw error.value;
+  }
+});
 </script>
 
 <template>
-  <h1>Hello</h1>
+  <UiSkeleton v-if="isLoading || !location" class="h-32 w-full" />
+
+  <section v-else>
+    <h2 class="text-2xl font-semibold">{{ location.name }}</h2>
+
+    <p>{{ location.description }}</p>
+
+    <dl class="text-sm text-muted-foreground">
+      <div class="flex gap-1">
+        <dt>Latitude:</dt>
+        <dd>{{ location.lat }}</dd>
+      </div>
+
+      <div class="flex gap-1">
+        <dt>Longitude:</dt>
+        <dd>{{ location.long }}</dd>
+      </div>
+    </dl>
+  </section>
 </template>
