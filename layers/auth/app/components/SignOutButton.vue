@@ -4,7 +4,7 @@ import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 
 const { csrf } = useCsrf();
 
-const signOut = async () =>
+const handleSignOut = async () =>
   await authClient.signOut({
     fetchOptions: {
       onSuccess: async () => {
@@ -18,5 +18,7 @@ const signOut = async () =>
 </script>
 
 <template>
-  <UiButton variant="outline" @click="signOut">Sign Out <Icon :name="ICONS.signOut" /></UiButton>
+  <UiButton variant="outline" @click="handleSignOut"
+    >Sign Out <Icon :name="ICONS.signOut"
+  /></UiButton>
 </template>

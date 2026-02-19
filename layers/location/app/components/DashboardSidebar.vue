@@ -25,7 +25,7 @@ onServerPrefetch(async () => await suspense());
 
 const mapStore = useMapStore();
 
-const signOut = async () =>
+const handleSignOut = async () =>
   await authClient.signOut({
     fetchOptions: {
       onSuccess: async () => {
@@ -119,7 +119,7 @@ const items = [
         <SidebarGroupContent>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Sign out" @click="signOut">
+              <SidebarMenuButton tooltip="Sign out" @click="handleSignOut">
                 <Icon :name="ICONS.signOut" />
                 <span>Sign Out</span>
               </SidebarMenuButton>
