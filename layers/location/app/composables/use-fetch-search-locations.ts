@@ -3,13 +3,13 @@ import { queryOptions, useQuery, type UseQueryOptions } from "@tanstack/vue-quer
 import type { FetchError } from "ofetch";
 
 const fetchSearchLocationsOptions = (
-  query: MaybeRef<string>,
+  query: MaybeRefOrGetter<string>,
   options?: Omit<UseQueryOptions, "queryKey">,
 ) => {
   const requestFetch = useRequestFetch();
 
   return queryOptions<SearchLocationResult[], FetchError>({
-    queryKey: ["search-locations", query],
+    queryKey: ["search-locations", toValue(query)],
     queryFn: () =>
       requestFetch("/api/search", {
         query: {
@@ -22,6 +22,6 @@ const fetchSearchLocationsOptions = (
 };
 
 export const useFetchSearchLocations = (
-  query: MaybeRef<string>,
+  query: MaybeRefOrGetter<string>,
   options?: Omit<UseQueryOptions, "queryKey">,
 ) => useQuery(fetchSearchLocationsOptions(query, options));

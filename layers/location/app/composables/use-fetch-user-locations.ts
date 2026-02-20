@@ -2,14 +2,15 @@ import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locati
 import { queryOptions, useQuery } from "@tanstack/vue-query";
 import type { FetchError } from "ofetch";
 
-const fetchUserLocationsOptions = (userId: MaybeRef<string>) => {
+const fetchUserLocationsOptions = (userId: MaybeRefOrGetter<string>) => {
   const requestFetch = useRequestFetch();
 
   return queryOptions<LocationEntity[], FetchError>({
-    queryKey: ["locations", "user", userId],
+    queryKey: ["locations", toValue(userId)],
     queryFn: () => requestFetch("/api/locations"),
+    staleTime: 1000 * 60 * 10, // 10 minutes
   });
 };
 
-export const useFetchUserLocations = (userId: MaybeRef<string>) =>
+export const useFetchUserLocations = (userId: MaybeRefOrGetter<string>) =>
   useQuery(fetchUserLocationsOptions(userId));
