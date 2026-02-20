@@ -48,7 +48,7 @@ watch(
   () => mapStore.selectLocationLngLat,
   (newValue, oldValue) => {
     if (newValue) {
-      const zoom = oldValue ? undefined : 6;
+      const zoom = oldValue ? undefined : 10;
 
       mapInstance.map?.flyTo({
         center: {
