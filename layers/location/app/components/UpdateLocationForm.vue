@@ -9,7 +9,12 @@ const {
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
 
-const { data: location, error, suspense } = useFetchUserLocationDetails(slug as string, userId);
+const {
+  data: location,
+  isLoading,
+  error,
+  suspense,
+} = useFetchUserLocationDetails(slug as string, userId);
 onServerPrefetch(async () => await suspense());
 
 effect(async () => {
@@ -36,7 +41,10 @@ const handleSubmit = (formData: LocationFormData) => {
 </script>
 
 <template>
+  <UiSkeleton v-if="isLoading || !location" class="h-180 w-110" />
+
   <LocationForm
+    v-else
     card-title="Update location"
     :is-submit-pending="isPending"
     :default-values="location"
