@@ -18,7 +18,7 @@ type CreateLocationQueryError =
   | { code: "NAME_ALREADY_EXISTS_FOR_USER" }
   | { code: "UNKNOWN_ERROR" };
 
-const SLUG_RETRIES = 10;
+const SLUG_RETRIES = 5;
 const nanoId = customAlphabet("1234567890abcdefghijklmnopqrstuvwxyz", 5);
 
 export const createLocationQuery = async (
