@@ -5,10 +5,10 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
 } from "@/components/ui/sidebar";
-import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import { ICONS } from "@/constants/icons";
+import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
@@ -21,12 +21,9 @@ const listLocationsRouteNames = new Set(["dashboard", "dashboard-add"]);
 </script>
 
 <template>
-  <div
+  <DashboardSidebarSeparator
     v-if="listLocationsRouteNames.has($route.name) && locations && locations.length > 0"
-    class="px-2"
-  >
-    <SidebarSeparator class="mx-0" />
-  </div>
+  />
 
   <SidebarGroup
     v-if="listLocationsRouteNames.has($route.name) && locations && locations.length > 0"

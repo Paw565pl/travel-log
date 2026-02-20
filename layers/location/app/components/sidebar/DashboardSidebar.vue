@@ -8,12 +8,13 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
+import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
 import LocationDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationDetailsSidebarItems.vue";
+import LocationLogsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationLogsSidebarGroup.vue";
 import LocationsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationsSidebarGroup.vue";
 
 const { csrf } = useCsrf();
@@ -76,11 +77,11 @@ const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
         </SidebarGroupContent>
       </SidebarGroup>
 
+      <LocationLogsSidebarGroup />
+
       <LocationsSidebarGroup />
 
-      <div class="px-2 md:hidden">
-        <SidebarSeparator class="mx-0" />
-      </div>
+      <DashboardSidebarSeparator class="md:hidden" />
 
       <SidebarGroup class="flex md:hidden">
         <SidebarGroupContent>
