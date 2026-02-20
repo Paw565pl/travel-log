@@ -14,7 +14,7 @@ export const locations = pgTable(
     id: uuid("id")
       .primaryKey()
       .default(sql`uuidv7()`),
-    slug: varchar("slug", { length: 250 }).notNull().unique(locationsIndexes.uniqueSlug),
+    slug: varchar("slug", { length: 300 }).notNull().unique(locationsIndexes.uniqueSlug),
     name: varchar("name", { length: 250 }).notNull(),
     description: varchar("description", { length: 1000 }),
     lat: real("lat").notNull(),
