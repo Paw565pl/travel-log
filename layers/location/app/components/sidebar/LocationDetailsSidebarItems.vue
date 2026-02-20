@@ -4,10 +4,10 @@ import { ICONS } from "@/constants/icons";
 </script>
 
 <template>
-  <SidebarMenuItem v-if="$route.path.startsWith('/dashboard/location/')">
+  <SidebarMenuItem v-if="$route.name.startsWith('dashboard-location-')">
     <SidebarMenuButton
       as-child
-      :is-active="$route.path === `/dashboard/location/${$route.params.slug}/add`"
+      :is-active="$route.name === 'dashboard-location-slug-add'"
       tooltip="Add Location Log"
     >
       <NuxtLink :to="`/dashboard/location/${$route.params.slug}/add`">
@@ -17,10 +17,10 @@ import { ICONS } from "@/constants/icons";
     </SidebarMenuButton>
   </SidebarMenuItem>
 
-  <SidebarMenuItem v-if="$route.path.startsWith('/dashboard/location/')">
+  <SidebarMenuItem v-if="$route.name.startsWith('dashboard-location-')">
     <SidebarMenuButton
       as-child
-      :is-active="$route.path === `/dashboard/location/${$route.params.slug}/edit`"
+      :is-active="$route.name === 'dashboard-location-slug-edit'"
       tooltip="Edit Location"
     >
       <NuxtLink :to="`/dashboard/location/${$route.params.slug}/edit`">

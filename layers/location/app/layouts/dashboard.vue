@@ -7,6 +7,8 @@ import DashboardSidebar from "@@/layers/location/app/components/sidebar/Dashboar
 
 const sidebarDefaultOpenValue = useCookie(SIDEBAR_COOKIE_NAME);
 const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toString() === "true");
+
+const MAP_ROW_ROUTE_NAMES = new Set(["dashboard-add", "dashboard-location-slug-edit"]);
 </script>
 
 <template>
@@ -22,8 +24,10 @@ const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toStr
         <DashboardSidebar />
 
         <main
-          class="mx-auto flex flex-1 gap-2 overflow-hidden p-2 sm:p-4"
-          :class="{ 'flex-col': $route.path !== '/dashboard/add' }"
+          class="mx-auto flex flex-1 flex-col gap-2 overflow-hidden p-2 sm:p-4"
+          :class="{
+            'md:flex-row': MAP_ROW_ROUTE_NAMES.has($route.name),
+          }"
         >
           <slot />
           <LocationsMap />

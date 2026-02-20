@@ -17,15 +17,20 @@ const { data: locations, suspense } = useFetchUserLocations(userId);
 onServerPrefetch(async () => await suspense());
 
 const mapStore = useMapStore();
-const listLocationsPaths = new Set(["/dashboard", "/dashboard/add"]);
+const listLocationsRouteNames = new Set(["dashboard", "dashboard-add"]);
 </script>
 
 <template>
-  <div v-if="listLocationsPaths.has($route.path) && locations && locations.length > 0" class="px-2">
+  <div
+    v-if="listLocationsRouteNames.has($route.name) && locations && locations.length > 0"
+    class="px-2"
+  >
     <SidebarSeparator class="mx-0" />
   </div>
 
-  <SidebarGroup v-if="listLocationsPaths.has($route.path) && locations && locations.length > 0">
+  <SidebarGroup
+    v-if="listLocationsRouteNames.has($route.name) && locations && locations.length > 0"
+  >
     <SidebarGroupContent>
       <SidebarMenu>
         <SidebarMenuItem v-for="location in locations" :key="location.id">
