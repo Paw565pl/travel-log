@@ -12,7 +12,7 @@ const MAP_ROW_ROUTE_NAMES = new Set(["dashboard-add", "dashboard-location-slug-e
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col">
+  <div class="flex min-h-screen flex-col antialiased">
     <SidebarProvider :default-open="isSidebarDefaultOpen" class="flex-col">
       <Navbar>
         <template #mobile-sidebar-trigger>

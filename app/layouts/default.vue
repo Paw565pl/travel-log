@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col">
+  <div class="flex min-h-screen flex-col antialiased">
     <Navbar />
 
     <main class="container mx-auto flex flex-1 flex-col py-2 sm:py-4">
