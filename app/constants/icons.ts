@@ -7,6 +7,7 @@ export const ICONS = {
   location: "lucide:map-pin",
   addLocation: "lucide:circle-plus",
   editLocation: "lucide:map-pin-pen",
+  deleteLocation: "lucide:map-pin-x",
   mapLocation: "tabler:map-pin-filled",
   locationSearch: "lucide:search",
   searchLocationResult: "lucide:map-pinned",
