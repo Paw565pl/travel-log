@@ -4,12 +4,12 @@ import {
   type LocationEntity,
 } from "@@/layers/location/app/lib/db/schema/locations";
 import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
+import { nanoId } from "@@/layers/location/app/utils/nano-id";
 import type { SQL } from "bun";
 import type { DrizzleError } from "drizzle-orm";
-import { customAlphabet } from "nanoid";
 import type { Result } from "neverthrow";
 import { err, ok } from "neverthrow";
-import slug from "slug";
+import slugify from "slug";
 
 import { db } from "@/lib/db";
 
@@ -19,13 +19,12 @@ type CreateLocationQueryError =
   | { code: "UNKNOWN_ERROR" };
 
 const SLUG_RETRIES = 5;
-const nanoId = customAlphabet("1234567890abcdefghijklmnopqrstuvwxyz", 5);
 
 export const createLocationQuery = async (
   userId: string,
   locationFormData: LocationFormData,
 ): Promise<Result<LocationEntity, CreateLocationQueryError>> => {
-  const baseSlug = slug(locationFormData.name);
+  const baseSlug = slugify(locationFormData.name);
 
   for (let i = 0; i < SLUG_RETRIES; i++) {
     try {
