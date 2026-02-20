@@ -31,7 +31,7 @@ effect(() => {
 </script>
 
 <template>
-  <UiSkeleton v-if="isLoading || !location" class="h-32 w-full" />
+  <UiSkeleton v-if="isLoading || !location" class="h-40 w-full" />
 
   <section v-else>
     <h2 class="text-2xl font-semibold">{{ location.name }}</h2>
