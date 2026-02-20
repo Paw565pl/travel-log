@@ -1,7 +1,7 @@
 import { users } from "@@/layers/auth/app/lib/db/schema";
 import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
 import { sql } from "drizzle-orm";
-import { pgTable, real, timestamp, unique, uuid, varchar } from "drizzle-orm/pg-core";
+import { pgTable, real, timestamp, unique, uuid, varchar, index } from "drizzle-orm/pg-core";
 
 export const locationsIndexes = {
   uniqueSlug: "locations_slug_key",
@@ -21,14 +21,17 @@ export const locations = pgTable(
     long: real("long").notNull(),
     userId: uuid("user_id")
       .notNull()
-      .references(() => users.id),
+      .references(() => users.id, { onDelete: "cascade" }),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     updatedAt: timestamp("updated_at")
       .notNull()
       .defaultNow()
       .$onUpdate(() => new Date()),
   },
-  (t) => [unique(locationsIndexes.uniqueNamePerUser).on(t.name, t.userId)],
+  (t) => [
+    index().on(t.userId, t.createdAt.desc(), t.id.asc()),
+    unique(locationsIndexes.uniqueNamePerUser).on(t.name, t.userId),
+  ],
 );
 
 export type LocationEntity = typeof locations.$inferSelect;
