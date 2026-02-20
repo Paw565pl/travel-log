@@ -36,8 +36,8 @@ const listLocationsRouteNames = new Set(["dashboard", "dashboard-add"]);
         <SidebarMenuItem v-for="location in locations" :key="location.id">
           <SidebarMenuButton
             as-child
-            :is-active="$route.path === `/dashboard/location/${location.slug}`"
             :tooltip="location.name"
+            :is-active="$route.path === `/dashboard/location/${location.slug}`"
           >
             <NuxtLink
               :to="`/dashboard/location/${location.slug}`"

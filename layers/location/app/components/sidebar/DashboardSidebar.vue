@@ -30,18 +30,7 @@ const handleSignOut = async () =>
     },
   });
 
-const items = [
-  {
-    title: "Locations",
-    url: "/dashboard",
-    iconName: ICONS.locations,
-  },
-  {
-    title: "Add Location",
-    url: "/dashboard/add",
-    iconName: ICONS.addLocation,
-  },
-] as const;
+const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
 </script>
 
 <template>
@@ -56,15 +45,28 @@ const items = [
       <SidebarGroup>
         <SidebarGroupContent>
           <SidebarMenu>
-            <SidebarMenuItem v-for="item in items" :key="item.title">
+            <SidebarMenuItem>
               <SidebarMenuButton
                 as-child
-                :is-active="$route.path === item.url"
-                :tooltip="item.title"
+                :is-active="$route.name === 'dashboard'"
+                tooltip="Locations"
               >
-                <NuxtLink :to="item.url">
-                  <Icon :name="item.iconName" />
-                  <span>{{ item.title }}</span>
+                <NuxtLink to="/dashboard">
+                  <Icon :name="ICONS.locations" />
+                  <span>Locations</span>
+                </NuxtLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem v-if="addLocationRouteNames.has($route.name)">
+              <SidebarMenuButton
+                as-child
+                tooltip="Add Location"
+                :is-active="$route.name === 'dashboard-add'"
+              >
+                <NuxtLink to="/dashboard/add">
+                  <Icon :name="ICONS.addLocation" />
+                  <span>Add Location</span>
                 </NuxtLink>
               </SidebarMenuButton>
             </SidebarMenuItem>
