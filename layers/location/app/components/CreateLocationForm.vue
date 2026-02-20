@@ -2,7 +2,7 @@
 import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
 import { toast } from "vue-sonner";
 
-const { mutate: createLocation } = useCreateLocation();
+const { mutate: createLocation, isPending } = useCreateLocation();
 
 const handleSubmit = (formData: LocationFormData) => {
   createLocation(formData, {
@@ -19,5 +19,5 @@ const handleSubmit = (formData: LocationFormData) => {
 </script>
 
 <template>
-  <LocationForm card-title="Add location" @submit="handleSubmit" />
+  <LocationForm card-title="Add location" :is-submit-pending="isPending" @submit="handleSubmit" />
 </template>

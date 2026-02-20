@@ -48,10 +48,12 @@ import type { SearchLocationResult } from "@@/layers/location/app/types/search-l
 
 const {
   cardTitle,
+  isSubmitPending,
   onSubmit,
   defaultValues = undefined,
 } = defineProps<{
   readonly cardTitle: string;
+  readonly isSubmitPending: boolean;
   readonly onSubmit: (formData: LocationFormData) => void;
   readonly defaultValues?: LocationEntity;
 }>();
@@ -302,7 +304,12 @@ onBeforeRouteLeave((to) => {
 
         <form.Subscribe>
           <template #default="{ isSubmitting }">
-            <Button type="submit" form="location-form" :aria-disabled="isSubmitting">Save</Button>
+            <Button
+              type="submit"
+              form="location-form"
+              :aria-disabled="isSubmitting || isSubmitPending"
+              >Save</Button
+            >
           </template>
         </form.Subscribe>
       </Field>
