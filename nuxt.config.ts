@@ -23,6 +23,7 @@ export default defineNuxtConfig({
     "nuxt-csurf",
     "nuxt-maplibre",
     "@pinia/nuxt",
+    "nuxt-typed-router",
   ],
   nitro: {
     preset: "bun",
