@@ -73,7 +73,7 @@ const handleDelete = () => {
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction as-child @click="handleDelete">
-            <UiButton variant="destructive" class="text-accent-foreground">Delete</UiButton>
+            <UiButton variant="destructive" class="dark:text-accent-foreground">Delete</UiButton>
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
