@@ -10,7 +10,7 @@ export const useUpdateUserLocation = (
   const { $csrfFetch } = useNuxtApp();
 
   return useMutation<LocationEntity, FetchError, LocationFormData>({
-    mutationKey: ["locations", toValue(userId), toValue(slug), "update"],
+    mutationKey: ["locations", userId, slug, "update"],
     mutationFn: (data) =>
       $csrfFetch(`/api/locations/${toValue(slug)}`, {
         method: "PUT",

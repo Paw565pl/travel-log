@@ -9,7 +9,7 @@ export const useDeleteUserLocation = (
   const { $csrfFetch } = useNuxtApp();
 
   return useMutation<LocationEntity, FetchError, undefined>({
-    mutationKey: ["locations", toValue(userId), toValue(slug), "delete"],
+    mutationKey: ["locations", userId, slug, "delete"],
     mutationFn: () =>
       $csrfFetch(`/api/locations/${toValue(slug)}`, {
         method: "DELETE",

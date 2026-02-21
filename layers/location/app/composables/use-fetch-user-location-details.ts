@@ -9,9 +9,8 @@ const fetchUserLocationDetailsOptions = (
   const requestFetch = useRequestFetch();
 
   return queryOptions<LocationEntityWithLogs, FetchError>({
-    queryKey: ["locations", toValue(userId), toValue(slug)],
+    queryKey: ["locations", userId, slug],
     queryFn: () => requestFetch(`/api/locations/${toValue(slug)}`),
-    staleTime: 1000 * 60 * 10, // 10 minutes
   });
 };
 

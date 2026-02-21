@@ -11,7 +11,7 @@ export default defineNuxtPlugin((nuxt) => {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 60 * 1000, // 1 minute
+        staleTime: 1000 * 60 * 5, // 5 minutes
         retry: (failureCount, error) => {
           if (failureCount > MAX_RETRY_COUNT) return false;
 

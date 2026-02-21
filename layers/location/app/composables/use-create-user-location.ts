@@ -7,7 +7,7 @@ export const useCreateUserLocation = (userId: MaybeRefOrGetter<string>) => {
   const { $csrfFetch } = useNuxtApp();
 
   return useMutation<LocationEntity, FetchError, LocationFormData>({
-    mutationKey: ["locations", toValue(userId), "create"],
+    mutationKey: ["locations", userId, "create"],
     mutationFn: (data) =>
       $csrfFetch("/api/locations", {
         method: "POST",
