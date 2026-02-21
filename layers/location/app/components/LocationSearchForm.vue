@@ -9,14 +9,7 @@ const { onSearchResultSelected } = defineProps<{
 }>();
 
 const query = ref<string>("");
-const {
-  data: searchResults,
-  isFetching,
-  isError,
-  refetch,
-} = useFetchSearchLocations(query, {
-  enabled: false,
-});
+const { data: searchResults, isFetching, isError, isEnabled } = useFetchSearchLocations(query);
 
 const form = useForm({
   defaultValues: {
@@ -27,7 +20,6 @@ const form = useForm({
   },
   onSubmit: ({ value: formData }) => {
     query.value = formData.query;
-    refetch();
   },
 });
 
@@ -80,7 +72,7 @@ const handleSearchResultClick = (searchResult: SearchLocationResult) => {
             :errors="field.state.meta.errors"
           />
           <UiFieldError
-            v-else-if="isError"
+            v-else-if="isError && isEnabled"
             :errors="['An unexpected error occurred while searching for locations.']"
           />
         </UiField>
