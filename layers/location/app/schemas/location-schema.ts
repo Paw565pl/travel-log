@@ -6,11 +6,7 @@ export const locationSchema = z.object({
     .trim()
     .min(1, "Name is required.")
     .max(250, "Name must be at most 250 characters."),
-  description: z
-    .string()
-    .trim()
-    .max(1000, "Description must be at most 1000 characters.")
-    .nullable(),
+  description: z.string().trim().max(500, "Description must be at most 500 characters.").nullable(),
   lat: z
     .number({ error: "Latitude must be a number." })
     .min(-90, "Latitude must be at least -90.")

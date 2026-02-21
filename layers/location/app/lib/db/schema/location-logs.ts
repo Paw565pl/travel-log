@@ -10,7 +10,7 @@ export const locationLogs = pgTable(
       .primaryKey()
       .default(sql`uuidv7()`),
     name: varchar("name", { length: 250 }).notNull(),
-    description: varchar("description", { length: 5000 }),
+    description: varchar("description", { length: 500 }),
     startedAt: date("started_at").notNull(),
     endedAt: date("ended_at").notNull(),
     lat: real("lat").notNull(),
