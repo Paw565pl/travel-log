@@ -2,9 +2,7 @@
 import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
 import { toast } from "vue-sonner";
 
-const {
-  params: { slug },
-} = useRoute();
+const route = useRoute();
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
@@ -14,7 +12,7 @@ const {
   isLoading,
   error,
   suspense,
-} = useFetchUserLocationDetails(slug as string, userId);
+} = useFetchUserLocationDetails(() => route.params.slug as string, userId);
 onServerPrefetch(async () => await suspense());
 
 effect(async () => {
@@ -24,7 +22,10 @@ effect(async () => {
   }
 });
 
-const { mutate: updateLocation, isPending } = useUpdateUserLocation(slug as string, userId);
+const { mutate: updateLocation, isPending } = useUpdateUserLocation(
+  () => route.params.slug as string,
+  userId,
+);
 
 const handleSubmit = (formData: LocationFormData) => {
   updateLocation(formData, {

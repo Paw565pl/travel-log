@@ -23,7 +23,7 @@ const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
 
 const { mutate: deleteLocation, isPending } = useDeleteUserLocation(
-  route.params.slug as string,
+  () => route.params.slug as string,
   userId,
 );
 

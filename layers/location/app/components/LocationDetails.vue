@@ -2,9 +2,7 @@
 import { ICONS } from "@/constants/icons";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
-const {
-  params: { slug },
-} = useRoute();
+const route = useRoute();
 const mapStore = useMapStore();
 
 const { data: session } = await useSsrSession();
@@ -15,7 +13,7 @@ const {
   isLoading,
   error,
   suspense,
-} = useFetchUserLocationDetails(slug as string, userId);
+} = useFetchUserLocationDetails(() => route.params.slug as string, userId);
 onServerPrefetch(async () => await suspense());
 
 effect(async () => {
