@@ -10,6 +10,8 @@ import { ICONS } from "@/constants/icons";
 import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
+const route = useRoute();
+
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
 
@@ -18,23 +20,26 @@ onServerPrefetch(async () => await suspense());
 
 const mapStore = useMapStore();
 const listLocationsRouteNames = new Set(["dashboard", "dashboard-add"]);
+
+const isVisible = computed(
+  () =>
+    listLocationsRouteNames.has(route.name?.toString() ?? "") &&
+    locations.value &&
+    locations.value.length > 0,
+);
 </script>
 
 <template>
-  <DashboardSidebarSeparator
-    v-if="listLocationsRouteNames.has($route.name) && locations && locations.length > 0"
-  />
+  <DashboardSidebarSeparator v-if="isVisible" />
 
-  <SidebarGroup
-    v-if="listLocationsRouteNames.has($route.name) && locations && locations.length > 0"
-  >
+  <SidebarGroup v-if="isVisible">
     <SidebarGroupContent>
       <SidebarMenu>
         <SidebarMenuItem v-for="location in locations" :key="location.id">
           <SidebarMenuButton
             as-child
             :tooltip="location.name"
-            :is-active="$route.path === `/dashboard/location/${location.slug}`"
+            :is-active="route.path === `/dashboard/location/${location.slug}`"
           >
             <NuxtLink
               :to="`/dashboard/location/${location.slug}`"

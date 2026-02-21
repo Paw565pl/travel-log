@@ -17,6 +17,7 @@ import LocationDetailsSidebarItems from "@@/layers/location/app/components/sideb
 import LocationLogsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationLogsSidebarGroup.vue";
 import LocationsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationsSidebarGroup.vue";
 
+const route = useRoute();
 const { csrf } = useCsrf();
 
 const handleSignOut = async () =>
@@ -49,7 +50,7 @@ const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
             <SidebarMenuItem>
               <SidebarMenuButton
                 as-child
-                :is-active="$route.name === 'dashboard'"
+                :is-active="route.name === 'dashboard'"
                 tooltip="Locations"
               >
                 <NuxtLink to="/dashboard">
@@ -59,11 +60,11 @@ const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
               </SidebarMenuButton>
             </SidebarMenuItem>
 
-            <SidebarMenuItem v-if="addLocationRouteNames.has($route.name)">
+            <SidebarMenuItem v-if="addLocationRouteNames.has(route.name?.toString() ?? '')">
               <SidebarMenuButton
                 as-child
                 tooltip="Add Location"
-                :is-active="$route.name === 'dashboard-add'"
+                :is-active="route.name === 'dashboard-add'"
               >
                 <NuxtLink to="/dashboard/add">
                   <Icon :name="ICONS.addLocation" />

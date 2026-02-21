@@ -5,10 +5,13 @@ import "vue-sonner/style.css";
 import { Toaster } from "@/components/ui/sonner";
 import DashboardSidebar from "@@/layers/location/app/components/sidebar/DashboardSidebar.vue";
 
+const route = useRoute();
+
 const sidebarDefaultOpenValue = useCookie(SIDEBAR_COOKIE_NAME);
 const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toString() === "true");
 
 const MAP_ROW_ROUTE_NAMES = new Set(["dashboard-add", "dashboard-location-slug-edit"]);
+const isFlexRow = computed(() => MAP_ROW_ROUTE_NAMES.has(route.name?.toString() ?? ""));
 </script>
 
 <template>
@@ -26,7 +29,7 @@ const MAP_ROW_ROUTE_NAMES = new Set(["dashboard-add", "dashboard-location-slug-e
         <main
           class="mx-auto flex flex-1 flex-col gap-2 overflow-hidden p-2 sm:p-4"
           :class="{
-            'md:flex-row': MAP_ROW_ROUTE_NAMES.has($route.name),
+            'md:flex-row': isFlexRow,
           }"
         >
           <slot />

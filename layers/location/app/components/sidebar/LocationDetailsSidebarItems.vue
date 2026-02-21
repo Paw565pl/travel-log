@@ -14,14 +14,18 @@ import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
 import { toast } from "vue-sonner";
 
-const {
-  params: { slug },
-} = useRoute();
+const route = useRoute();
+const isVisible = computed(
+  () => route.name?.toString().startsWith("dashboard-location-slug") ?? false,
+);
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
 
-const { mutate: deleteLocation, isPending } = useDeleteUserLocation(slug as string, userId);
+const { mutate: deleteLocation, isPending } = useDeleteUserLocation(
+  route.params.slug as string,
+  userId,
+);
 
 const handleDelete = () => {
   deleteLocation(undefined, {
@@ -37,20 +41,20 @@ const handleDelete = () => {
 </script>
 
 <template>
-  <SidebarMenuItem v-if="$route.name.startsWith('dashboard-location-slug')">
+  <SidebarMenuItem v-if="isVisible">
     <SidebarMenuButton
       as-child
       tooltip="Edit Location"
-      :is-active="$route.name === 'dashboard-location-slug-edit'"
+      :is-active="route.name === 'dashboard-location-slug-edit'"
     >
-      <NuxtLink :to="`/dashboard/location/${$route.params.slug}/edit`">
+      <NuxtLink :to="`/dashboard/location/${route.params.slug}/edit`">
         <Icon :name="ICONS.editLocation" />
         <span>Edit Location</span>
       </NuxtLink>
     </SidebarMenuButton>
   </SidebarMenuItem>
 
-  <SidebarMenuItem v-if="$route.name.startsWith('dashboard-location-slug')">
+  <SidebarMenuItem v-if="isVisible">
     <AlertDialog>
       <AlertDialogTrigger as-child>
         <SidebarMenuButton tooltip="Delete Location" :aria-disabled="isPending">
