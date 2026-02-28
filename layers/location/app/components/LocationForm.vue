@@ -43,7 +43,7 @@ import {
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import { useForm } from "@tanstack/vue-form";
 import type { RouteLocationNormalizedGeneric } from "vue-router";
-import { ICONS } from "~/constants/icons";
+import { ICONS } from "@/constants/icons";
 import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
 
 const {
@@ -117,7 +117,11 @@ const handleCancel = () => {
   isDialogOpen.value = false;
   navigationTarget.value = null;
 };
-const handleConfirm = async () => await navigateTo(navigationTarget.value);
+const handleConfirm = async () => {
+  if (navigationTarget.value) {
+    await navigateTo(navigationTarget.value);
+  }
+};
 
 onBeforeRouteLeave((to) => {
   if (navigationTarget.value === to) {
