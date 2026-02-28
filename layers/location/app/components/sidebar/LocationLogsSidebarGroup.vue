@@ -27,7 +27,7 @@ const isVisible = computed(
             tooltip="Add Location Log"
             :is-active="route.name === 'dashboard-location-slug-add'"
           >
-            <NuxtLink :to="`/dashboard/location/${route.params.slug}/logs/add`">
+            <NuxtLink :to="`/dashboard/location/${route.params.slug}/add`">
               <Icon :name="ICONS.addLocationLog" />
               <span>Add Location Log</span>
             </NuxtLink>

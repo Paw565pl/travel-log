@@ -10,7 +10,11 @@ const route = useRoute();
 const sidebarDefaultOpenValue = useCookie(SIDEBAR_COOKIE_NAME);
 const isSidebarDefaultOpen = computed(() => sidebarDefaultOpenValue.value?.toString() === "true");
 
-const MAP_ROW_ROUTE_NAMES = new Set(["dashboard-add", "dashboard-location-slug-edit"]);
+const MAP_ROW_ROUTE_NAMES = new Set([
+  "dashboard-add",
+  "dashboard-location-slug-edit",
+  "dashboard-location-slug-add",
+]);
 const isFlexRow = computed(() => MAP_ROW_ROUTE_NAMES.has(route.name?.toString() ?? ""));
 </script>
 

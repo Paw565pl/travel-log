@@ -73,7 +73,6 @@ const form = useForm({
 });
 
 const mapStore = useMapStore();
-
 onMounted(() => {
   mapStore.locations = [];
   mapStore.selectLocationLngLat = {

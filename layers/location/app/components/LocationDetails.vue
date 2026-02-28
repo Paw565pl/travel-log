@@ -51,7 +51,7 @@ effect(() => {
     <div v-if="location.logs.length === 0" class="mt-4 space-y-1">
       <p class="text-sm italic">Add a location log to get started</p>
 
-      <NuxtLink to="#">
+      <NuxtLink :to="`/dashboard/location/${location.slug}/add`">
         <UiButton>
           Add Location Log
           <Icon :name="ICONS.addLocationLog" />
