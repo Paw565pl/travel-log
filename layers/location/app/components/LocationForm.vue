@@ -166,6 +166,7 @@ onBeforeRouteLeave((to) => {
         or point of interest. You can add specific times you visited this location after adding it.
       </CardDescription>
     </CardHeader>
+
     <CardContent>
       <form id="location-form" @submit.prevent="form.handleSubmit">
         <FieldGroup>
@@ -258,6 +259,7 @@ onBeforeRouteLeave((to) => {
                   </Field>
                 </template>
               </form.Field>
+
               <form.Field name="long">
                 <template #default="{ field }">
                   <Field :data-invalid="field.state.meta.isTouched && !field.state.meta.isValid">
