@@ -21,6 +21,7 @@ const forwardedProps = useForwardProps(delegatedProps);
 
 <template>
   <RangeCalendarCellTrigger
+    type="button"
     data-slot="range-calendar-trigger"
     :class="
       cn(
