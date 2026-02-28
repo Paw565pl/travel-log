@@ -8,7 +8,7 @@ import { cn } from "@/utils/cn";
 const props = defineProps<RangeCalendarHeadingProps & { class?: HTMLAttributes["class"] }>();
 
 defineSlots<{
-  default: (props: { headingValue: string }) => any;
+  default: (props: { headingValue: string }) => unknown;
 }>();
 
 const delegatedProps = reactiveOmit(props, "class");
