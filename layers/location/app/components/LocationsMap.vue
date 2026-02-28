@@ -81,7 +81,7 @@ const handleDoubleClick = ({
       <UiSkeleton class="flex-1" />
     </template>
 
-    <section class="relative flex-1">
+    <section class="relative min-h-96 flex-1">
       <UiSkeleton v-if="!mapInstance.isLoaded" class="absolute z-10 size-full" />
 
       <MglMap
