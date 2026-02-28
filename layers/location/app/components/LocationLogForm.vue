@@ -87,12 +87,6 @@ const dateRange = ref({
   ),
 }) as Ref<DateRange>;
 watch(dateRange, ({ start, end }) => {
-  console.log(start);
-  console.log(end);
-
-  console.log(start?.toDate(getLocalTimeZone()));
-  console.log(end?.toDate(getLocalTimeZone()));
-
   if (start) {
     form.setFieldValue("startedAt", start.toDate(getLocalTimeZone()));
   }
@@ -102,12 +96,6 @@ watch(dateRange, ({ start, end }) => {
   }
 });
 
-const handleSearchResultSelected = (searchResult: SearchLocationResult) => {
-  form.setFieldValue("name", searchResult.display_name);
-  form.setFieldValue("lat", Number(searchResult.lat));
-  form.setFieldValue("long", Number(searchResult.lon));
-};
-
 const mapStore = useMapStore();
 onMounted(() => {
   mapStore.locations = [location];
@@ -116,6 +104,34 @@ onMounted(() => {
     long: formDefaultValues.long,
   };
 });
+
+// select marker to input
+effect(() => {
+  const isSame =
+    mapStore.selectLocationLngLat?.lat === formDefaultValues.lat &&
+    mapStore.selectLocationLngLat?.long === formDefaultValues.long;
+
+  if (mapStore.selectLocationLngLat && !isSame) {
+    form.setFieldValue("lat", mapStore.selectLocationLngLat.lat);
+    form.setFieldValue("long", mapStore.selectLocationLngLat.long);
+  }
+});
+
+// input to select marker
+const currentLat = form.useStore((state) => state.values.lat);
+const currentLong = form.useStore((state) => state.values.long);
+watch([currentLat, currentLong], () => {
+  mapStore.selectLocationLngLat = {
+    lat: currentLat.value,
+    long: currentLong.value,
+  };
+});
+
+const handleSearchResultSelected = (searchResult: SearchLocationResult) => {
+  form.setFieldValue("name", searchResult.display_name);
+  form.setFieldValue("lat", Number(searchResult.lat));
+  form.setFieldValue("long", Number(searchResult.lon));
+};
 
 const isDialogOpen = ref(false);
 const navigationTarget = ref<RouteLocationNormalizedGeneric | null>(null);
@@ -250,9 +266,6 @@ onBeforeRouteLeave((to) => {
                       disable-days-outside-current-view
                     />
 
-                    {{ startedAtField.state.value }}
-                    {{ endedAtField.state.value }}
-
                     <FieldError
                       v-if="
                         startedAtField.state.meta.isTouched && !startedAtField.state.meta.isValid
@@ -359,7 +372,7 @@ onBeforeRouteLeave((to) => {
           <template #default="{ isSubmitting }">
             <Button
               type="submit"
-              form="location-form"
+              form="location-log-form"
               :aria-disabled="isSubmitting || isSubmitPending"
               >Save</Button
             >

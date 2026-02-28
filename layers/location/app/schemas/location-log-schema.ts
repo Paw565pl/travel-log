@@ -12,8 +12,8 @@ export const locationLogSchema = z
       .trim()
       .max(500, "Description must be at most 500 characters.")
       .nullable(),
-    startedAt: z.date("Start date is required."),
-    endedAt: z.date("End ate is required."),
+    startedAt: z.coerce.date("Start date is required.") as z.ZodDate,
+    endedAt: z.coerce.date("End date is required.") as z.ZodDate,
     lat: z
       .number({ error: "Latitude must be a number." })
       .min(-90, "Latitude must be at least -90.")
