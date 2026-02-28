@@ -11,6 +11,14 @@ import { db } from "@/lib/db";
 
 type CreateLocationLogQueryError = { code: "LOCATION_DOES_NOT_EXIST" } | { code: "UNKNOWN_ERROR" };
 
+const toDateString = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
 export const createLocationLogByLocationSlugAndUserIdQuery = async (
   locationSlug: string,
   userId: string,
@@ -25,8 +33,8 @@ export const createLocationLogByLocationSlugAndUserIdQuery = async (
       .insert(locationLogs)
       .values({
         ...locationLogFormData,
-        startedAt: locationLogFormData.startedAt.toISOString().split("T").at(0)!,
-        endedAt: locationLogFormData.endedAt.toISOString().split("T").at(0)!,
+        startedAt: toDateString(locationLogFormData.startedAt),
+        endedAt: toDateString(locationLogFormData.endedAt),
         locationId: sql`(${selectLocationId})`,
         userId,
       })
