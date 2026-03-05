@@ -19,7 +19,7 @@ const isFlexRow = computed(() => MAP_ROW_ROUTE_NAMES.has(route.name?.toString() 
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col antialiased">
+  <div class="flex min-h-screen flex-col text-pretty antialiased">
     <SidebarProvider :default-open="isSidebarDefaultOpen" class="flex-col">
       <Navbar>
         <template #mobile-sidebar-trigger>

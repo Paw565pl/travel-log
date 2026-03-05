@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { truncateText } from "#imports";
 import { ICONS } from "@/constants/icons";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
@@ -49,7 +50,7 @@ effect(() => {
       v-for="location in locations"
       :key="location.id"
       :to="`/dashboard/location/${location.slug}`"
-      class="min-h-48 min-w-64 cursor-pointer"
+      class="min-h-24 min-w-60 cursor-pointer"
     >
       <UiCard
         class="size-full"
@@ -60,7 +61,7 @@ effect(() => {
         @mouseleave="mapStore.activeMapPoint = null"
       >
         <UiCardHeader>
-          <UiCardTitle>{{ location.name }}</UiCardTitle>
+          <UiCardTitle>{{ truncateText(location.name, 50) }}</UiCardTitle>
           <UiCardDescription as="div">
             <dl>
               <div class="flex gap-1">
@@ -75,8 +76,8 @@ effect(() => {
             </dl>
           </UiCardDescription>
         </UiCardHeader>
-        <UiCardContent class="flex-1 break-all">
-          {{ location.description ?? "No description" }}
+        <UiCardContent v-if="location.description" class="flex-1 break-all">
+          {{ truncateText(location.description, 100) }}
         </UiCardContent>
       </UiCard>
     </NuxtLink>
