@@ -1,10 +1,8 @@
 <script lang="ts" setup>
 import type { LocationLogFormData } from "@@/layers/location/app/schemas/location-log-schema";
-import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import { toast } from "vue-sonner";
 
 const route = useRoute();
-const mapStore = useMapStore();
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
@@ -21,10 +19,6 @@ effect(async () => {
     if (error.value.status === 404) await navigateTo("/dashboard", { replace: true });
     else throw error.value;
   }
-});
-
-effect(() => {
-  if (location.value) mapStore.setLocationsMapPoints([location.value]);
 });
 
 const { mutate: createLocationLog, isPending } = useCreateUserLocationLog(
