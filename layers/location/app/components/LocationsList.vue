@@ -50,7 +50,7 @@ effect(() => {
       v-for="location in locations"
       :key="location.id"
       :to="`/dashboard/location/${location.slug}`"
-      class="min-h-24 min-w-60 cursor-pointer"
+      class="min-h-24 min-w-64 cursor-pointer"
     >
       <UiCard
         class="size-full"
