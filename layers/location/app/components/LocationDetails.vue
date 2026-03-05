@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { ICONS } from "@/constants/icons";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
 const route = useRoute();
@@ -36,7 +35,7 @@ effect(() => {
 
     <p>{{ location.description }}</p>
 
-    <dl class="text-sm text-muted-foreground">
+    <dl class="mb-2 text-sm text-muted-foreground">
       <div class="flex gap-1">
         <dt>Latitude:</dt>
         <dd>{{ location.lat }}</dd>
@@ -48,15 +47,6 @@ effect(() => {
       </div>
     </dl>
 
-    <div v-if="location.logs.length === 0" class="mt-4 space-y-1">
-      <p class="text-sm italic">Add a location log to get started</p>
-
-      <NuxtLink :to="`/dashboard/location/${location.slug}/add`">
-        <UiButton>
-          Add Location Log
-          <Icon :name="ICONS.addLocationLog" />
-        </UiButton>
-      </NuxtLink>
-    </div>
+    <LocationLogList :is-loading="isLoading" :location-with-logs="location" />
   </section>
 </template>
