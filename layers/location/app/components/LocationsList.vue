@@ -15,7 +15,7 @@ effect(() => {
 });
 
 effect(() => {
-  if (locations.value) mapStore.locations = locations.value;
+  if (locations.value) mapStore.setLocationsMapPoints(locations.value);
 });
 </script>
 
@@ -54,10 +54,10 @@ effect(() => {
       <UiCard
         class="size-full"
         :class="{
-          'border-accent-foreground': location === mapStore.activeLocation,
+          'border-accent-foreground': mapStore.isActiveMapPoint(location),
         }"
-        @mouseenter="mapStore.activeLocation = location"
-        @mouseleave="mapStore.activeLocation = null"
+        @mouseenter="mapStore.activeMapPoint = location"
+        @mouseleave="mapStore.activeMapPoint = null"
       >
         <UiCardHeader>
           <UiCardTitle>{{ location.name }}</UiCardTitle>

@@ -24,7 +24,7 @@ effect(async () => {
 });
 
 effect(() => {
-  if (location.value) mapStore.locations = [location.value];
+  if (location.value) mapStore.setLocationLogsMapPoints(location.value);
 });
 </script>
 

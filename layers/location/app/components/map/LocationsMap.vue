@@ -14,16 +14,16 @@ const style = computed(() => (colorMode.value === "dark" ? darkStyle : lightStyl
 const mapInstance = useMglMap();
 const mapStore = useMapStore();
 
-const locations = computed(() => mapStore.locations);
-const locationsBounds = computed(() => {
-  const firstLocation = locations.value?.at(0);
-  if (!locations.value || !firstLocation) return new LngLatBounds().extend(CENTER_LOCATION);
+const mapPoints = computed(() => mapStore.mapPoints);
+const mapPointsBounds = computed(() => {
+  const firstMapPoint = mapPoints.value?.at(0);
+  if (!mapPoints.value || !firstMapPoint) return new LngLatBounds().extend(CENTER_LOCATION);
 
   const startingBounds = new LngLatBounds().extend({
-    lat: firstLocation.lat,
-    lng: firstLocation.long,
+    lat: firstMapPoint.lat,
+    lng: firstMapPoint.long,
   });
-  const bounds = locations.value.reduce(
+  const bounds = mapPoints.value.reduce(
     (bounds, location) =>
       bounds.extend({
         lat: location.lat,
@@ -36,8 +36,8 @@ const locationsBounds = computed(() => {
 });
 
 effect(() => {
-  if (!mapStore.selectLocationLngLat) {
-    mapInstance.map?.fitBounds(locationsBounds.value, {
+  if (!mapStore.selectMapPointLngLat) {
+    mapInstance.map?.fitBounds(mapPointsBounds.value, {
       padding: 50,
       maxZoom: 10,
     });
@@ -45,7 +45,7 @@ effect(() => {
 });
 
 watch(
-  () => mapStore.selectLocationLngLat,
+  () => mapStore.selectMapPointLngLat,
   (newValue, oldValue) => {
     if (newValue) {
       const zoom = oldValue ? undefined : 10;
@@ -66,8 +66,8 @@ const handleDoubleClick = ({
     lngLat: { lat, lng },
   },
 }: MglEvent<"dblclick">) => {
-  if (mapStore.selectLocationLngLat) {
-    mapStore.selectLocationLngLat = {
+  if (mapStore.selectMapPointLngLat) {
+    mapStore.selectMapPointLngLat = {
       lat: lat,
       long: lng,
     };
@@ -90,8 +90,12 @@ const handleDoubleClick = ({
         :zoom="4"
         @map:dblclick="handleDoubleClick"
       >
-        <MapLocationMapMarker v-for="location in locations" :key="location.id" :location="location" />
-        <MapLocationSelectMapMarker v-if="mapStore.selectLocationLngLat" />
+        <MapLocationMapMarker
+          v-for="location in mapPoints"
+          :key="location.id"
+          :map-point="location"
+        />
+        <MapLocationSelectMapMarker v-if="mapStore.selectMapPointLngLat" />
 
         <MglNavigationControl />
       </MglMap>

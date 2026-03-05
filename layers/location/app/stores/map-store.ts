@@ -1,14 +1,55 @@
-import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
+import type {
+  LocationEntity,
+  LocationEntityWithLogs,
+} from "@@/layers/location/app/lib/db/schema/locations";
+import type { MapPoint } from "@@/layers/location/app/types/map-point";
+
+type MapPointLngLat = Pick<MapPoint, "lat" | "long">;
 
 export const useMapStore = defineStore("map", () => {
-  const locations = ref<LocationEntity[]>([]);
-  const activeLocation = ref<LocationEntity | null>(null);
+  const mapPoints = ref<MapPoint[]>([]);
 
-  const selectLocationLngLat = ref<{ lat: number; long: number } | null>();
+  const activeMapPoint = ref<MapPointLngLat | null>(null);
+  const selectMapPointLngLat = ref<MapPointLngLat | null>();
+
+  const setLocationsMapPoints = (locations: LocationEntity[]) => {
+    const points = locations.map((location) => ({
+      id: location.id,
+      name: location.name,
+      description: location.description,
+      lat: location.lat,
+      long: location.long,
+      to: `/dashboard/location/${location.slug}`,
+    }));
+
+    mapPoints.value = points;
+  };
+
+  const setLocationLogsMapPoints = (location: LocationEntityWithLogs) => {
+    const points = location.logs.map((log) => ({
+      id: log.id,
+      name: log.name,
+      description: log.description,
+      lat: log.lat,
+      long: log.long,
+      to: `/dashboard/location/${location.slug}/logs/${log.id}`,
+    }));
+
+    mapPoints.value = points;
+  };
+
+  const isActiveMapPoint = (mapPoint: MapPointLngLat | null) => {
+    return (
+      activeMapPoint.value?.lat === mapPoint?.lat && activeMapPoint.value?.long === mapPoint?.long
+    );
+  };
 
   return {
-    locations,
-    activeLocation,
-    selectLocationLngLat,
+    mapPoints,
+    activeMapPoint,
+    selectMapPointLngLat,
+    setLocationsMapPoints,
+    setLocationLogsMapPoints,
+    isActiveMapPoint,
   };
 });

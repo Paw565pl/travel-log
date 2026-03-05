@@ -7,8 +7,8 @@ import type { Marker } from "maplibre-gl";
 const mapStore = useMapStore();
 
 const handleDragEnd = ({ target }: { target: Marker }) => {
-  if (mapStore.selectLocationLngLat) {
-    mapStore.selectLocationLngLat = {
+  if (mapStore.selectMapPointLngLat) {
+    mapStore.selectMapPointLngLat = {
       lat: target.getLngLat().lat,
       long: target.getLngLat().lng,
     };
@@ -20,8 +20,8 @@ const handleDragEnd = ({ target }: { target: Marker }) => {
   <MglMarker
     draggable
     :coordinates="{
-      lat: mapStore.selectLocationLngLat?.lat ?? CENTER_LOCATION.lat,
-      lng: mapStore.selectLocationLngLat?.long ?? CENTER_LOCATION.lng,
+      lat: mapStore.selectMapPointLngLat?.lat ?? CENTER_LOCATION.lat,
+      lng: mapStore.selectMapPointLngLat?.long ?? CENTER_LOCATION.lng,
     }"
     @dragend="handleDragEnd"
   >

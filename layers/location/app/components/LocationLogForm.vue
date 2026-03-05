@@ -98,8 +98,8 @@ watch(dateRange, ({ start, end }) => {
 
 const mapStore = useMapStore();
 onMounted(() => {
-  mapStore.locations = [location];
-  mapStore.selectLocationLngLat = {
+  mapStore.setLocationsMapPoints([location]);
+  mapStore.selectMapPointLngLat = {
     lat: formDefaultValues.lat,
     long: formDefaultValues.long,
   };
@@ -108,12 +108,12 @@ onMounted(() => {
 // select marker to input
 effect(() => {
   const isSame =
-    mapStore.selectLocationLngLat?.lat === formDefaultValues.lat &&
-    mapStore.selectLocationLngLat?.long === formDefaultValues.long;
+    mapStore.selectMapPointLngLat?.lat === formDefaultValues.lat &&
+    mapStore.selectMapPointLngLat?.long === formDefaultValues.long;
 
-  if (mapStore.selectLocationLngLat && !isSame) {
-    form.setFieldValue("lat", mapStore.selectLocationLngLat.lat);
-    form.setFieldValue("long", mapStore.selectLocationLngLat.long);
+  if (mapStore.selectMapPointLngLat && !isSame) {
+    form.setFieldValue("lat", mapStore.selectMapPointLngLat.lat);
+    form.setFieldValue("long", mapStore.selectMapPointLngLat.long);
   }
 });
 
@@ -121,7 +121,7 @@ effect(() => {
 const currentLat = form.useStore((state) => state.values.lat);
 const currentLong = form.useStore((state) => state.values.long);
 watch([currentLat, currentLong], () => {
-  mapStore.selectLocationLngLat = {
+  mapStore.selectMapPointLngLat = {
     lat: currentLat.value,
     long: currentLong.value,
   };
@@ -148,7 +148,7 @@ const handleConfirm = async () => {
 
 onBeforeRouteLeave((to) => {
   if (navigationTarget.value === to) {
-    mapStore.selectLocationLngLat = null;
+    mapStore.selectMapPointLngLat = null;
     return true;
   }
 
@@ -163,7 +163,7 @@ onBeforeRouteLeave((to) => {
     return false;
   }
 
-  mapStore.selectLocationLngLat = null;
+  mapStore.selectMapPointLngLat = null;
 });
 </script>
 

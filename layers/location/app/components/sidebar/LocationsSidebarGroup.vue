@@ -43,13 +43,13 @@ const isVisible = computed(
           >
             <NuxtLink
               :to="`/dashboard/location/${location.slug}`"
-              @mouseenter="mapStore.activeLocation = location"
-              @mouseleave="mapStore.activeLocation = null"
+              @mouseenter="mapStore.activeMapPoint = location"
+              @mouseleave="mapStore.activeMapPoint = null"
             >
               <Icon
                 :name="ICONS.location"
                 :class="{
-                  'text-accent-foreground': location === mapStore.activeLocation,
+                  'text-accent-foreground': mapStore.isActiveMapPoint(location),
                 }"
               />
               <span>{{ location.name }}</span>

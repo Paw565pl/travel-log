@@ -1,15 +1,15 @@
 <script lang="ts" setup>
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
+import type { MapPoint } from "@@/layers/location/app/types/map-point";
 import type { MglMarker } from "@indoorequal/vue-maplibre-gl";
 
 type MglMarkerProps = Omit<InstanceType<typeof MglMarker>["$props"], "coordinates">;
 interface Props extends /* @vue-ignore */ MglMarkerProps {
-  readonly location: LocationEntity;
+  readonly mapPoint: MapPoint;
 }
 
-const { location, ...mglMarkerProps } = defineProps<Props>();
+const { mapPoint, ...mglMarkerProps } = defineProps<Props>();
 
 const mapStore = useMapStore();
 </script>
@@ -18,13 +18,13 @@ const mapStore = useMapStore();
   <MglMarker
     v-bind="mglMarkerProps"
     :coordinates="{
-      lat: location.lat,
-      lng: location.long,
+      lat: mapPoint.lat,
+      lng: mapPoint.long,
     }"
   >
     <template #marker>
       <TooltipProvider>
-        <Tooltip :open="mapStore.activeLocation === location">
+        <Tooltip :open="mapStore.activeMapPoint === mapPoint">
           <TooltipTrigger as-child>
             <!-- neccessary to fix hydration error -->
             <!-- tabler:map-pin-filled -->
@@ -33,10 +33,10 @@ const mapStore = useMapStore();
               viewBox="0 0 24 24"
               class="size-6.5 text-primary/90"
               :class="{
-                'text-accent-foreground': location === mapStore.activeLocation,
+                'text-accent-foreground': mapStore.isActiveMapPoint(mapPoint),
               }"
-              @mouseenter="mapStore.activeLocation = location"
-              @mouseleave="mapStore.activeLocation = null"
+              @mouseenter="mapStore.activeMapPoint = mapPoint"
+              @mouseleave="mapStore.activeMapPoint = null"
             >
               <path
                 fill="currentColor"
@@ -45,7 +45,7 @@ const mapStore = useMapStore();
             </svg>
           </TooltipTrigger>
           <TooltipContent>
-            {{ location.name }}
+            {{ mapPoint.name }}
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>
@@ -53,9 +53,9 @@ const mapStore = useMapStore();
 
     <MglPopup>
       <div class="flex flex-col">
-        <h3 class="text-xl">{{ location.name }}</h3>
-        <p v-if="location.description">{{ location.description }}</p>
-        <NuxtLink :to="`/dashboard/location/${location.slug}`" class="mt-2 self-end">
+        <h3 class="text-xl">{{ mapPoint.name }}</h3>
+        <p v-if="mapPoint.description">{{ mapPoint.description }}</p>
+        <NuxtLink :to="mapPoint.to" class="mt-2 self-end">
           <UiButton variant="outline" size="sm">View Location</UiButton>
         </NuxtLink>
       </div>

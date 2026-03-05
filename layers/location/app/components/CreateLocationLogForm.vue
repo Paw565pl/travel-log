@@ -24,7 +24,7 @@ effect(async () => {
 });
 
 effect(() => {
-  if (location.value) mapStore.locations = [location.value];
+  if (location.value) mapStore.setLocationsMapPoints([location.value]);
 });
 
 const { mutate: createLocationLog, isPending } = useCreateUserLocationLog(
