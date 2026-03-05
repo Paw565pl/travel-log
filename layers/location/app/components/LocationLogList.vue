@@ -10,7 +10,6 @@ const { locationWithLogs, isLoading } = defineProps<{
 }>();
 
 const mapStore = useMapStore();
-effect(() => mapStore.setLocationLogsMapPoints(locationWithLogs));
 </script>
 
 <template>
@@ -46,7 +45,7 @@ effect(() => mapStore.setLocationLogsMapPoints(locationWithLogs));
       <UiCard
         class="size-full"
         :class="{
-          'border-accent-foreground': log === mapStore.activeMapPoint,
+          'border-accent-foreground': mapStore.isActiveMapPoint(log),
         }"
         @mouseenter="mapStore.activeMapPoint = log"
         @mouseleave="mapStore.activeMapPoint = null"

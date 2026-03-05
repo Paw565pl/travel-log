@@ -26,13 +26,16 @@ export const useMapStore = defineStore("map", () => {
   };
 
   const setLocationLogsMapPoints = (location: LocationEntityWithLogs) => {
-    const points = location.logs.map((log) => ({
+    const points: MapPoint[] = location.logs.map((log) => ({
       id: log.id,
       name: log.name,
       description: log.description,
       lat: log.lat,
       long: log.long,
-      to: `/dashboard/location/${location.slug}/logs/${log.id}`,
+      to: {
+        name: "dashboard-location-slug-logs-logId",
+        params: { slug: location.slug, logId: log.id },
+      },
     }));
 
     mapPoints.value = points;

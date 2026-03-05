@@ -98,7 +98,15 @@ watch(dateRange, ({ start, end }) => {
 
 const mapStore = useMapStore();
 onMounted(() => {
-  mapStore.setLocationsMapPoints([location]);
+  if (defaultValues) {
+    mapStore.setLocationLogsMapPoints({
+      ...location,
+      logs: [defaultValues],
+    });
+  } else {
+    mapStore.setLocationsMapPoints([location]);
+  }
+
   mapStore.selectMapPointLngLat = {
     lat: formDefaultValues.lat,
     long: formDefaultValues.long,

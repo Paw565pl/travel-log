@@ -23,7 +23,13 @@ effect(async () => {
 });
 
 effect(() => {
-  if (location.value) mapStore.setLocationLogsMapPoints(location.value);
+  if (!location.value) return;
+
+  if (location.value.logs.length === 0) {
+    mapStore.setLocationsMapPoints([location.value]);
+  } else {
+    mapStore.setLocationLogsMapPoints(location.value);
+  }
 });
 </script>
 
