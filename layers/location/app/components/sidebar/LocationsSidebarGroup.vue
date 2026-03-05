@@ -10,6 +10,7 @@ import { ICONS } from "@/constants/icons";
 import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
+const mapStore = useMapStore();
 const route = useRoute();
 
 const { data: session } = await useSsrSession();
@@ -18,9 +19,7 @@ const userId = computed(() => session.value?.user.id ?? "");
 const { data: locations, suspense } = useFetchUserLocations(userId);
 onServerPrefetch(async () => await suspense());
 
-const mapStore = useMapStore();
 const listLocationsRouteNames = new Set(["dashboard", "dashboard-add"]);
-
 const isVisible = computed(
   () =>
     listLocationsRouteNames.has(route.name?.toString() ?? "") &&

@@ -12,4 +12,5 @@ export const ICONS = {
   locationSearch: "lucide:search",
   searchLocationResult: "lucide:map-pinned",
   addLocationLog: "lucide:map-pin-plus",
+  locationLog: "lucide:map-pin",
 } as const;
