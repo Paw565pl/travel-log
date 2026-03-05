@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { truncateText } from "#imports";
+import { formatDate, truncateText } from "#imports";
 import { ICONS } from "@/constants/icons";
 import type { LocationEntityWithLogs } from "@@/layers/location/app/lib/db/schema/locations";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
@@ -52,7 +52,21 @@ effect(() => mapStore.setLocationLogsMapPoints(locationWithLogs));
         @mouseleave="mapStore.activeMapPoint = null"
       >
         <UiCardHeader>
-          <UiCardTitle>{{ truncateText(log.name, 50) }}</UiCardTitle>
+          <UiCardTitle class="flex justify-between gap-2">
+            <span>
+              {{ truncateText(log.name, 50) }}
+            </span>
+
+            <span class="text-xs text-muted-foreground">
+              <span v-if="log.startedAt !== log.endedAt">
+                {{ formatDate(log.startedAt) }} / {{ formatDate(log.endedAt) }}
+              </span>
+
+              <span v-else>
+                {{ formatDate(log.startedAt) }}
+              </span>
+            </span>
+          </UiCardTitle>
           <UiCardDescription as="div">
             <dl>
               <div class="flex gap-1">
