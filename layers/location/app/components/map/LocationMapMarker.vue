@@ -24,7 +24,7 @@ const mapStore = useMapStore();
   >
     <template #marker>
       <TooltipProvider>
-        <Tooltip :open="mapStore.activeMapPoint === mapPoint">
+        <Tooltip :open="mapStore.isActiveMapPoint(mapPoint)">
           <TooltipTrigger as-child>
             <!-- neccessary to fix hydration error -->
             <!-- tabler:map-pin-filled -->
