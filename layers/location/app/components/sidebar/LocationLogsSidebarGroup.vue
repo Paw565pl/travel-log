@@ -78,7 +78,7 @@ const isLogsListVisible = computed(
                   'text-accent-foreground': mapStore.isActiveMapPoint(log),
                 }"
               />
-              <span>{{ log.name }}</span>
+              <span class="truncate">{{ log.name }}</span>
             </NuxtLink>
           </SidebarMenuButton>
         </SidebarMenuItem>

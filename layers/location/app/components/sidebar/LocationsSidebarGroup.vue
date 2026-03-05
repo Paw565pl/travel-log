@@ -51,7 +51,7 @@ const isVisible = computed(
                   'text-accent-foreground': mapStore.isActiveMapPoint(location),
                 }"
               />
-              <span>{{ location.name }}</span>
+              <span class="truncate">{{ location.name }}</span>
             </NuxtLink>
           </SidebarMenuButton>
         </SidebarMenuItem>
