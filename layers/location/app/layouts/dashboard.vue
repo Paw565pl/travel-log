@@ -37,7 +37,7 @@ const isFlexRow = computed(() => MAP_ROW_ROUTE_NAMES.has(route.name?.toString() 
           }"
         >
           <slot />
-          <LocationsMap />
+          <MapLocationsMap />
         </main>
       </div>
 

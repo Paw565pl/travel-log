@@ -90,8 +90,8 @@ const handleDoubleClick = ({
         :zoom="4"
         @map:dblclick="handleDoubleClick"
       >
-        <LocationMapMarker v-for="location in locations" :key="location.id" :location="location" />
-        <LocationSelectMapMarker v-if="mapStore.selectLocationLngLat" />
+        <MapLocationMapMarker v-for="location in locations" :key="location.id" :location="location" />
+        <MapLocationSelectMapMarker v-if="mapStore.selectLocationLngLat" />
 
         <MglNavigationControl />
       </MglMap>
