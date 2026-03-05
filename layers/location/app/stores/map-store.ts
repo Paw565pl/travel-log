@@ -13,13 +13,13 @@ export const useMapStore = defineStore("map", () => {
   const selectMapPointLngLat = ref<MapPointLngLat | null>();
 
   const setLocationsMapPoints = (locations: LocationEntity[]) => {
-    const points = locations.map((location) => ({
+    const points: MapPoint[] = locations.map((location) => ({
       id: location.id,
       name: location.name,
       description: location.description,
       lat: location.lat,
       long: location.long,
-      to: `/dashboard/location/${location.slug}`,
+      to: { name: "dashboard-location-slug", params: { slug: location.slug } },
     }));
 
     mapPoints.value = points;
