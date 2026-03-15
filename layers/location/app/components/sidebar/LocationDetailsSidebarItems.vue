@@ -51,6 +51,7 @@ const handleDelete = () => {
       as-child
       tooltip="Edit Location"
       :is-active="route.name === 'dashboard-location-slug-edit'"
+      :aria-disabled="isPending"
     >
       <NuxtLink :to="`/dashboard/location/${route.params.slug}/edit`">
         <Icon :name="ICONS.editLocation" />
