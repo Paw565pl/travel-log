@@ -3,16 +3,13 @@ import * as z from "zod";
 
 const paramsSchema = z.object({
   slug: z.string().trim().min(1).max(300),
-  locationLogId: z.string().trim().min(1).max(300),
+  logId: z.string().trim().min(1).max(300),
 });
 
 export default defineAuthenticatedEventHandler(async (event) => {
-  const { slug: locationSlug, locationLogId } = await getValidatedRouterParams(
-    event,
-    paramsSchema.parse,
-  );
+  const { slug: locationSlug, logId } = await getValidatedRouterParams(event, paramsSchema.parse);
   const result = await findLocationLogByIdAndLocationSlugAndUserIdQuery(
-    locationLogId,
+    logId,
     locationSlug,
     event.context.session.user.id,
   );
