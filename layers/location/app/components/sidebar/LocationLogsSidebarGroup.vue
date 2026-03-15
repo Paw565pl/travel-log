@@ -27,9 +27,12 @@ onServerPrefetch(async () => {
   if (isEnabled.value) await suspense();
 });
 
-const isVisible = computed(
-  () => route.name?.toString().startsWith("dashboard-location-slug") ?? false,
-);
+const visibleRouteNames = new Set([
+  "dashboard-location-slug-add",
+  "dashboard-location-slug-edit",
+  "dashboard-location-slug",
+]);
+const isVisible = computed(() => visibleRouteNames.has(route.name?.toString() ?? ""));
 const isLogsListVisible = computed(
   () => (isVisible.value && location.value && location.value.logs.length > 0) ?? false,
 );

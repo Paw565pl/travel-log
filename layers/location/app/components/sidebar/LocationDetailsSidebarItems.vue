@@ -16,9 +16,13 @@ import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
 
 const route = useRoute();
-const isVisible = computed(
-  () => route.name?.toString().startsWith("dashboard-location-slug") ?? false,
-);
+
+const visibleRouteNames = new Set([
+  "dashboard-location-slug-add",
+  "dashboard-location-slug-edit",
+  "dashboard-location-slug",
+]);
+const isVisible = computed(() => visibleRouteNames.has(route.name?.toString() ?? ""));
 
 const { data: session } = await useSsrSession();
 const userId = computed(() => session.value?.user.id ?? "");
