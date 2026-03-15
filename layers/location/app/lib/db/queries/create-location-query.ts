@@ -8,7 +8,6 @@ import {
   locationsIndexes,
   type LocationEntity,
 } from "@@/layers/location/app/lib/db/schema/locations";
-import { nanoId } from "@@/layers/location/app/utils/nano-id";
 import { err, ok } from "neverthrow";
 import slugify from "slug";
 
