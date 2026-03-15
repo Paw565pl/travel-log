@@ -2,6 +2,7 @@
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
 import LocationDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationDetailsSidebarItems.vue";
+import LocationLogDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationLogDetailsSidebarItems.vue";
 import LocationLogsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationLogsSidebarGroup.vue";
 import LocationsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationsSidebarGroup.vue";
 
@@ -75,6 +76,8 @@ const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
             </SidebarMenuItem>
 
             <LocationDetailsSidebarItems />
+
+            <LocationLogDetailsSidebarItems />
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
