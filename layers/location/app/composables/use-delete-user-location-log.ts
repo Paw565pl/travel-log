@@ -3,7 +3,7 @@ import type { FetchError } from "ofetch";
 
 import { useMutation } from "@tanstack/vue-query";
 
-export const useDeleteUserLoactionLog = (
+export const useDeleteUserLocationLog = (
   locationSlug: MaybeRefOrGetter<string>,
   locationLogId: MaybeRefOrGetter<string>,
   userId: MaybeRefOrGetter<string>,

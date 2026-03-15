@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
+import { toast } from "vue-sonner";
 
 import {
   AlertDialog,
@@ -23,8 +24,25 @@ const visibleRouteNames = new Set([
 ]);
 const isVisible = computed(() => visibleRouteNames.has(route.name?.toString() ?? ""));
 
+const { data: session } = await useSsrSession();
+const userId = computed(() => session.value?.user.id ?? "");
+
+const { mutate: deleteLocationLog, isPending } = useDeleteUserLocationLog(
+  () => route.params.slug as string,
+  () => ("logId" in route.params ? (route.params.logId as string) : ""),
+  userId,
+);
+
 const handleDelete = () => {
-  console.log("delete location log confirmed");
+  deleteLocationLog(undefined, {
+    onSuccess: async () => {
+      toast.success("Location log deleted successfully!");
+      await navigateTo(`/dashboard/location/${route.params.slug}`);
+    },
+    onError: () => {
+      toast.error("Something went wrong! Please try again later.");
+    },
+  });
 };
 </script>
 
@@ -49,6 +67,7 @@ const handleDelete = () => {
       as-child
       tooltip="Edit Location Log"
       :is-active="route.name === 'dashboard-location-slug-logId-edit'"
+      :aria-disabled="isPending"
     >
       <NuxtLink
         :to="`/dashboard/location/${route.params.slug}/${'logId' in route.params && route.params.logId}/edit`"
@@ -62,7 +81,7 @@ const handleDelete = () => {
   <SidebarMenuItem v-if="isVisible">
     <AlertDialog>
       <AlertDialogTrigger as-child>
-        <SidebarMenuButton tooltip="Delete Location Log" :aria-disabled="false">
+        <SidebarMenuButton tooltip="Delete Location Log" :aria-disabled="isPending">
           <Icon :name="ICONS.deleteLocation" />
           <span>Delete Location Log</span>
         </SidebarMenuButton>
