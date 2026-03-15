@@ -29,7 +29,8 @@ export const createLocationLogByLocationSlugAndUserIdQuery = async (
     const selectLocationId = db
       .select({ id: locations.id })
       .from(locations)
-      .where(and(eq(locations.slug, locationSlug), eq(locations.userId, userId)));
+      .where(and(eq(locations.slug, locationSlug), eq(locations.userId, userId)))
+      .limit(1);
     const [insertedLocationLog] = await db
       .insert(locationLogs)
       .values({

@@ -33,7 +33,7 @@ export const useMapStore = defineStore("map", () => {
       lat: log.lat,
       long: log.long,
       to: {
-        name: "dashboard-location-slug-logs-logId",
+        name: "dashboard-location-slug-logId",
         params: { slug: location.slug, logId: log.id },
       },
     }));

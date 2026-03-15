@@ -69,7 +69,7 @@ const isLogsListVisible = computed(
             :is-active="route.path === `/dashboard/location/${location?.slug}/logs/${log.id}`"
           >
             <NuxtLink
-              :to="`/dashboard/location/${location?.slug}/logs/${log.id}`"
+              :to="`/dashboard/location/${location?.slug}/${log.id}`"
               @mouseenter="mapStore.activeMapPoint = log"
               @mouseleave="mapStore.activeMapPoint = null"
             >

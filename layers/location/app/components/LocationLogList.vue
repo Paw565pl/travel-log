@@ -41,7 +41,7 @@ const mapStore = useMapStore();
     <NuxtLink
       v-for="log in locationWithLogs.logs"
       :key="log.id"
-      :to="`/dashboard/location/${locationWithLogs.slug}/logs/${log.id}`"
+      :to="`/dashboard/location/${locationWithLogs.slug}/${log.id}`"
       class="min-h-24 min-w-64 cursor-pointer"
     >
       <UiCard

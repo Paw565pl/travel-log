@@ -5,5 +5,5 @@ definePageMeta({
 </script>
 
 <template>
-  <p>Location details page</p>
+  <LocationLogDetails />
 </template>
