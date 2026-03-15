@@ -14,25 +14,25 @@ import { ICONS } from "@/constants/icons";
 const mapStore = useMapStore();
 const route = useRoute();
 
-const { data: session } = await useSsrSession();
-const userId = computed(() => session.value?.user.id ?? "");
-
-const isEnabled = computed(() => !!route.params.slug);
-const { data: location, suspense } = useFetchUserLocationDetails(
-  () => route.params.slug as string,
-  userId,
-  isEnabled,
-);
-onServerPrefetch(async () => {
-  if (isEnabled.value) await suspense();
-});
-
 const visibleRouteNames = new Set([
   "dashboard-location-slug-add",
   "dashboard-location-slug-edit",
   "dashboard-location-slug",
 ]);
 const isVisible = computed(() => visibleRouteNames.has(route.name?.toString() ?? ""));
+
+const { data: session } = await useSsrSession();
+const userId = computed(() => session.value?.user.id ?? "");
+
+const { data: location, suspense } = useFetchUserLocationDetails(
+  () => route.params.slug as string,
+  userId,
+  isVisible,
+);
+onServerPrefetch(async () => {
+  if (isVisible.value) await suspense();
+});
+
 const isLogsListVisible = computed(
   () => (isVisible.value && location.value && location.value.logs.length > 0) ?? false,
 );
