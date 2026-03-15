@@ -57,19 +57,22 @@ const mapStore = useMapStore();
             <span>
               {{ truncateText(log.name, 50) }}
             </span>
-
-            <span class="text-xs text-muted-foreground">
-              <span v-if="log.startedAt !== log.endedAt">
-                {{ formatDate(log.startedAt) }} / {{ formatDate(log.endedAt) }}
-              </span>
-
-              <span v-else>
-                {{ formatDate(log.startedAt) }}
-              </span>
-            </span>
           </UiCardTitle>
+
           <UiCardDescription as="div">
             <dl>
+              <div class="flex gap-1">
+                <dt>Date:</dt>
+                <dd v-if="log.startedAt !== log.endedAt">
+                  {{ formatDate(log.startedAt) }} /
+                  {{ formatDate(log.endedAt) }}
+                </dd>
+
+                <dd v-else>
+                  {{ formatDate(log.startedAt) }}
+                </dd>
+              </div>
+
               <div class="flex gap-1">
                 <dt>Latitude:</dt>
                 <dd>{{ log.lat }}</dd>
@@ -82,6 +85,7 @@ const mapStore = useMapStore();
             </dl>
           </UiCardDescription>
         </UiCardHeader>
+
         <UiCardContent v-if="log.description" class="flex-1 break-all">
           {{ truncateText(log.description, 100) }}
         </UiCardContent>
