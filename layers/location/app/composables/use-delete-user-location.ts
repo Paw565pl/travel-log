@@ -1,6 +1,7 @@
 import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
-import { useMutation } from "@tanstack/vue-query";
 import type { FetchError } from "ofetch";
+
+import { useMutation } from "@tanstack/vue-query";
 
 export const useDeleteUserLocation = (
   slug: MaybeRefOrGetter<string>,

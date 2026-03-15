@@ -1,9 +1,12 @@
 <script lang="ts" setup>
 import type { RangeCalendarRootEmits, RangeCalendarRootProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
+
 import { reactiveOmit } from "@vueuse/core";
 import { RangeCalendarRoot, useForwardPropsEmits } from "reka-ui";
+
 import { cn } from "@/utils/cn";
+
 import {
   RangeCalendarCell,
   RangeCalendarCellTrigger,

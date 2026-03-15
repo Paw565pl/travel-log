@@ -1,7 +1,8 @@
 import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
 import type { LocationLogFormData } from "@@/layers/location/app/schemas/location-log-schema";
-import { useMutation } from "@tanstack/vue-query";
 import type { FetchError } from "ofetch";
+
+import { useMutation } from "@tanstack/vue-query";
 
 export const useCreateUserLocationLog = (
   locationSlug: MaybeRefOrGetter<string>,

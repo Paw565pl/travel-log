@@ -1,13 +1,14 @@
+import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
+import type { SQL } from "bun";
+import type { Result } from "neverthrow";
+
 import { locations } from "@@/layers/location/app/lib/db/schema";
 import {
   locationsIndexes,
   type LocationEntity,
 } from "@@/layers/location/app/lib/db/schema/locations";
-import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
 import { nanoId } from "@@/layers/location/app/utils/nano-id";
-import type { SQL } from "bun";
 import { and, type DrizzleError, eq } from "drizzle-orm";
-import type { Result } from "neverthrow";
 import { err, ok } from "neverthrow";
 import slugify from "slug";
 

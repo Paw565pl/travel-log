@@ -1,6 +1,7 @@
 import type { LocationEntityWithLogs } from "@@/layers/location/app/lib/db/schema/locations";
-import { queryOptions, useQuery } from "@tanstack/vue-query";
 import type { FetchError } from "ofetch";
+
+import { queryOptions, useQuery } from "@tanstack/vue-query";
 
 const fetchUserLocationDetailsOptions = (
   slug: MaybeRefOrGetter<string>,

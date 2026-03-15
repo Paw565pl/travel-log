@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { LocationLogFormData } from "@@/layers/location/app/schemas/location-log-schema";
+
 import { toast } from "vue-sonner";
 
 const route = useRoute();

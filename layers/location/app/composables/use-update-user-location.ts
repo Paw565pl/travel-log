@@ -1,7 +1,8 @@
 import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
 import type { LocationFormData } from "@@/layers/location/app/schemas/location-schema";
-import { useMutation } from "@tanstack/vue-query";
 import type { FetchError } from "ofetch";
+
+import { useMutation } from "@tanstack/vue-query";
 
 export const useUpdateUserLocation = (
   slug: MaybeRefOrGetter<string>,

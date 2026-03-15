@@ -1,5 +1,6 @@
-import { users } from "@@/layers/auth/app/lib/db/schema";
 import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
+
+import { users } from "@@/layers/auth/app/lib/db/schema";
 import { sql } from "drizzle-orm";
 import { pgTable, real, timestamp, unique, uuid, varchar, index } from "drizzle-orm/pg-core";
 

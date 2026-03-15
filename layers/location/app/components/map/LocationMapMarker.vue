@@ -1,8 +1,10 @@
 <script lang="ts" setup>
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import type { MapPoint } from "@@/layers/location/app/types/map-point";
 import type { MglMarker } from "@indoorequal/vue-maplibre-gl";
+
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
+
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 type MglMarkerProps = Omit<InstanceType<typeof MglMarker>["$props"], "coordinates">;
 interface Props extends /* @vue-ignore */ MglMarkerProps {

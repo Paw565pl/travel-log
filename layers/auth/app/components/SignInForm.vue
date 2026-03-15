@@ -1,12 +1,13 @@
 <script lang="ts" setup>
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 import { signInSchema } from "@@/layers/auth/app/schemas/sign-in-schema";
 import { useForm } from "@tanstack/vue-form";
 import { toast } from "vue-sonner";
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 const { csrf } = useCsrf();
 const form = useForm({

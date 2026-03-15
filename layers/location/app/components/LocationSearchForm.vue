@@ -1,8 +1,10 @@
 <script lang="ts" setup>
-import { ICONS } from "@/constants/icons";
-import { searchLocationSchema } from "@@/layers/location/app/schemas/search-location-schema";
 import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
+
+import { searchLocationSchema } from "@@/layers/location/app/schemas/search-location-schema";
 import { useForm } from "@tanstack/vue-form";
+
+import { ICONS } from "@/constants/icons";
 
 const { onSearchResultSelected } = defineProps<{
   onSearchResultSelected: (searchResult: SearchLocationResult) => void;

@@ -1,5 +1,6 @@
-import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 import type { UseFetchOptions } from "@vueuse/core";
+
+import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 
 /**
  * A workaround for https://github.com/better-auth/better-auth/issues/5358

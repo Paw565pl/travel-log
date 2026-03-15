@@ -1,8 +1,10 @@
 <script lang="ts" setup>
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import type { Marker } from "maplibre-gl";
+
 import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
-import type { Marker } from "maplibre-gl";
+
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const mapStore = useMapStore();
 

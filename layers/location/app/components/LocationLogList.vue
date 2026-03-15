@@ -1,8 +1,10 @@
 <script lang="ts" setup>
-import { formatDate, truncateText } from "#imports";
-import { ICONS } from "@/constants/icons";
 import type { LocationEntityWithLogs } from "@@/layers/location/app/lib/db/schema/locations";
+
+import { formatDate, truncateText } from "#imports";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
+
+import { ICONS } from "@/constants/icons";
 
 const { locationWithLogs, isLoading } = defineProps<{
   locationWithLogs: LocationEntityWithLogs;

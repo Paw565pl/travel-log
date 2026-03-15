@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { NumberFieldDecrementProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
-import { reactiveOmit } from "@vueuse/core";
 
+import { reactiveOmit } from "@vueuse/core";
 import { NumberFieldDecrement, useForwardProps } from "reka-ui";
+
 import { cn } from "@/utils/cn";
 
 const props = defineProps<NumberFieldDecrementProps & { class?: HTMLAttributes["class"] }>();

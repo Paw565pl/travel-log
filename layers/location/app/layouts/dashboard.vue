@@ -1,9 +1,10 @@
 <script lang="ts" setup>
+import "vue-sonner/style.css";
+import DashboardSidebar from "@@/layers/location/app/components/sidebar/DashboardSidebar.vue";
+
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { SIDEBAR_COOKIE_NAME } from "@/components/ui/sidebar/utils";
-import "vue-sonner/style.css";
 import { Toaster } from "@/components/ui/sonner";
-import DashboardSidebar from "@@/layers/location/app/components/sidebar/DashboardSidebar.vue";
 
 const route = useRoute();
 

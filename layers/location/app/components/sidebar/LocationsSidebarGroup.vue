@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
+
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -7,8 +10,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
-import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
-import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
 const mapStore = useMapStore();
 const route = useRoute();

@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
+import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
+import LocationDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationDetailsSidebarItems.vue";
+import LocationLogsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationLogsSidebarGroup.vue";
+import LocationsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationsSidebarGroup.vue";
+
 import {
   Sidebar,
   SidebarContent,
@@ -11,11 +17,6 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
-import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
-import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
-import LocationDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationDetailsSidebarItems.vue";
-import LocationLogsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationLogsSidebarGroup.vue";
-import LocationsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationsSidebarGroup.vue";
 
 const route = useRoute();
 const { csrf } = useCsrf();

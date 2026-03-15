@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { ToasterProps } from "vue-sonner";
+
 import { Toaster as Sonner } from "vue-sonner";
+
 import { cn } from "@/utils/cn";
 
 const props = defineProps<ToasterProps>();

@@ -1,10 +1,11 @@
-import { locationLogs, locations } from "@@/layers/location/app/lib/db/schema";
 import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
 import type { LocationLogFormData } from "@@/layers/location/app/schemas/location-log-schema";
 import type { SQL } from "bun";
 import type { DrizzleError } from "drizzle-orm";
-import { sql, and, eq } from "drizzle-orm";
 import type { Result } from "neverthrow";
+
+import { locationLogs, locations } from "@@/layers/location/app/lib/db/schema";
+import { sql, and, eq } from "drizzle-orm";
 import { err, ok } from "neverthrow";
 
 import { db } from "@/lib/db";

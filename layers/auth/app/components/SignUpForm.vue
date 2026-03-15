@@ -1,4 +1,14 @@
 <script lang="ts" setup>
+import type { RouteLocationNormalizedGeneric } from "vue-router";
+
+import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
+import {
+  signUpSchema,
+  type PasswordValidationIssue,
+} from "@@/layers/auth/app/schemas/sign-up-schema";
+import { useForm } from "@tanstack/vue-form";
+import { toast } from "vue-sonner";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,14 +23,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
-import {
-  signUpSchema,
-  type PasswordValidationIssue,
-} from "@@/layers/auth/app/schemas/sign-up-schema";
-import { useForm } from "@tanstack/vue-form";
-import type { RouteLocationNormalizedGeneric } from "vue-router";
-import { toast } from "vue-sonner";
 
 const { csrf } = useCsrf();
 const form = useForm({

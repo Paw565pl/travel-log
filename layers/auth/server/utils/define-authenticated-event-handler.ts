@@ -1,5 +1,6 @@
-import { auth } from "@@/layers/auth/app/lib/auth/auth-config";
 import type { EventHandler, EventHandlerRequest, H3Event, H3EventContext } from "h3";
+
+import { auth } from "@@/layers/auth/app/lib/auth/auth-config";
 
 type AuthenticatedEvent<Request extends EventHandlerRequest> = H3Event<Request> & {
   context: H3EventContext & {

@@ -1,4 +1,16 @@
 <script lang="ts" setup>
+import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
+import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
+import type { RouteLocationNormalizedGeneric } from "vue-router";
+
+import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
+import {
+  locationSchema,
+  type LocationFormData,
+} from "@@/layers/location/app/schemas/location-schema";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
+import { useForm } from "@tanstack/vue-form";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,16 +47,6 @@ import {
 } from "@/components/ui/input-group";
 import { NumberField, NumberFieldContent, NumberFieldInput } from "@/components/ui/number-field";
 import { ICONS } from "@/constants/icons";
-import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
-import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
-import {
-  locationSchema,
-  type LocationFormData,
-} from "@@/layers/location/app/schemas/location-schema";
-import { useMapStore } from "@@/layers/location/app/stores/map-store";
-import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
-import { useForm } from "@tanstack/vue-form";
-import type { RouteLocationNormalizedGeneric } from "vue-router";
 
 const {
   cardTitle,

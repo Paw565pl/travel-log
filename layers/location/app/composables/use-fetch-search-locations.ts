@@ -1,6 +1,7 @@
 import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
-import { queryOptions, useQuery } from "@tanstack/vue-query";
 import type { FetchError } from "ofetch";
+
+import { queryOptions, useQuery } from "@tanstack/vue-query";
 
 const fetchSearchLocationsOptions = (query: MaybeRefOrGetter<string>) => {
   const requestFetch = useRequestFetch();

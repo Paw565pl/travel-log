@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { reactiveOmit } from "@vueuse/core";
 import type { DropdownMenuLabelProps } from "reka-ui";
-import { DropdownMenuLabel, useForwardProps } from "reka-ui";
 import type { HTMLAttributes } from "vue";
+
+import { reactiveOmit } from "@vueuse/core";
+import { DropdownMenuLabel, useForwardProps } from "reka-ui";
 
 const props = defineProps<
   DropdownMenuLabelProps & { class?: HTMLAttributes["class"]; inset?: boolean }

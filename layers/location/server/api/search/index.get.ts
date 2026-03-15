@@ -1,6 +1,7 @@
-import { searchLocationSchema } from "@@/layers/location/app/schemas/search-location-schema";
 import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
 import type { FetchError } from "ofetch";
+
+import { searchLocationSchema } from "@@/layers/location/app/schemas/search-location-schema";
 
 export default defineAuthenticatedEventHandler(
   defineCachedEventHandler(

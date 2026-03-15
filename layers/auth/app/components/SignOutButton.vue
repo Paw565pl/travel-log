@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import { ICONS } from "@/constants/icons";
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
+
+import { ICONS } from "@/constants/icons";
 
 const { csrf } = useCsrf();
 

@@ -1,9 +1,10 @@
 <script lang="ts" setup>
+import "maplibre-gl/dist/maplibre-gl.css";
+import type { MglEvent } from "@indoorequal/vue-maplibre-gl";
+
 import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
-import type { MglEvent } from "@indoorequal/vue-maplibre-gl";
 import { LngLatBounds } from "maplibre-gl";
-import "maplibre-gl/dist/maplibre-gl.css";
 
 const colorMode = useColorMode();
 

@@ -1,4 +1,18 @@
 <script lang="ts" setup>
+import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
+import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
+import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
+import type { DateRange } from "reka-ui";
+import type { RouteLocationNormalizedGeneric } from "vue-router";
+
+import {
+  locationLogSchema,
+  type LocationLogFormData,
+} from "@@/layers/location/app/schemas/location-log-schema";
+import { useMapStore } from "@@/layers/location/app/stores/map-store";
+import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
+import { useForm } from "@tanstack/vue-form";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -29,18 +43,6 @@ import {
 import { NumberField, NumberFieldContent, NumberFieldInput } from "@/components/ui/number-field";
 import { RangeCalendar } from "@/components/ui/range-calendar";
 import { ICONS } from "@/constants/icons";
-import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
-import type { LocationEntity } from "@@/layers/location/app/lib/db/schema/locations";
-import {
-  locationLogSchema,
-  type LocationLogFormData,
-} from "@@/layers/location/app/schemas/location-log-schema";
-import { useMapStore } from "@@/layers/location/app/stores/map-store";
-import type { SearchLocationResult } from "@@/layers/location/app/types/search-location-result";
-import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
-import { useForm } from "@tanstack/vue-form";
-import type { DateRange } from "reka-ui";
-import type { RouteLocationNormalizedGeneric } from "vue-router";
 
 const {
   cardTitle,

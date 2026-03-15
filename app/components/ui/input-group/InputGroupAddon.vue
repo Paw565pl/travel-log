@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
-import type { InputGroupVariants } from ".";
+
 import { cn } from "@/utils/cn";
+
+import type { InputGroupVariants } from ".";
+
 import { inputGroupAddonVariants } from ".";
 
 const props = withDefaults(

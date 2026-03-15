@@ -1,7 +1,8 @@
 <script lang="ts" setup>
 import { truncateText } from "#imports";
-import { ICONS } from "@/constants/icons";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
+
+import { ICONS } from "@/constants/icons";
 
 const mapStore = useMapStore();
 

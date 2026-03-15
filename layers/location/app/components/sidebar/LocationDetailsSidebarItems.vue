@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { toast } from "vue-sonner";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,7 +14,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
-import { toast } from "vue-sonner";
 
 const route = useRoute();
 const isVisible = computed(

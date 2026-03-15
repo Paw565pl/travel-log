@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
-import { cn } from "@/utils/cn";
 import type { AsTag } from "reka-ui";
+import type { HTMLAttributes } from "vue";
+
+import { cn } from "@/utils/cn";
 
 const props = defineProps<{
   as?: AsTag;

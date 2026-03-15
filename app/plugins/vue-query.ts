@@ -1,6 +1,7 @@
 import type { DehydratedState, VueQueryPluginOptions } from "@tanstack/vue-query";
-import { QueryClient, VueQueryPlugin, dehydrate, hydrate } from "@tanstack/vue-query";
 import type { FetchError } from "ofetch";
+
+import { QueryClient, VueQueryPlugin, dehydrate, hydrate } from "@tanstack/vue-query";
 
 const MAX_RETRY_COUNT = 3;
 const nonRetryableErrorCodes = new Set([400, 401, 403, 404]);

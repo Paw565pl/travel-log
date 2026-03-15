@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
-import type { FieldVariants } from ".";
+
 import { cn } from "@/utils/cn";
+
+import type { FieldVariants } from ".";
+
 import { fieldVariants } from ".";
 
 const props = defineProps<{
