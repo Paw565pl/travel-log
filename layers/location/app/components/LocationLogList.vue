@@ -25,7 +25,7 @@ const mapStore = useMapStore();
       scroll-snap-type: x mandatory;
     "
   >
-    <UiSkeleton v-for="n in 4" :key="n" class="min-h-48 min-w-64" />
+    <UiSkeleton v-for="n in 6" :key="n" class="min-h-48 min-w-64" />
   </section>
 
   <section
