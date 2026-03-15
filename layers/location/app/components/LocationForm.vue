@@ -48,7 +48,12 @@ import {
 import { NumberField, NumberFieldContent, NumberFieldInput } from "@/components/ui/number-field";
 import { ICONS } from "@/constants/icons";
 
-const { cardTitle, isSubmitPending, onSubmit, defaultValues } = defineProps<{
+const {
+  cardTitle,
+  isSubmitPending,
+  onSubmit,
+  defaultValues = undefined,
+} = defineProps<{
   readonly cardTitle: string;
   readonly isSubmitPending: boolean;
   readonly onSubmit: (formData: LocationFormData) => void;

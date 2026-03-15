@@ -44,7 +44,13 @@ import { NumberField, NumberFieldContent, NumberFieldInput } from "@/components/
 import { RangeCalendar } from "@/components/ui/range-calendar";
 import { ICONS } from "@/constants/icons";
 
-const { cardTitle, isSubmitPending, location, onSubmit, defaultValues } = defineProps<{
+const {
+  cardTitle,
+  isSubmitPending,
+  location,
+  onSubmit,
+  defaultValues = undefined,
+} = defineProps<{
   readonly cardTitle: string;
   readonly isSubmitPending: boolean;
   readonly location: LocationEntity;
