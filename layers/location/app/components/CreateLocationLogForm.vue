@@ -29,9 +29,9 @@ const { mutate: createLocationLog, isPending } = useCreateUserLocationLog(
 
 const handleSubmit = (formData: LocationLogFormData) => {
   createLocationLog(formData, {
-    onSuccess: async () => {
+    onSuccess: async (locationLog) => {
       toast.success("Location log added successfully!");
-      await navigateTo(`/dashboard/location/${route.params.slug}`);
+      await navigateTo(`/dashboard/location/${route.params.slug}/${locationLog.id}`);
     },
     onError: () => {
       toast.error("Something went wrong! Please try again later.");

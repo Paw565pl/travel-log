@@ -44,13 +44,7 @@ import { NumberField, NumberFieldContent, NumberFieldInput } from "@/components/
 import { RangeCalendar } from "@/components/ui/range-calendar";
 import { ICONS } from "@/constants/icons";
 
-const {
-  cardTitle,
-  isSubmitPending,
-  location,
-  onSubmit,
-  defaultValues = undefined,
-} = defineProps<{
+const { cardTitle, isSubmitPending, location, onSubmit, defaultValues } = defineProps<{
   readonly cardTitle: string;
   readonly isSubmitPending: boolean;
   readonly location: LocationEntity;
@@ -101,10 +95,7 @@ watch(dateRange, ({ start, end }) => {
 const mapStore = useMapStore();
 onMounted(() => {
   if (defaultValues) {
-    mapStore.setLocationLogsMapPoints({
-      ...location,
-      logs: [defaultValues],
-    });
+    mapStore.setLocationLogMapPoint(location.slug, defaultValues);
   } else {
     mapStore.setLocationsMapPoints([location]);
   }

@@ -5,5 +5,5 @@ definePageMeta({
 </script>
 
 <template>
-  <p>edit location log page</p>
+  <UpdateLocationLogForm />
 </template>
