@@ -3,7 +3,7 @@ import { locationLogSchema } from "@@/layers/location/app/schemas/location-log-s
 import * as z from "zod";
 
 const paramsSchema = z.object({
-  slug: z.string().trim().min(1).max(250),
+  slug: z.string().trim().min(1).max(300),
 });
 
 export default defineAuthenticatedEventHandler(async (event) => {
