@@ -1,3 +1,4 @@
+import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
 import type {
   LocationEntity,
   LocationEntityWithLogs,
@@ -41,6 +42,22 @@ export const useMapStore = defineStore("map", () => {
     mapPoints.value = points;
   };
 
+  const setLocationLogMapPoint = (locationSlug: string, locationLog: LocationLogEntity) => {
+    const point: MapPoint = {
+      id: locationLog.id,
+      name: locationLog.name,
+      description: locationLog.description,
+      lat: locationLog.lat,
+      long: locationLog.long,
+      to: {
+        name: "dashboard-location-slug-logId",
+        params: { slug: locationSlug, logId: locationLog.id },
+      },
+    };
+
+    mapPoints.value = [point];
+  };
+
   const isActiveMapPoint = (mapPoint: MapPointLngLat | null) => {
     return (
       activeMapPoint.value?.lat === mapPoint?.lat && activeMapPoint.value?.long === mapPoint?.long
@@ -53,6 +70,7 @@ export const useMapStore = defineStore("map", () => {
     selectMapPointLngLat,
     setLocationsMapPoints,
     setLocationLogsMapPoints,
+    setLocationLogMapPoint,
     isActiveMapPoint,
   };
 });

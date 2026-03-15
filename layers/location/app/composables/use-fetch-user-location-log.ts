@@ -1,5 +1,5 @@
+import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
 import type { FetchError } from "ofetch";
-import type { LocationLogEntity } from "~~/layers/location/app/lib/db/schema/location-logs";
 
 import { queryOptions, useQuery } from "@tanstack/vue-query";
 
