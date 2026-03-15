@@ -2,7 +2,7 @@
 import { authClient } from "@@/layers/auth/app/lib/auth/auth-client";
 import DashboardSidebarSeparator from "@@/layers/location/app/components/sidebar/DashboardSidebarSeparator.vue";
 import LocationDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationDetailsSidebarItems.vue";
-import LocationLogDetailsSidebarItems from "@@/layers/location/app/components/sidebar/LocationLogDetailsSidebarItems.vue";
+import LocationLogDetailsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationLogDetailsSidebarGroup.vue";
 import LocationLogsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationLogsSidebarGroup.vue";
 import LocationsSidebarGroup from "@@/layers/location/app/components/sidebar/LocationsSidebarGroup.vue";
 
@@ -62,6 +62,19 @@ const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
               </SidebarMenuButton>
             </SidebarMenuItem>
 
+            <SidebarMenuItem v-if="route.name?.toString().startsWith('dashboard-location-slug-')">
+              <SidebarMenuButton
+                as-child
+                tooltip="Location"
+                :is-active="route.name === 'dashboard-location-slug'"
+              >
+                <NuxtLink :to="`/dashboard/location/${route.params.slug}`">
+                  <Icon :name="ICONS.location" />
+                  <span>Location</span>
+                </NuxtLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
             <SidebarMenuItem v-if="addLocationRouteNames.has(route.name?.toString() ?? '')">
               <SidebarMenuButton
                 as-child
@@ -76,11 +89,11 @@ const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
             </SidebarMenuItem>
 
             <LocationDetailsSidebarItems />
-
-            <LocationLogDetailsSidebarItems />
           </SidebarMenu>
         </SidebarGroupContent>
       </SidebarGroup>
+
+      <LocationLogDetailsSidebarGroup />
 
       <LocationLogsSidebarGroup />
 
