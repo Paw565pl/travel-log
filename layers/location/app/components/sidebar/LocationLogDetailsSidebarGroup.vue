@@ -14,11 +14,11 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import {
-  SidebarMenuButton,
-  SidebarMenuItem,
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { ICONS } from "@/constants/icons";
 
@@ -58,7 +58,23 @@ const handleDelete = () => {
   <SidebarGroup v-if="isVisible">
     <SidebarGroupContent>
       <SidebarMenu>
-        <SidebarMenuItem v-if="isVisible">
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            as-child
+            tooltip="Manage Images"
+            :is-active="route.name === 'dashboard-location-slug-logId-images'"
+            :aria-disabled="isPending"
+          >
+            <NuxtLink
+              :to="`/dashboard/location/${route.params.slug}/${'logId' in route.params && route.params.logId}/images`"
+            >
+              <Icon :name="ICONS.locationLogImage" />
+              <span>Manage Images</span>
+            </NuxtLink>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+
+        <SidebarMenuItem>
           <SidebarMenuButton
             as-child
             tooltip="Edit Location Log"
@@ -74,7 +90,7 @@ const handleDelete = () => {
           </SidebarMenuButton>
         </SidebarMenuItem>
 
-        <SidebarMenuItem v-if="isVisible">
+        <SidebarMenuItem>
           <AlertDialog>
             <AlertDialogTrigger as-child>
               <SidebarMenuButton tooltip="Delete Location Log" :aria-disabled="isPending">

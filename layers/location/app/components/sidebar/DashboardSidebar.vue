@@ -75,6 +75,23 @@ const addLocationRouteNames = new Set(["dashboard", "dashboard-add"]);
               </SidebarMenuButton>
             </SidebarMenuItem>
 
+            <SidebarMenuItem
+              v-if="route.name?.toString().startsWith('dashboard-location-slug-logId-')"
+            >
+              <SidebarMenuButton
+                as-child
+                tooltip="Location Log"
+                :is-active="route.name === 'dashboard-location-slug-logId'"
+              >
+                <NuxtLink
+                  :to="`/dashboard/location/${route.params.slug}/${'logId' in route.params && route.params.logId}`"
+                >
+                  <Icon :name="ICONS.locationLog" />
+                  <span>Location Log</span>
+                </NuxtLink>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
             <SidebarMenuItem v-if="addLocationRouteNames.has(route.name?.toString() ?? '')">
               <SidebarMenuButton
                 as-child
