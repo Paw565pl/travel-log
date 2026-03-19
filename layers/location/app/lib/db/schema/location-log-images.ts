@@ -24,3 +24,5 @@ export const locationLogImages = pgTable(
   },
   (t) => [index().on(t.locationLogId), index().on(t.userId)],
 );
+
+export type LocationLogImageEntity = typeof locationLogImages.$inferSelect;
