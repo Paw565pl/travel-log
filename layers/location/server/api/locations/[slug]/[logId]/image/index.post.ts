@@ -10,7 +10,7 @@ const paramsSchema = z.object({
 });
 
 const bodySchema = z.object({
-  key: z.string().trim().min(36).max(300),
+  key: z.string().trim().min(36).max(250),
 });
 
 export default defineAuthenticatedEventHandler(async (event) => {
