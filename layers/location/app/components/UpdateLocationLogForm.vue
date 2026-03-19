@@ -39,7 +39,7 @@ effect(async () => {
   }
 });
 
-const { mutate: updateLocationLog, isPending } = useUpdateUserLoactionLog(
+const { mutate: updateLocationLog, isPending } = useUpdateUserLocationLog(
   () => route.params.slug as string,
   () => ("logId" in route.params ? (route.params.logId as string) : ""),
   userId,
