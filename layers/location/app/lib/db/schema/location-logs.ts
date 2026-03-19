@@ -37,3 +37,7 @@ export type LocationLogEntity = typeof locationLogs.$inferSelect;
 export type LocationLogEntityWithImages = LocationLogEntity & {
   images: LocationLogImageEntity[];
 };
+
+export type LocationLogEntityWithImageUrls = LocationLogEntityWithImages & {
+  imageUrls: string[];
+};

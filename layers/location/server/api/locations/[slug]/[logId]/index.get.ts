@@ -1,3 +1,5 @@
+import type { LocationLogEntityWithImageUrls } from "@@/layers/location/app/lib/db/schema/location-logs";
+
 import { findLocationLogByIdAndLocationSlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/find-location-log-by-id-and-location-slug-and-user-id-query";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
@@ -28,11 +30,13 @@ export default defineAuthenticatedEventHandler(async (event) => {
         return getSignedUrl(s3Client, command, { expiresIn: 60 * 60 }); // 1h
       });
 
-      const images = await Promise.all(commands);
-      return {
+      const imageUrls = await Promise.all(commands);
+      const locationLogWithImageUrls: LocationLogEntityWithImageUrls = {
         ...locationLog,
-        images,
+        imageUrls,
       };
+
+      return locationLogWithImageUrls;
     },
     (error) => {
       if (error.code === "NOT_FOUND") throw createError({ status: 404 });

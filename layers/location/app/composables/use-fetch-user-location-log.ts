@@ -1,4 +1,4 @@
-import type { LocationLogEntity } from "@@/layers/location/app/lib/db/schema/location-logs";
+import type { LocationLogEntityWithImageUrls } from "@@/layers/location/app/lib/db/schema/location-logs";
 import type { FetchError } from "ofetch";
 
 import { queryOptions, useQuery } from "@tanstack/vue-query";
@@ -10,7 +10,7 @@ const fetchUserLocationLogOptions = (
 ) => {
   const requestFetch = useRequestFetch();
 
-  return queryOptions<LocationLogEntity, FetchError>({
+  return queryOptions<LocationLogEntityWithImageUrls, FetchError>({
     queryKey: ["locations", userId, locationSlug, "logs", locationLogId],
     queryFn: () =>
       requestFetch(`/api/locations/${toValue(locationSlug)}/${toValue(locationLogId)}`),
