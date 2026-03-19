@@ -1,5 +1,9 @@
 import { findLocationLogByIdAndLocationSlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/find-location-log-by-id-and-location-slug-and-user-id-query";
+import { GetObjectCommand } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import * as z from "zod";
+
+import { serverEnv } from "@/lib/env/server-env";
 
 const paramsSchema = z.object({
   slug: z.string().trim().min(1).max(300),
@@ -15,7 +19,21 @@ export default defineAuthenticatedEventHandler(async (event) => {
   );
 
   return result.match(
-    (locationLog) => locationLog,
+    async (locationLog) => {
+      const commands = locationLog.images.map((image) => {
+        const command = new GetObjectCommand({
+          Bucket: serverEnv.S3_BUCKET,
+          Key: image.key,
+        });
+        return getSignedUrl(s3Client, command, { expiresIn: 60 * 60 }); // 1h
+      });
+
+      const images = await Promise.all(commands);
+      return {
+        ...locationLog,
+        images,
+      };
+    },
     (error) => {
       if (error.code === "NOT_FOUND") throw createError({ status: 404 });
       else throw createError({ status: 500 });
