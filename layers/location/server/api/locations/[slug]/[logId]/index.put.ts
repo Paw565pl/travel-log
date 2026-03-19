@@ -4,7 +4,7 @@ import * as z from "zod";
 
 const paramsSchema = z.object({
   slug: z.string().trim().min(1).max(300),
-  logId: z.string().trim().min(1).max(300),
+  logId: z.string().trim().min(36).max(36),
 });
 
 export default defineAuthenticatedEventHandler(async (event) => {
