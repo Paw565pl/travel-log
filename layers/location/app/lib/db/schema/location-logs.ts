@@ -1,3 +1,5 @@
+import type { LocationLogImageEntity } from "@@/layers/location/app/lib/db/schema/location-log-images";
+
 import { users } from "@@/layers/auth/app/lib/db/schema";
 import { locations } from "@@/layers/location/app/lib/db/schema/locations";
 import { sql } from "drizzle-orm";
@@ -31,3 +33,7 @@ export const locationLogs = pgTable(
 );
 
 export type LocationLogEntity = typeof locationLogs.$inferSelect;
+
+export type LocationLogEntityWithImages = LocationLogEntity & {
+  images: LocationLogImageEntity[];
+};

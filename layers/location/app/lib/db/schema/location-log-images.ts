@@ -22,7 +22,7 @@ export const locationLogImages = pgTable(
       .defaultNow()
       .$onUpdate(() => new Date()),
   },
-  (t) => [index().on(t.locationLogId), index().on(t.userId)],
+  (t) => [index().on(t.locationLogId, t.createdAt.desc(), t.id.asc()), index().on(t.userId)],
 );
 
 export type LocationLogImageEntity = typeof locationLogImages.$inferSelect;
