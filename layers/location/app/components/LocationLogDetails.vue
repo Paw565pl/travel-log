@@ -64,5 +64,7 @@ effect(() => {
         <dd>{{ locationLog.long }}</dd>
       </div>
     </dl>
+
+    <LocationLogImageList :image-urls="locationLog.imageUrls" />
   </section>
 </template>

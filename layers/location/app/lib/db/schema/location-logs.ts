@@ -38,6 +38,6 @@ export type LocationLogEntityWithImages = LocationLogEntity & {
   images: LocationLogImageEntity[];
 };
 
-export type LocationLogEntityWithImageUrls = LocationLogEntityWithImages & {
+export type LocationLogEntityWithImageUrls = LocationLogEntity & {
   imageUrls: string[];
 };
