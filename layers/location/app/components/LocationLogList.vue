@@ -15,29 +15,11 @@ const mapStore = useMapStore();
 </script>
 
 <template>
-  <section
-    v-if="isLoading || !locationWithLogs"
-    class="flex gap-2 pb-2 sm:gap-3"
-    style="
-      scrollbar-width: thin;
-      scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x mandatory;
-    "
-  >
-    <UiSkeleton v-for="n in 6" :key="n" class="min-h-48 min-w-64" />
-  </section>
+  <HorizontalScrollableGrid v-if="isLoading || !locationWithLogs">
+    <UiSkeleton v-for="n in 8" :key="n" class="min-h-48 min-w-64" />
+  </HorizontalScrollableGrid>
 
-  <section
-    v-else-if="locationWithLogs.logs.length > 0"
-    class="flex shrink-0 snap-x snap-mandatory gap-2 overflow-x-auto pb-2 sm:gap-3 sm:pb-1"
-    style="
-      scrollbar-width: thin;
-      scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x mandatory;
-    "
-  >
+  <HorizontalScrollableGrid v-else-if="locationWithLogs.logs.length > 0">
     <NuxtLink
       v-for="log in locationWithLogs.logs"
       :key="log.id"
@@ -91,7 +73,7 @@ const mapStore = useMapStore();
         </UiCardContent>
       </UiCard>
     </NuxtLink>
-  </section>
+  </HorizontalScrollableGrid>
 
   <section v-else class="mt-4 space-y-1">
     <p class="text-sm italic">Add a location log to get started</p>

@@ -27,7 +27,7 @@ const userId = computed(() => session.value?.user.id ?? "");
 
 const { mutate: deleteLocationLogImage, isPending } = useDeleteLocationLogImage(
   route.params.slug as string,
-  route.params.logId as string,
+  "logId" in route.params ? (route.params.logId as string) : "",
   userId,
 );
 
@@ -47,16 +47,7 @@ const handleDelete = (image: LocationLogImageEntityWithUrl) => {
 </script>
 
 <template>
-  <div
-    v-if="images.length > 0"
-    class="flex shrink-0 snap-x snap-mandatory gap-2 overflow-x-auto pb-2 sm:gap-3 sm:pb-1"
-    style="
-      scrollbar-width: thin;
-      scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
-      -webkit-overflow-scrolling: touch;
-      scroll-snap-type: x mandatory;
-    "
-  >
+  <HorizontalScrollableGrid v-if="images.length > 0">
     <div v-for="image in images" :key="image.id" class="relative">
       <NuxtImg :src="image.url" :alt="image.url" class="max-h-64 rounded-md object-cover" />
 
@@ -87,7 +78,7 @@ const handleDelete = (image: LocationLogImageEntityWithUrl) => {
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  </div>
+  </HorizontalScrollableGrid>
 
   <NuxtLink
     v-else
