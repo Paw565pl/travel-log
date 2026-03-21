@@ -43,7 +43,7 @@ export const useCreateLocationLogImage = (
         },
       });
 
-      await $csrfFetch(`/api/locations/${toValue(locationSlug)}/${toValue(locationLogId)}/image`, {
+      await $csrfFetch(`/api/locations/${toValue(locationSlug)}/${toValue(locationLogId)}/images`, {
         method: "POST",
         body: { key },
       });

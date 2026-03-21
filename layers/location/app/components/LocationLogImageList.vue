@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import type { LocationLogImageEntityWithUrl } from "@@/layers/location/app/lib/db/schema/location-log-images";
 
+import { toast } from "vue-sonner";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -20,8 +22,27 @@ const { images } = defineProps<{
 
 const route = useRoute();
 
+const { data: session } = await useSsrSession();
+const userId = computed(() => session.value?.user.id ?? "");
+
+const { mutate: deleteLocationLogImage, isPending } = useDeleteLocationLogImage(
+  route.params.slug as string,
+  route.params.logId as string,
+  userId,
+);
+
 const handleDelete = (image: LocationLogImageEntityWithUrl) => {
-  console.log("delete", image.key);
+  deleteLocationLogImage(
+    { imageId: image.id },
+    {
+      onSuccess: () => {
+        toast.success("Image deleted successfully!");
+      },
+      onError: () => {
+        toast.error("Something went wrong! Please try again later.");
+      },
+    },
+  );
 };
 </script>
 
@@ -45,6 +66,7 @@ const handleDelete = (image: LocationLogImageEntityWithUrl) => {
             size="icon-sm"
             variant="destructive"
             class="absolute top-2 right-2 opacity-30 transition-opacity hover:opacity-100"
+            :aria-disabled="isPending"
           >
             <Icon :name="ICONS.deleteLocationLogImage" />
           </UiButton>
