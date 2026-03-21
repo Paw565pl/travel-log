@@ -34,6 +34,16 @@ const handleSearchResultClick = (searchResult: SearchLocationResult) => {
 </script>
 
 <template>
+  <UiFieldDescription class="space-x-1 self-end">
+    <span>Search results provided by:</span>
+    <a
+      href="https://nominatim.openstreetmap.org/ui/search.html"
+      target="_blank"
+      rel="noopener noreferrer nofollow"
+      >Nominatim</a
+    >
+  </UiFieldDescription>
+
   <form class="w-full" @submit.prevent="form.handleSubmit">
     <form.Field name="query">
       <template #default="{ field }">
