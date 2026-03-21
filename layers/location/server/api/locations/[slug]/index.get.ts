@@ -1,12 +1,8 @@
 import { findLocationBySlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/find-location-by-slug-and-user-id-query";
-import * as z from "zod";
-
-const paramsSchema = z.object({
-  slug: z.string().trim().min(1).max(300),
-});
+import { locationSlugParamsSchema } from "@@/layers/location/server/api/locations/[slug]/location-slug-params-schema";
 
 export default defineAuthenticatedEventHandler(async (event) => {
-  const { slug } = await getValidatedRouterParams(event, paramsSchema.parse);
+  const { slug } = await getValidatedRouterParams(event, locationSlugParamsSchema.parse);
   const result = await findLocationBySlugAndUserIdQuery(slug, event.context.session.user.id);
 
   return result.match(

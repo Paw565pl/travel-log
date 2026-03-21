@@ -1,16 +1,14 @@
 import { uploadImageSchema } from "@@/layers/location/app/schemas/upload-image-schema";
+import { locationLogIdParamsSchema } from "@@/layers/location/server/api/locations/[slug]/[logId]/location-log-id-params-schema";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
-import * as z from "zod";
 
 import { serverEnv } from "@/lib/env/server-env";
 
-const paramsSchema = z.object({
-  slug: z.string().trim().min(1).max(300),
-  logId: z.string().trim().min(36).max(36),
-});
-
 export default defineAuthenticatedEventHandler(async (event) => {
-  const { slug: locationSlug, logId } = await getValidatedRouterParams(event, paramsSchema.parse);
+  const { slug: locationSlug, logId } = await getValidatedRouterParams(
+    event,
+    locationLogIdParamsSchema.parse,
+  );
   const { contentLength, contentType, checksum, fileName } = await readValidatedBody(
     event,
     uploadImageSchema.parse,

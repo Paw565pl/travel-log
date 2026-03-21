@@ -1,13 +1,11 @@
 import { deleteLocationLogByIdAndLocationSlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/delete-location-log-by-id-and-location-slug-and-user-id-query";
-import * as z from "zod";
-
-const paramsSchema = z.object({
-  slug: z.string().trim().min(1).max(300),
-  logId: z.string().trim().min(36).max(36),
-});
+import { locationLogIdParamsSchema } from "@@/layers/location/server/api/locations/[slug]/[logId]/location-log-id-params-schema";
 
 export default defineAuthenticatedEventHandler(async (event) => {
-  const { slug: locationSlug, logId } = await getValidatedRouterParams(event, paramsSchema.parse);
+  const { slug: locationSlug, logId } = await getValidatedRouterParams(
+    event,
+    locationLogIdParamsSchema.parse,
+  );
   const isDeleted = await deleteLocationLogByIdAndLocationSlugAndUserIdQuery(
     logId,
     locationSlug,

@@ -1,13 +1,9 @@
 import { updateLocationQuery } from "@@/layers/location/app/lib/db/queries/update-location-query";
 import { locationSchema } from "@@/layers/location/app/schemas/location-schema";
-import * as z from "zod";
-
-const paramsSchema = z.object({
-  slug: z.string().trim().min(1).max(300),
-});
+import { locationSlugParamsSchema } from "@@/layers/location/server/api/locations/[slug]/location-slug-params-schema";
 
 export default defineAuthenticatedEventHandler(async (event) => {
-  const { slug } = await getValidatedRouterParams(event, paramsSchema.parse);
+  const { slug } = await getValidatedRouterParams(event, locationSlugParamsSchema.parse);
   const locationFormData = await readValidatedBody(event, locationSchema.parse);
 
   const result = await updateLocationQuery(slug, event.context.session.user.id, locationFormData);
