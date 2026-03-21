@@ -11,7 +11,7 @@ export const useDeleteLocationLogImage = (
 
   return useMutation<undefined, FetchError, { imageId: string }>({
     mutationKey: ["locations", userId, locationSlug, "logs", locationLogId, "images", "delete"],
-    mutationFn: (imageId) =>
+    mutationFn: ({ imageId }) =>
       $csrfFetch(
         `/api/locations/${toValue(locationSlug)}/${toValue(locationLogId)}/images/${toValue(imageId)}`,
         {

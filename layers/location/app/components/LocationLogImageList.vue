@@ -80,7 +80,7 @@ const handleDelete = (image: LocationLogImageEntityWithUrl) => {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction as-child @click="handleDelete">
+            <AlertDialogAction as-child @click="handleDelete(image)">
               <UiButton variant="destructive" class="dark:text-accent-foreground">Delete</UiButton>
             </AlertDialogAction>
           </AlertDialogFooter>
