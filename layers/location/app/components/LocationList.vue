@@ -16,7 +16,7 @@ effect(() => {
   if (error.value) throw error.value;
 });
 
-effect(() => {
+watchEffect(() => {
   if (locations.value) mapStore.setLocationsMapPoints(locations.value);
 });
 </script>

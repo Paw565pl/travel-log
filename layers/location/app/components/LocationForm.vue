@@ -86,7 +86,7 @@ onMounted(() => {
 });
 
 // select marker to input
-effect(() => {
+watchEffect(() => {
   const isSame =
     mapStore.selectMapPointLngLat?.lat === formDefaultValues.lat &&
     mapStore.selectMapPointLngLat?.long === formDefaultValues.long;
@@ -100,10 +100,10 @@ effect(() => {
 // input to select marker
 const currentLat = form.useStore((state) => state.values.lat);
 const currentLong = form.useStore((state) => state.values.long);
-watch([currentLat, currentLong], () => {
+watch([currentLat, currentLong], ([currentLat, currentLong]) => {
   mapStore.selectMapPointLngLat = {
-    lat: currentLat.value,
-    long: currentLong.value,
+    lat: currentLat,
+    long: currentLong,
   };
 });
 

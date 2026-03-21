@@ -26,9 +26,8 @@ effect(async () => {
   }
 });
 
-effect(() => {
+watchEffect(() => {
   if (!locationLog.value) return;
-
   mapStore.setLocationLogMapPoint(route.params.slug as string, locationLog.value);
 });
 </script>
