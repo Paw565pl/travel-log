@@ -58,6 +58,8 @@ const {
   readonly defaultValues?: LocationLogEntity;
 }>();
 
+const router = useRouter();
+
 const formDefaultValues: LocationLogFormData = {
   name: defaultValues?.name ?? "",
   description: defaultValues?.description ?? null,
@@ -373,7 +375,7 @@ onBeforeRouteLeave((to) => {
 
     <CardFooter class="flex-col gap-4">
       <Field orientation="horizontal" class="flex justify-between">
-        <Button type="button" variant="outline" @click="form.reset()"> Reset </Button>
+        <Button type="button" variant="outline" @click="router.back()"> Cancel </Button>
 
         <form.Subscribe>
           <template #default="{ isSubmitting }">
