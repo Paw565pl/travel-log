@@ -1,7 +1,7 @@
 <script lang="ts" setup>
-import "maplibre-gl/dist/maplibre-gl.css";
 import type { MglEvent } from "@indoorequal/vue-maplibre-gl";
 
+import "maplibre-gl/dist/maplibre-gl.css";
 import { CENTER_LOCATION } from "@@/layers/location/app/constants/map";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 import { LngLatBounds } from "maplibre-gl";
@@ -36,29 +36,28 @@ const mapPointsBounds = computed(() => {
   return bounds;
 });
 
-effect(() => {
-  if (!mapStore.selectMapPointLngLat) {
-    mapInstance.map?.fitBounds(mapPointsBounds.value, {
-      padding: 50,
-      maxZoom: 10,
-    });
-  }
+watch([mapPointsBounds, () => mapInstance.isLoaded], ([mapPointsBounds, isMapLoaded]) => {
+  if (mapStore.selectMapPointLngLat || !isMapLoaded) return;
+
+  mapInstance.map?.fitBounds(mapPointsBounds, {
+    padding: 50,
+    maxZoom: 10,
+  });
 });
 
 watch(
-  () => mapStore.selectMapPointLngLat,
-  (newValue, oldValue) => {
-    if (newValue) {
-      const zoom = oldValue ? undefined : 10;
+  [() => mapStore.selectMapPointLngLat, () => mapInstance.isLoaded],
+  ([newPoint, isMapLoaded], [oldPoint]) => {
+    if (!newPoint || !isMapLoaded) return;
 
-      mapInstance.map?.flyTo({
-        center: {
-          lng: newValue.long,
-          lat: newValue.lat,
-        },
-        zoom,
-      });
-    }
+    const zoom = oldPoint ? undefined : 10;
+    mapInstance.map?.flyTo({
+      center: {
+        lng: newPoint.long,
+        lat: newPoint.lat,
+      },
+      zoom,
+    });
   },
 );
 
