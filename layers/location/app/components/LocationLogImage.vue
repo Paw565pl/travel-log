@@ -18,6 +18,7 @@ const { mutate: createLocationLogImage, isPending } = useCreateLocationLogImage(
 
 const file = ref<File | null>(null);
 const previewUrl = ref<string | null>(null);
+const imageInput = useTemplateRef<HTMLInputElement>("imageInput");
 
 const handleImageSelect = (event: Event) => {
   const target = event.target as HTMLInputElement;
@@ -46,6 +47,12 @@ const handleUpload = async () => {
 
   createLocationLogImage(file.value, {
     onSuccess: () => {
+      if (previewUrl.value) URL.revokeObjectURL(previewUrl.value);
+
+      file.value = null;
+      previewUrl.value = null;
+      if (imageInput.value) imageInput.value.value = "";
+
       toast.success("Image uploaded successfully!");
     },
     onError: () => {
@@ -73,6 +80,7 @@ const handleUpload = async () => {
 
     <UiInput
       id="picture"
+      ref="imageInput"
       type="file"
       aria-label="image"
       :disabled="isPending"
