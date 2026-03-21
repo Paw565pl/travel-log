@@ -1,4 +1,4 @@
-import type { LocationLogEntityWithImageUrls } from "@@/layers/location/app/lib/db/schema/location-logs";
+import type { LocationLogEntityWithImagesWithUrl } from "@@/layers/location/app/lib/db/schema/location-logs";
 
 import { findLocationLogByIdAndLocationSlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/find-location-log-by-id-and-location-slug-and-user-id-query";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
@@ -22,18 +22,24 @@ export default defineAuthenticatedEventHandler(async (event) => {
 
   return result.match(
     async (locationLog) => {
-      const commands = locationLog.images.map((image) => {
-        const command = new GetObjectCommand({
-          Bucket: serverEnv.S3_BUCKET,
-          Key: image.key,
-        });
-        return getSignedUrl(s3Client, command, { expiresIn: 60 * 60 }); // 1h
-      });
+      const imagesWithUrl = await Promise.all(
+        locationLog.images.map(async (image) => {
+          const command = new GetObjectCommand({
+            Bucket: serverEnv.S3_BUCKET,
+            Key: image.key,
+          });
+          const url = await getSignedUrl(
+            s3Client,
+            command,
+            { expiresIn: 60 * 60 }, // 1h
+          );
 
-      const imageUrls = await Promise.all(commands);
-      const locationLogWithImageUrls: LocationLogEntityWithImageUrls = {
+          return { ...image, url };
+        }),
+      );
+      const locationLogWithImageUrls: LocationLogEntityWithImagesWithUrl = {
         ...locationLog,
-        imageUrls,
+        imagesWithUrl,
       };
 
       return locationLogWithImageUrls;

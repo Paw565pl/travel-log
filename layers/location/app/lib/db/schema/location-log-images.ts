@@ -26,3 +26,7 @@ export const locationLogImages = pgTable(
 );
 
 export type LocationLogImageEntity = typeof locationLogImages.$inferSelect;
+
+export type LocationLogImageEntityWithUrl = LocationLogImageEntity & {
+  url: string;
+};

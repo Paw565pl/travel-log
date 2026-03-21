@@ -65,6 +65,6 @@ effect(() => {
       </div>
     </dl>
 
-    <LocationLogImageList :image-urls="locationLog.imageUrls" />
+    <LocationLogImageList :images="locationLog.imagesWithUrl" />
   </section>
 </template>

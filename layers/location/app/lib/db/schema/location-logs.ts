@@ -1,9 +1,12 @@
-import type { LocationLogImageEntity } from "@@/layers/location/app/lib/db/schema/location-log-images";
+import type {
+  LocationLogImageEntity,
+  LocationLogImageEntityWithUrl,
+} from "@@/layers/location/app/lib/db/schema/location-log-images";
 
 import { users } from "@@/layers/auth/app/lib/db/schema";
 import { locations } from "@@/layers/location/app/lib/db/schema/locations";
 import { sql } from "drizzle-orm";
-import { date, pgTable, real, timestamp, uuid, varchar, index } from "drizzle-orm/pg-core";
+import { date, index, pgTable, real, timestamp, uuid, varchar } from "drizzle-orm/pg-core";
 
 export const locationLogs = pgTable(
   "location_logs",
@@ -38,6 +41,6 @@ export type LocationLogEntityWithImages = LocationLogEntity & {
   images: LocationLogImageEntity[];
 };
 
-export type LocationLogEntityWithImageUrls = LocationLogEntity & {
-  imageUrls: string[];
+export type LocationLogEntityWithImagesWithUrl = LocationLogEntity & {
+  imagesWithUrl: LocationLogImageEntityWithUrl[];
 };
