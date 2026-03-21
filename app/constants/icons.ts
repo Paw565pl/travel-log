@@ -14,4 +14,5 @@ export const ICONS = {
   addLocationLog: "lucide:map-pin-plus",
   locationLog: "lucide:pin",
   locationLogImage: "lucide:image",
+  addLocationLogImage: "lucide:image-plus",
 } as const;
