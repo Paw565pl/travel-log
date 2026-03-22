@@ -68,7 +68,11 @@ const handleCancel = () => {
   isDialogOpen.value = false;
   navigationTarget.value = null;
 };
-const handleConfirm = async () => await navigateTo(navigationTarget.value);
+const handleConfirm = async () => {
+  if (navigationTarget.value) {
+    await navigateTo(navigationTarget.value);
+  }
+};
 
 onBeforeRouteLeave((to) => {
   if (navigationTarget.value === to) return true;
