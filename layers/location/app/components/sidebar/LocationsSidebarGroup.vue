@@ -23,9 +23,10 @@ onServerPrefetch(async () => await suspense());
 const listLocationsRouteNames = new Set(["dashboard", "dashboard-add"]);
 const isVisible = computed(
   () =>
-    listLocationsRouteNames.has(route.name?.toString() ?? "") &&
-    locations.value &&
-    locations.value.length > 0,
+    (listLocationsRouteNames.has(route.name?.toString() ?? "") &&
+      locations.value &&
+      locations.value.length > 0) ??
+    false,
 );
 </script>
 
