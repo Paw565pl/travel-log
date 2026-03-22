@@ -18,7 +18,7 @@ const mapStore = useMapStore();
 const mapPoints = computed(() => mapStore.mapPoints);
 const mapPointsBounds = computed(() => {
   const firstMapPoint = mapPoints.value?.at(0);
-  if (!mapPoints.value || !firstMapPoint) return new LngLatBounds().extend(CENTER_LOCATION);
+  if (!firstMapPoint) return new LngLatBounds().extend(CENTER_LOCATION);
 
   const startingBounds = new LngLatBounds().extend({
     lat: firstMapPoint.lat,
@@ -41,7 +41,7 @@ watch([mapPointsBounds, () => mapInstance.isLoaded], ([mapPointsBounds, isMapLoa
 
   mapInstance.map?.fitBounds(mapPointsBounds, {
     padding: 50,
-    maxZoom: 10,
+    maxZoom: 4,
   });
 });
 
