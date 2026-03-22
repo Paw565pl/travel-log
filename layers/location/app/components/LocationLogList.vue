@@ -78,11 +78,11 @@ const mapStore = useMapStore();
   <section v-else class="mt-4 space-y-1">
     <p class="text-sm italic">Add a location log to get started</p>
 
-    <NuxtLink :to="`/dashboard/location/${locationWithLogs.slug}/add`">
-      <UiButton>
+    <UiButton as-child>
+      <NuxtLink :to="`/dashboard/location/${locationWithLogs.slug}/add`">
         Add Location Log
         <Icon :name="ICONS.addLocationLog" />
-      </UiButton>
-    </NuxtLink>
+      </NuxtLink>
+    </UiButton>
   </section>
 </template>

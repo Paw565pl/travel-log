@@ -69,11 +69,11 @@ watchEffect(() => {
   <section v-else class="space-y-1">
     <p class="text-sm italic">Add a location to get started</p>
 
-    <NuxtLink to="/dashboard/add">
-      <UiButton>
+    <UiButton as-child>
+      <NuxtLink to="/dashboard/add">
         Add Location
         <Icon :name="ICONS.addLocation" />
-      </UiButton>
-    </NuxtLink>
+      </NuxtLink>
+    </UiButton>
   </section>
 </template>

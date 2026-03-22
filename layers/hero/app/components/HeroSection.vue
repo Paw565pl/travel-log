@@ -13,9 +13,9 @@ const { data: session } = await useSsrSession();
       </p>
 
       <SignInButton v-if="!session" />
-      <NuxtLink v-else to="/dashboard" class="text-primary-foreground">
-        <UiButton>Go to dashboard</UiButton>
-      </NuxtLink>
+      <UiButton v-else as-child>
+        <NuxtLink to="/dashboard"> Go to dashboard </NuxtLink>
+      </UiButton>
     </div>
   </section>
 </template>

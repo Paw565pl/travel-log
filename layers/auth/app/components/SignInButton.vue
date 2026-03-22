@@ -3,7 +3,7 @@ import { ICONS } from "@/constants/icons";
 </script>
 
 <template>
-  <NuxtLink to="/sign-in">
-    <UiButton>Sign In <Icon :name="ICONS.signIn" /></UiButton>
-  </NuxtLink>
+  <UiButton as-child>
+    <NuxtLink to="/sign-in"> Sign In <Icon :name="ICONS.signIn" /> </NuxtLink>
+  </UiButton>
 </template>

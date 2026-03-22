@@ -57,9 +57,10 @@ const mapStore = useMapStore();
       <div class="flex flex-col">
         <h3 class="text-xl">{{ mapPoint.name }}</h3>
         <p v-if="mapPoint.description">{{ mapPoint.description }}</p>
-        <NuxtLink :to="mapPoint.to" class="mt-2 self-end">
-          <UiButton variant="outline" size="sm">View Location</UiButton>
-        </NuxtLink>
+
+        <UiButton as-child variant="outline" size="sm" class="mt-2 self-end">
+          <NuxtLink :to="mapPoint.to"> View Location </NuxtLink>
+        </UiButton>
       </div>
     </MglPopup>
   </MglMarker>

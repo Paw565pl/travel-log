@@ -80,14 +80,12 @@ const handleDelete = (image: LocationLogImageEntityWithUrl) => {
     </div>
   </HorizontalScrollableGrid>
 
-  <NuxtLink
-    v-else
-    class="mt-4 space-y-1"
-    :to="`/dashboard/location/${route.params.slug}/${'logId' in route.params && (route.params.logId as string)}/images`"
-  >
-    <UiButton>
+  <UiButton v-else as-child class="mt-4 space-y-1">
+    <NuxtLink
+      :to="`/dashboard/location/${route.params.slug}/${'logId' in route.params && (route.params.logId as string)}/images`"
+    >
       Add Image
       <Icon :name="ICONS.addLocationLogImage" />
-    </UiButton>
-  </NuxtLink>
+    </NuxtLink>
+  </UiButton>
 </template>
