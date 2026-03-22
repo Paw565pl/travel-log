@@ -16,11 +16,12 @@ const {
 } = useFetchUserLocationDetails(() => route.params.slug as string, userId);
 onServerPrefetch(async () => await suspense());
 
-effect(async () => {
-  if (error.value) {
-    if (error.value.status === 404) await navigateTo("/dashboard", { replace: true });
-    else throw error.value;
-  }
+watchEffect(async () => {
+  if (!error.value) return;
+
+  if (error.value.status === 404 || error.value.status === 400)
+    await navigateTo("/dashboard", { replace: true });
+  else throw createFetchError(error.value);
 });
 
 const { mutate: updateLocation, isPending } = useUpdateUserLocation(

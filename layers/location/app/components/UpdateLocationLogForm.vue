@@ -14,11 +14,12 @@ const {
   suspense: locationSuspense,
 } = useFetchUserLocationDetails(() => route.params.slug as string, userId);
 
-effect(async () => {
-  if (locationError.value) {
-    if (locationError.value.status === 404) await navigateTo("/dashboard", { replace: true });
-    else throw locationError.value;
-  }
+watchEffect(async () => {
+  if (!locationError.value) return;
+
+  if (locationError.value.status === 404 || locationError.value.status === 400)
+    await navigateTo("/dashboard", { replace: true });
+  else throw createFetchError(locationError.value);
 });
 
 const {
@@ -32,11 +33,12 @@ const {
 );
 onServerPrefetch(async () => await Promise.all([locationSuspense(), locationLogSuspense()]));
 
-effect(async () => {
-  if (locationLogError.value) {
-    if (locationLogError.value.status === 404) await navigateTo("/dashboard", { replace: true });
-    else throw locationLogError.value;
-  }
+watchEffect(async () => {
+  if (!locationLogError.value) return;
+
+  if (locationLogError.value.status === 404 || locationLogError.value.status === 400)
+    await navigateTo("/dashboard", { replace: true });
+  else throw createFetchError(locationLogError.value);
 });
 
 const { mutate: updateLocationLog, isPending } = useUpdateUserLocationLog(
