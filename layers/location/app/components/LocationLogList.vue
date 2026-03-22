@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import type { LocationEntityWithLogs } from "@@/layers/location/app/lib/db/schema/locations";
 
-import { formatDate, truncateText } from "#imports";
 import { useMapStore } from "@@/layers/location/app/stores/map-store";
 
 import { ICONS } from "@/constants/icons";
