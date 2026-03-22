@@ -16,4 +16,5 @@ export const ICONS = {
   locationLogImage: "lucide:image",
   addLocationLogImage: "lucide:image-plus",
   deleteLocationLogImage: "lucide:trash-2",
+  error: "lucide:octagon-alert",
 } as const;
