@@ -6,7 +6,7 @@ import { err, ok } from "neverthrow";
 import { db } from "@/lib/db";
 import { locationLogImages, locationLogs, locations } from "@/lib/db/schema";
 
-export const findLocationLogByIdAndLocationSlugAndUserIdQuery = async (
+export const findLocationLogWithImagesQuery = async (
   locationLogId: string,
   locationSlug: string,
   userId: string,

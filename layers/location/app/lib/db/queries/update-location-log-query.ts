@@ -6,7 +6,7 @@ import { err, ok } from "neverthrow";
 import { db } from "@/lib/db";
 import { locationLogs, locations } from "@/lib/db/schema";
 
-export const updateLocationLogByIdAndLocationSlugAndUserIdQuery = async (
+export const updateLocationLogQuery = async (
   locationLogId: string,
   locationSlug: string,
   userId: string,

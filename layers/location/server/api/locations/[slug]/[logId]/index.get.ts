@@ -1,6 +1,6 @@
 import type { LocationLogEntityWithImagesWithUrl } from "@@/layers/location/app/lib/db/schema/location-logs";
 
-import { findLocationLogByIdAndLocationSlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/find-location-log-by-id-and-location-slug-and-user-id-query";
+import { findLocationLogWithImagesQuery } from "@@/layers/location/app/lib/db/queries/find-location-log-with-images-query";
 import { locationLogIdParamsSchema } from "@@/layers/location/server/api/locations/[slug]/[logId]/location-log-id-params-schema";
 import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
@@ -12,7 +12,7 @@ export default defineAuthenticatedEventHandler(async (event) => {
     event,
     locationLogIdParamsSchema.parse,
   );
-  const result = await findLocationLogByIdAndLocationSlugAndUserIdQuery(
+  const result = await findLocationLogWithImagesQuery(
     logId,
     locationSlug,
     event.context.session.user.id,

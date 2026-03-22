@@ -3,7 +3,7 @@ import { and, eq } from "drizzle-orm";
 
 import { db } from "@/lib/db";
 
-export const deleteLocationBySlugAndUserIdQuery = async (slug: string, userId: string) => {
+export const deleteLocationQuery = async (slug: string, userId: string) => {
   const results = await db
     .delete(locations)
     .where(and(eq(locations.slug, slug), eq(locations.userId, userId)))

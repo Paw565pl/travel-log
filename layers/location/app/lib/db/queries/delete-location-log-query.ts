@@ -3,7 +3,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { locationLogs, locations } from "@/lib/db/schema";
 
-export const deleteLocationLogByIdAndLocationSlugAndUserIdQuery = async (
+export const deleteLocationLogQuery = async (
   locationLogId: string,
   locationSlug: string,
   userId: string,

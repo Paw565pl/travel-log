@@ -1,4 +1,4 @@
-import { deleteLocationLogByIdAndLocationSlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/delete-location-log-by-id-and-location-slug-and-user-id-query";
+import { deleteLocationLogQuery } from "@@/layers/location/app/lib/db/queries/delete-location-log-query";
 import { locationLogIdParamsSchema } from "@@/layers/location/server/api/locations/[slug]/[logId]/location-log-id-params-schema";
 
 export default defineAuthenticatedEventHandler(async (event) => {
@@ -6,7 +6,7 @@ export default defineAuthenticatedEventHandler(async (event) => {
     event,
     locationLogIdParamsSchema.parse,
   );
-  const isDeleted = await deleteLocationLogByIdAndLocationSlugAndUserIdQuery(
+  const isDeleted = await deleteLocationLogQuery(
     logId,
     locationSlug,
     event.context.session.user.id,

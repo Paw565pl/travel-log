@@ -1,12 +1,12 @@
 import type { LocationEntityWithLogs } from "@@/layers/location/app/lib/db/schema/locations";
 
 import { locationLogs, locations } from "@@/layers/location/app/lib/db/schema";
-import { and, desc, eq, asc } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { err, ok } from "neverthrow";
 
 import { db } from "@/lib/db";
 
-export const findLocationBySlugAndUserIdQuery = async (slug: string, userId: string) => {
+export const findLocationWithLogsQuery = async (slug: string, userId: string) => {
   const results = await db
     .select()
     .from(locations)

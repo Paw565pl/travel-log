@@ -5,14 +5,14 @@ import type { DrizzleError } from "drizzle-orm";
 import type { Result } from "neverthrow";
 
 import { locationLogs, locations } from "@@/layers/location/app/lib/db/schema";
-import { sql, and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { err, ok } from "neverthrow";
 
 import { db } from "@/lib/db";
 
 type CreateLocationLogQueryError = { code: "LOCATION_DOES_NOT_EXIST" } | { code: "UNKNOWN_ERROR" };
 
-export const createLocationLogByLocationSlugAndUserIdQuery = async (
+export const createLocationLogQuery = async (
   locationSlug: string,
   userId: string,
   locationLogFormData: LocationLogFormData,

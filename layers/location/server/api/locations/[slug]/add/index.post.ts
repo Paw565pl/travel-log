@@ -1,4 +1,4 @@
-import { createLocationLogByLocationSlugAndUserIdQuery } from "@@/layers/location/app/lib/db/queries/create-location-log-by-location-slug-and-user-id-query";
+import { createLocationLogQuery } from "@@/layers/location/app/lib/db/queries/create-location-log-query";
 import { locationLogSchema } from "@@/layers/location/app/schemas/location-log-schema";
 import { locationSlugParamsSchema } from "@@/layers/location/server/api/locations/[slug]/location-slug-params-schema";
 
@@ -9,7 +9,7 @@ export default defineAuthenticatedEventHandler(async (event) => {
   );
   const locationLogFormData = await readValidatedBody(event, locationLogSchema.parse);
 
-  const result = await createLocationLogByLocationSlugAndUserIdQuery(
+  const result = await createLocationLogQuery(
     locationSlug,
     event.context.session.user.id,
     locationLogFormData,
