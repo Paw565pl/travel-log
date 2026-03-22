@@ -6,14 +6,22 @@ export default defineAuthenticatedEventHandler(async (event) => {
     event,
     locationLogIdParamsSchema.parse,
   );
-  const isDeleted = await deleteLocationLogQuery(
+  const deleteResult = await deleteLocationLogQuery(
     logId,
     locationSlug,
     event.context.session.user.id,
   );
 
-  if (!isDeleted) throw createError({ status: 404 });
+  return deleteResult.match(
+    async ({ locationLogImagesKeys }) => {
+      await batchDeleteS3Files(locationLogImagesKeys.map((key) => ({ Key: key })));
 
-  setResponseStatus(event, 204);
-  return null;
+      setResponseStatus(event, 204);
+      return null;
+    },
+    (error) => {
+      if (error.code === "NOT_FOUND") throw createError({ status: 404 });
+      else throw createError({ status: 500 });
+    },
+  );
 });

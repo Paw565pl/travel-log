@@ -3,10 +3,18 @@ import { locationSlugParamsSchema } from "@@/layers/location/server/api/location
 
 export default defineAuthenticatedEventHandler(async (event) => {
   const { slug } = await getValidatedRouterParams(event, locationSlugParamsSchema.parse);
-  const isDeleted = await deleteLocationQuery(slug, event.context.session.user.id);
+  const deleteResult = await deleteLocationQuery(slug, event.context.session.user.id);
 
-  if (!isDeleted) throw createError({ status: 404 });
+  return deleteResult.match(
+    async ({ locationLogsImagesKeys }) => {
+      await batchDeleteS3Files(locationLogsImagesKeys.map((key) => ({ Key: key })));
 
-  setResponseStatus(event, 204);
-  return null;
+      setResponseStatus(event, 204);
+      return null;
+    },
+    (error) => {
+      if (error.code === "NOT_FOUND") throw createError({ status: 404 });
+      else throw createError({ status: 500 });
+    },
+  );
 });
